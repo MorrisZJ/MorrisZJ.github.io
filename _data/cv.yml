@@ -30,11 +30,16 @@
         - 'Advisors: Prof. Shuai Xu and Prof. Vipin Chaudhary.'
 
 - title: Research Interests
-  type: list
+  type: nested_list
   contents:
-    - "<b>Memory-bound LLM inference.</b> KV cache compression, quantization and transform coding for long-context and agentic workloads."
-    - "<b>Conditional computation.</b> Mixture-of-Experts and training-free routing that turn static redundancy in pretrained models into input-dependent sparsity — and the serving systems that realize it under real memory budgets."
-    - "<b>Efficient and robust agentic systems.</b> Cutting redundant computation and communication in LLM agents and multi-agent systems — and rigorously evaluating whether reported efficiency gains are real."
+    - title: "<b>Efficient and robust agentic models and systems</b>, at three levels:"
+      items:
+        - "<b>Model weights.</b> Structured pruning, latent-expert restructuring and Mixture-of-Experts serving that cut compute and memory while keeping models accurate and robust."
+        - "<b>KV cache.</b> Cross-layer sharing, transform coding and low-precision quantization that shrink the cache for long-context, multi-turn agent workloads."
+        - "<b>Multi-agent workflows.</b> Cutting redundant computation and communication between agents, with controlled evaluations that test whether reported efficiency gains hold up."
+    - title: "<b>Agentic post-training for efficient agentic systems</b>:"
+      items:
+        - "<b>Context management.</b> Training agentic LLMs to manage their own context and stay accurate under low-precision, memory-constrained deployment."
 
 - title: Experience
   type: time_table
@@ -86,7 +91,7 @@
   contents:
     - title: Conference Reviewer
       items:
-        - NeurIPS, ICML, ACL
+        - NeurIPS, ICML, ICLR, ACL
     - title: Journal Reviewer
       items:
         - IEEE TPAMI, IEEE TCDS, ACM TIST, ACM TCH, and Neurocomputing.

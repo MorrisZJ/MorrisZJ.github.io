@@ -184,10 +184,19 @@
 
 <section>
   <h2>Research Interests</h2>
-  <ul class="tight" style="margin-top:1pt;">
-    <li><b>Memory-bound LLM inference.</b> KV cache compression, quantization and transform coding for long-context and agentic workloads.</li>
-    <li><b>Conditional computation.</b> Mixture-of-Experts and training-free routing that turn static redundancy in pretrained models into input-dependent sparsity &mdash; and the serving systems that realize it under real memory budgets.</li>
-    <li><b>Efficient and robust agentic systems.</b> Cutting redundant computation and communication in LLM agents and multi-agent systems &mdash; and rigorously evaluating whether reported efficiency gains are real.</li>
+  <ul class="tight interests" style="margin-top:1pt;">
+    <li><b>Efficient and robust agentic models and systems</b>, at three levels:
+      <ul class="tight" style="margin-top:1pt;">
+        <li><b>Model weights.</b> Structured pruning, latent-expert restructuring and Mixture-of-Experts serving that cut compute and memory while keeping models accurate and robust.</li>
+        <li><b>KV cache.</b> Cross-layer sharing, transform coding and low-precision quantization that shrink the cache for long-context, multi-turn agent workloads.</li>
+        <li><b>Multi-agent workflows.</b> Cutting redundant computation and communication between agents, with controlled evaluations that test whether reported efficiency gains hold up.</li>
+      </ul>
+    </li>
+    <li><b>Agentic post-training for efficient agentic systems</b>:
+      <ul class="tight" style="margin-top:1pt;">
+        <li><b>Context management.</b> Training agentic LLMs to manage their own context and stay accurate under low-precision, memory-constrained deployment.</li>
+      </ul>
+    </li>
   </ul>
 </section>
 
@@ -209,7 +218,7 @@
   <h2>Open Source</h2>
   <div class="row">
     <div class="what">
-      <div class="title-line">AnyJev &mdash; lead author and principal maintainer<span class="honor">1,653&#9733;</span></div>
+      <div class="title-line">AnyJev &mdash; lead author and principal maintainer<span class="honor">1,692&#9733;</span></div>
       <div class="org">Nokia Applied Research &middot; github.com/nokia-applied-research/AnyJev &middot; <code>pip install anyjev</code> &middot; technical report arXiv:2610.00831</div>
     </div>
     <div class="when">2026</div>
@@ -312,8 +321,8 @@
   <div class="pub">
     <div class="tag">TMLR&rsquo;25</div>
     <div class="body">
-      <span class="ttl">Stop Overthinking: A Survey on Efficient Reasoning for Large Language Models</span><span class="honor">688 citations &middot; 795&#9733;</span><br>
-      <span class="authors">Yang Sui, Yu-Neng Chuang, Guanchu Wang, <b>Jiamu Zhang</b>, Tianyi Zhang, Jiayi Yuan, Hongyi Liu, Andrew Wen, Shaochen Zhong, Hanjie Chen, Xia Hu.</span><br>
+      <span class="ttl">Stop Overthinking: A Survey on Efficient Reasoning for Large Language Models</span><span class="honor">696 citations &middot; 795&#9733;</span><br>
+      <span class="authors">Yang Sui, Yu-Neng Chuang, Guanchu Wang, <b>Jiamu Zhang</b>, Tianyi Zhang, Jiayi Yuan, Hongyi Liu, Andrew Wen, Shaochen Zhong, Na Zou, Hanjie Chen, Xia Hu.</span><br>
       <span class="venue">Transactions on Machine Learning Research (TMLR)</span>, 2025.
       <span class="links"><a href="https://arxiv.org/abs/2503.16419">[arXiv]</a> <a href="https://github.com/Eclipsess/Awesome-Efficient-Reasoning-LLMs">[Code]</a></span>
     </div>
@@ -332,9 +341,10 @@
   <div class="pub">
     <div class="tag">npj Med</div>
     <div class="body">
-      <span class="ttl">Context Matching is not Reasoning: Assessing Generalized Evaluation of Generative Language Models in Clinical Settings</span><br>
+      <span class="ttl">Context Matching is not Reasoning when Performing Generalized Clinical Evaluation of Generative Language Models</span><br>
       <span class="authors">Andrew Wen, Qiuhao Lu, Yu-Neng Chuang, Guanchu Wang, Jiayi Yuan, <b>Jiamu Zhang</b>, Liwei Wang, Sunyang Fu, Kurt D. Miller, Heling Jia, Steven D. Bedrick, William R. Hersh, Kirk E. Roberts, Xia Hu, Hongfang Liu.</span><br>
       <span class="venue">npj Digital Medicine</span>, 2025.
+      <span class="links"><a href="https://doi.org/10.1038/s41746-025-02253-2">[DOI]</a></span>
     </div>
   </div>
 
@@ -364,13 +374,10 @@
 <section>
   <h2>Professional Service</h2>
   <div class="row">
-    <div class="what"><span class="title-line">Conference Reviewer</span> <span class="sub">&mdash; NeurIPS, ICML, ACL</span></div>
+    <div class="what"><span class="title-line">Conference Reviewer</span> <span class="sub">&mdash; NeurIPS, ICML, ICLR, ACL</span></div>
   </div>
   <div class="row">
     <div class="what"><span class="title-line">Journal Reviewer</span> <span class="sub">&mdash; IEEE TPAMI, IEEE TCDS, ACM TIST, ACM TCH, Neurocomputing</span></div>
-  </div>
-  <div class="row">
-    <div class="what"><span class="title-line">Languages</span> <span class="sub">&mdash; English, Mandarin Chinese</span></div>
   </div>
 </section>
 
@@ -399,6 +406,11 @@
     <div class="what"><span class="title-line">TA, CSDS 386 &mdash; Quantum Computing, Information, and Devices</span> <span class="sub">&middot; Case Western Reserve University</span></div>
     <div class="when">2023 Spring</div>
   </div>
+</section>
+
+<section>
+  <h2>Languages</h2>
+  <div>English, Mandarin Chinese</div>
 </section>
 
 </body>
