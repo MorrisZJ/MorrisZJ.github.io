@@ -140,7 +140,7 @@
   <li><strong>So we share a basis, not weights, and move the bits instead of cutting the rank.</strong> One whitened, full-rank basis serves every projection that reads the residual stream (q, k, v, gate, up) in all layers, and each layer keeps its own coefficients. Water-filling gives each group of 128 basis directions 0&ndash;8 bits, and GPTQ-style error feedback rounds them.</li>
   <li><strong>Against DictLLM, the closest published method, at the same real size:</strong> 5.91 against 8.48 at &asymp;4.4&times;, and 6.14 against 10.35&ndash;11.78 at &asymp;5.0&times; (LLaMA-1 7B, WikiText-2). DictLLM&rsquo;s &ldquo;5&times;, 6&times;, 7&times;&rdquo; count pruned zeros as free; its own packed files are 4.36&times;, 5.03&times; and 5.03&times; smaller than fp16.</li>
   <li><strong>Against AWQ and GPTQ on reasoning models, lower perplexity at both of their sizes.</strong> At 5&times; CommonRail reaches 47.7, 29.1 and 8.67 on R1-Distill-Qwen 1.5B, 7B and Llama-3.1-8B, against 61.2, 32.7 and 8.88 for GPTQ W3. At 3.85&times; it leads GPTQ W4 on both R1 models and is 0.02 behind on Llama.</li>
-  <li><strong>Reasoning, three samples per question: on par with dense at 3.85&times;, a clear drop at 5&times;.</strong> On R1-1.5B at 5&times;, AIME and MATH fall by 14&ndash;15 points. AWQ and GPTQ still need the same three-sample runs.</li>
+  <li><strong>Reasoning, three samples per question: on par with dense at 3.85&times;, a clear drop at 5&times;, and ahead of AWQ and GPTQ in most cells, but within noise of GPTQ.</strong> On R1-1.5B at 5&times;, AIME and MATH fall by 14&ndash;15 points. Over the two R1 models, both sizes and three tasks, CommonRail is at or above AWQ in all 12 cells and above GPTQ in 8; no difference from GPTQ is significant.</li>
   <li><strong>Next:</strong> stronger baselines (vector quantization, mixed precision, other sharing methods), a better quantizer for the coefficients, and speed. The shared basis costs 36% extra decode time at batch 1 in a first measurement (section 4).</li>
 </ul>
 
@@ -747,20 +747,20 @@
 <tr><th>method</th><th class="num">real ratio</th><th class="num">AIME-120</th><th class="num">MATH-500</th><th class="num">GPQA-Diamond</th></tr>
 <tr class="band"><td colspan="5">R1-Distill-Qwen-1.5B &middot; sampled at temperature 0.6, three samples per question</td></tr>
 <tr><td>dense</td><td class="num">1.00&times;</td><td class="num">23.9</td><td class="num">80.7</td><td class="num">35.9</td></tr>
-<tr><td>AWQ W4g128</td><td class="num">3.85&times;</td><td class="num"></td><td class="num"></td><td class="num"></td></tr>
-<tr><td>GPTQ W4g128</td><td class="num">3.85&times;</td><td class="num"></td><td class="num"></td><td class="num"></td></tr>
-<tr><td>CommonRail</td><td class="num">3.85&times;</td><td class="num">20.6</td><td class="num">80.4</td><td class="num">35.2</td></tr>
-<tr><td>CommonRail</td><td class="num">5.00&times;</td><td class="num">10.3</td><td class="num">65.6</td><td class="num">29.8</td></tr>
-<tr><td>AWQ W3g128</td><td class="num">5.08&times;</td><td class="num"></td><td class="num"></td><td class="num"></td></tr>
-<tr><td>GPTQ W3g128</td><td class="num">5.08&times;</td><td class="num"></td><td class="num"></td><td class="num"></td></tr>
+<tr><td>AWQ W4g128</td><td class="num">3.85&times;</td><td class="num best">20.6</td><td class="num">77.5</td><td class="num">32.2</td></tr>
+<tr><td>GPTQ W4g128</td><td class="num">3.85&times;</td><td class="num">18.1</td><td class="num">78.7</td><td class="num">33.3</td></tr>
+<tr><td>CommonRail</td><td class="num">3.85&times;</td><td class="num best">20.6</td><td class="num best">80.4</td><td class="num best">35.2</td></tr>
+<tr><td>CommonRail</td><td class="num">5.00&times;</td><td class="num best">10.3</td><td class="num best">65.6</td><td class="num">29.8</td></tr>
+<tr><td>AWQ W3g128</td><td class="num">5.08&times;</td><td class="num">3.3</td><td class="num">53.1</td><td class="num">27.4</td></tr>
+<tr><td>GPTQ W3g128</td><td class="num">5.08&times;</td><td class="num">6.1</td><td class="num">63.5</td><td class="num best">31.3</td></tr>
 <tr class="band"><td colspan="5">R1-Distill-Qwen-7B &middot; sampled at temperature 0.6, three samples per question</td></tr>
 <tr><td>dense</td><td class="num">1.00&times;</td><td class="num">44.7</td><td class="num">86.5</td><td class="num">51.0</td></tr>
-<tr><td>AWQ W4g128</td><td class="num">3.85&times;</td><td class="num"></td><td class="num"></td><td class="num"></td></tr>
-<tr><td>GPTQ W4g128</td><td class="num">3.85&times;</td><td class="num"></td><td class="num"></td><td class="num"></td></tr>
-<tr><td>CommonRail</td><td class="num">3.85&times;</td><td class="num">42.2</td><td class="num">87.3</td><td class="num">51.3</td></tr>
-<tr><td>CommonRail</td><td class="num">5.00&times;</td><td class="num">35.6</td><td class="num">82.3</td><td class="num">44.9</td></tr>
-<tr><td>AWQ W3g128</td><td class="num">5.08&times;</td><td class="num"></td><td class="num"></td><td class="num"></td></tr>
-<tr><td>GPTQ W3g128</td><td class="num">5.08&times;</td><td class="num"></td><td class="num"></td><td class="num"></td></tr>
+<tr><td>AWQ W4g128</td><td class="num">3.85&times;</td><td class="num">40.3</td><td class="num">85.1</td><td class="num">49.7</td></tr>
+<tr><td>GPTQ W4g128</td><td class="num">3.85&times;</td><td class="num best">45.3</td><td class="num">85.5</td><td class="num">49.8</td></tr>
+<tr><td>CommonRail</td><td class="num">3.85&times;</td><td class="num">42.2</td><td class="num best">87.3</td><td class="num best">51.3</td></tr>
+<tr><td>CommonRail</td><td class="num">5.00&times;</td><td class="num best">35.6</td><td class="num">82.3</td><td class="num best">44.9</td></tr>
+<tr><td>AWQ W3g128</td><td class="num">5.08&times;</td><td class="num">27.5</td><td class="num">82.0</td><td class="num best">44.9</td></tr>
+<tr><td>GPTQ W3g128</td><td class="num">5.08&times;</td><td class="num">31.1</td><td class="num best">83.5</td><td class="num best">44.9</td></tr>
 <tr class="band"><td colspan="5">Llama-3.1-8B-Instruct &middot; greedy, one run (deterministic)</td></tr>
 <tr><td>dense</td><td class="num">1.00&times;</td><td class="num dim">&ndash;</td><td class="num">45.2</td><td class="num">33.8</td></tr>
 <tr><td>AWQ W4g128</td><td class="num">3.85&times;</td><td class="num dim">&ndash;</td><td class="num">41.8</td><td class="num">30.8</td></tr>
@@ -779,7 +779,8 @@
 <tr><td>GPTQ W3g128</td><td class="num">5.08&times;</td><td class="num"></td><td class="num"></td><td class="num"></td></tr>
 </table></div>
 <p class="tabnote">pass@1 (%). R1-Distill: averaged over three samples per question; Llama: greedy, one run. Empty cells wait for runs with three samples per question. Bold is the best in each size group; &dagger; marks a CommonRail score significantly above both baselines of its size (95%, unpaired). Appendix D.6 compares the version that rounds to nearest with the final one.</p>
-<p>At 3.85&times; CommonRail is on par with dense on both R1 models: no task differs significantly. At 5&times; it loses ground: on R1-1.5B, AIME falls from 23.9 to 10.3 and MATH-500 from 80.7 to 65.6; on R1-7B the drops are 4&ndash;9 points. Whether this beats AWQ and GPTQ is open until their three-sample runs are in. On Llama (greedy), CommonRail is at 43.8 and 33.3 on MATH-500 and GPQA-Diamond at 3.85&times;, against 42.8 and 26.3 for GPTQ W4.</p>
+<p>At 3.85&times; CommonRail is on par with dense on both R1 models: no task differs significantly. At 5&times; it loses ground: on R1-1.5B, AIME falls from 23.9 to 10.3 and MATH-500 from 80.7 to 65.6; on R1-7B the drops are 4&ndash;9 points.</p>
+<p>Against the baselines on the R1 models, CommonRail is at or above AWQ in all 12 cells and above GPTQ in 8 (equal in one), but the margins are small next to the noise of three samples per question. No difference from GPTQ is significant, and only two from AWQ are (W3 on R1-1.5B, on AIME and MATH-500). The largest gaps are on AIME at 5&times;: 10.3 against 6.1 for GPTQ W3 on R1-1.5B, and 35.6 against 31.1 on R1-7B. GPTQ is ahead in three cells: AIME at 3.85&times; on R1-7B (45.3 against 42.2), GPQA-Diamond at 5&times; on R1-1.5B, and MATH-500 at 5&times; on R1-7B. On Llama (greedy), CommonRail is at 43.8 and 33.3 on MATH-500 and GPQA-Diamond at 3.85&times;, against 42.8 and 26.3 for GPTQ W4; at 5&times; it lies between AWQ and GPTQ on both tasks.</p>
 
 <h2 id="plan">4. Plan</h2>
 <p>The method is a go. Two things remain: accuracy, to beat every baseline on reasoning and long-horizon agentic tasks at most compression ratios, and speed. The full plan, with sources, is <code>docs/CommonRail/plan_next_2026-12-12.md</code>.</p>
@@ -805,7 +806,7 @@
 <p>A first traffic model on an H100 NVL puts the shared basis at 36% extra decode time at batch 1 and 5&times;, even though it stays mostly in L2 (appendix F). The smaller model also leaves room for larger batches. Two designs are open: an orthogonal basis folded into the residual stream, which removes the basis from the runtime, or a basis kernel that runs at L2 bandwidth. A packed format and a kernel come with it; until then every accuracy number is simulated.</p>
 <h3>Runs still missing</h3>
 <ul>
-  <li>AWQ and GPTQ with three samples per question (their environment has to be rebuilt).</li>
+  <li>A sharper test against GPTQ: the methods answer the same questions, so a paired test, or more samples per question, can separate gaps that the unpaired test leaves within noise.</li>
   <li>Reasoning with three samples at 4&times; and 6&times;; R1-Distill-Qwen-32B in every configuration.</li>
   <li>Long-horizon agentic tasks.</li>
 </ul>
@@ -1186,25 +1187,25 @@
 <tr><th>method</th><th class="num">real ratio</th><th class="num">AIME-120</th><th class="num">MATH-500</th><th class="num">GPQA-Diamond</th></tr>
 <tr class="band"><td colspan="5">R1-Distill-Qwen-1.5B &middot; sampled at temperature 0.6, three samples per question</td></tr>
 <tr><td>dense</td><td class="num">1.00&times;</td><td class="num">23.9</td><td class="num">80.7</td><td class="num">35.9</td></tr>
-<tr><td>GPTQ W4g128</td><td class="num">3.85&times;</td><td class="num"></td><td class="num"></td><td class="num"></td></tr>
+<tr><td>GPTQ W4g128</td><td class="num">3.85&times;</td><td class="num">18.1</td><td class="num">78.7</td><td class="num">33.3</td></tr>
 <tr><td>CommonRail, to nearest</td><td class="num">3.85&times;</td><td class="num">20.3</td><td class="num">79.7</td><td class="num best">37.0</td></tr>
 <tr><td>CommonRail, feedback</td><td class="num">3.85&times;</td><td class="num best">20.6</td><td class="num best">80.4</td><td class="num">35.2</td></tr>
 <tr><td>CommonRail, to nearest</td><td class="num">4.00&times;</td><td class="num"></td><td class="num"></td><td class="num"></td></tr>
 <tr><td>CommonRail, feedback</td><td class="num">4.00&times;</td><td class="num"></td><td class="num"></td><td class="num"></td></tr>
-<tr><td>GPTQ W3g128</td><td class="num">5.08&times;</td><td class="num"></td><td class="num"></td><td class="num"></td></tr>
+<tr><td>GPTQ W3g128</td><td class="num">5.08&times;</td><td class="num">6.1</td><td class="num">63.5</td><td class="num">31.3</td></tr>
 <tr><td>CommonRail, to nearest</td><td class="num">5.00&times;</td><td class="num best">11.1</td><td class="num best">67.4</td><td class="num best">32.2</td></tr>
 <tr><td>CommonRail, feedback</td><td class="num">5.00&times;</td><td class="num">10.3</td><td class="num">65.6</td><td class="num">29.8</td></tr>
 <tr><td>CommonRail, to nearest</td><td class="num">6.00&times;</td><td class="num"></td><td class="num"></td><td class="num"></td></tr>
 <tr><td>CommonRail, feedback</td><td class="num">6.00&times;</td><td class="num"></td><td class="num"></td><td class="num"></td></tr>
 <tr class="band"><td colspan="5">R1-Distill-Qwen-7B &middot; sampled at temperature 0.6, three samples per question</td></tr>
 <tr><td>dense</td><td class="num">1.00&times;</td><td class="num">44.7</td><td class="num">86.5</td><td class="num">51.0</td></tr>
-<tr><td>GPTQ W4g128</td><td class="num">3.85&times;</td><td class="num"></td><td class="num"></td><td class="num"></td></tr>
-<tr><td>CommonRail, to nearest</td><td class="num">3.85&times;</td><td class="num best">43.6</td><td class="num">86.6</td><td class="num">50.5</td></tr>
+<tr><td>GPTQ W4g128</td><td class="num">3.85&times;</td><td class="num best">45.3</td><td class="num">85.5</td><td class="num">49.8</td></tr>
+<tr><td>CommonRail, to nearest</td><td class="num">3.85&times;</td><td class="num">43.6</td><td class="num">86.6</td><td class="num">50.5</td></tr>
 <tr><td>CommonRail, feedback</td><td class="num">3.85&times;</td><td class="num">42.2</td><td class="num best">87.3</td><td class="num best">51.3</td></tr>
 <tr><td>CommonRail, to nearest</td><td class="num">4.00&times;</td><td class="num"></td><td class="num"></td><td class="num"></td></tr>
 <tr><td>CommonRail, feedback</td><td class="num">4.00&times;</td><td class="num"></td><td class="num"></td><td class="num"></td></tr>
-<tr><td>GPTQ W3g128</td><td class="num">5.08&times;</td><td class="num"></td><td class="num"></td><td class="num"></td></tr>
-<tr><td>CommonRail, to nearest</td><td class="num">5.00&times;</td><td class="num">32.8</td><td class="num best">83.1</td><td class="num">42.4</td></tr>
+<tr><td>GPTQ W3g128</td><td class="num">5.08&times;</td><td class="num">31.1</td><td class="num best">83.5</td><td class="num best">44.9</td></tr>
+<tr><td>CommonRail, to nearest</td><td class="num">5.00&times;</td><td class="num">32.8</td><td class="num">83.1</td><td class="num">42.4</td></tr>
 <tr><td>CommonRail, feedback</td><td class="num">5.00&times;</td><td class="num best">35.6</td><td class="num">82.3</td><td class="num best">44.9</td></tr>
 <tr><td>CommonRail, to nearest</td><td class="num">6.00&times;</td><td class="num"></td><td class="num"></td><td class="num"></td></tr>
 <tr><td>CommonRail, feedback</td><td class="num">6.00&times;</td><td class="num"></td><td class="num"></td><td class="num"></td></tr>
@@ -1233,7 +1234,7 @@
 <tr><td>CommonRail, to nearest</td><td class="num">6.00&times;</td><td class="num"></td><td class="num"></td><td class="num"></td></tr>
 <tr><td>CommonRail, feedback</td><td class="num">6.00&times;</td><td class="num"></td><td class="num"></td><td class="num"></td></tr>
 </table></div>
-<p class="tabnote">pass@1 (%). Empty cells wait for runs with three samples per question. Once filled, bold marks the best in each size group, &dagger; a significant difference (95%) from GPTQ at the same size, and &Dagger; one from rounding to nearest. GPTQ is the baseline with the lower perplexity at each size; AWQ is in the main table (section 3). 4&times; has no baseline.</p>
+<p class="tabnote">pass@1 (%). Empty cells wait for runs with three samples per question. Bold marks the best in each size group, &dagger; a significant difference (95%) from GPTQ at the same size, and &Dagger; one from rounding to nearest. GPTQ is the baseline with the lower perplexity at each size; AWQ is in the main table (section 3). 4&times; has no baseline.</p>
 
 <h3 id="appE">E. The reasoning-model evaluation</h3>
 <h3>E.1 Protocol</h3>
