@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="robots" content="noindex, nofollow">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lockgate</title>
+  <script>(function () {
+    var t = null, l = null;
+    try { t = localStorage.getItem('theme'); l = localStorage.getItem('lockgate_lang'); } catch (e) {}
+    if (t !== 'dark' && t !== 'light') { t = (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light'; }
+    if (l !== 'en' && l !== 'zh') { l = 'en'; }
+    document.documentElement.setAttribute('data-theme', t);
+    document.documentElement.setAttribute('data-lang', l);
+    document.documentElement.setAttribute('lang', l === 'zh' ? 'zh-CN' : 'en');
+  })();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #ffffff; --text: #1c1c1e; --text-secondary: #555; --text-light: #888;
+      --accent: #2F63AE; --border: #e2e2e2; --surface: #f6f7f9;
+      --rule: #222; --row: #eee; --band: #d0d0d0;
+      color-scheme: light;
+    }
+    :root[data-theme="dark"] {
+      --bg: #161618; --text: #ececec; --text-secondary: #b4b4b8; --text-light: #8a8a8e;
+      --accent: #6ea0e8; --border: #333336; --surface: #222326;
+      --rule: #c8c8cc; --row: #2a2a2d; --band: #4a4a4e;
+      color-scheme: dark;
+    }
+    :root[data-lang="en"] .lang-zh { display: none !important; }
+    :root[data-lang="zh"] .lang-en { display: none !important; }
+    body { font-family: 'Inter', -apple-system, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; color: var(--text); background: var(--bg); font-size: 14.5px; line-height: 1.75; }
+    :root[data-lang="zh"] body { line-height: 1.85; }
+    .container { max-width: 780px; margin: 0 auto; padding: 0 28px; }
+    header { border-bottom: 1px solid var(--border); padding: 12px 0; font-size: 12px; color: var(--text-secondary); }
+    .hdr { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .hdr-btns { display: inline-flex; align-items: center; gap: 8px; }
+    .hdr-btn { display: inline-flex; align-items: center; gap: 6px; font: inherit; font-size: 12px; color: var(--text-secondary);
+      background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 4px 12px; cursor: pointer; }
+    .hdr-btn:hover { color: var(--text); border-color: var(--text-light); }
+    .hdr-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .hero { padding: 76px 0 44px; text-align: center; }
+    .hero h1 { font-family: 'Source Serif 4', Georgia, serif; font-size: 2.9rem; font-weight: 600; letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 16px; }
+    .hero .subtitle { font-size: 16px; color: var(--text-secondary); font-style: italic; max-width: 600px; margin: 0 auto 18px; }
+    :root[data-lang="zh"] .hero .subtitle { font-style: normal; }
+    .hero .meta { font-size: 12.5px; color: var(--text-light); }
+    .prose { padding: 8px 0 40px; }
+    .prose p { margin-bottom: 1.05em; }
+    .lead { font-size: 16px; line-height: 1.8; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    strong { font-weight: 600; }
+    h2 { font-family: 'Source Serif 4', Georgia, 'PingFang SC', 'Noto Serif SC', serif; font-size: 1.5rem; font-weight: 600; letter-spacing: -0.01em; margin: 56px 0 14px; }
+    h3 { font-family: 'Source Serif 4', Georgia, 'PingFang SC', 'Noto Serif SC', serif; font-size: 1.1rem; font-weight: 600; margin: 30px 0 10px; }
+    ul, ol { margin: 6px 0 14px 22px; }
+    li { margin-bottom: 6px; }
+    .short li { margin-bottom: 9px; }
+    .eqn { margin: 16px 0; text-align: center; overflow-x: auto; overflow-y: hidden; }
+    .eqn .katex { font-size: 1.14em; }
+    .where { font-size: 13px; color: var(--text-secondary); margin: 4px 0 16px; }
+    figure { margin: 30px 0; }
+    figure svg { width: 100%; height: auto; display: block; }
+    figcaption { margin-top: 10px; font-size: 12.5px; color: var(--text-secondary); line-height: 1.65; }
+    .table-wrap { margin: 20px 0 24px; overflow-x: auto; border-top: 1.5px solid var(--rule); border-bottom: 1.5px solid var(--rule); }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th { text-align: left; font-weight: 600; font-size: 12px; padding: 8px 10px; border-bottom: 1px solid var(--rule); white-space: nowrap; }
+    td { padding: 6px 10px; border-bottom: 1px solid var(--row); vertical-align: top; }
+    tr:last-child td { border-bottom: none; }
+    td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    tr.band td { font-style: italic; color: var(--accent); font-weight: 600; padding-top: 12px; border-bottom: 1px solid var(--band); }
+    :root[data-lang="zh"] tr.band td { font-style: normal; }
+    .best { font-weight: 700; }
+    .dim { color: var(--text-light); }
+    .tabnote { font-size: 12.5px; color: var(--text-secondary); margin-top: -12px; margin-bottom: 20px; }
+    .box { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 14px 18px; margin: 18px 0; font-size: 13.5px; }
+    .box p:last-child { margin-bottom: 0; }
+    code { font-family: 'SFMono-Regular', Menlo, monospace; font-size: 12.5px; background: var(--surface); border: 1px solid var(--border); border-radius: 3px; padding: 1px 5px; }
+    footer { border-top: 1px solid var(--border); padding: 24px 0; text-align: center; font-size: 12px; color: var(--text-light); }
+    .legend { display: flex; flex-wrap: wrap; gap: 16px; font-size: 12.5px; color: var(--text-secondary); margin: 0 0 8px 4px; }
+    .legend span { display: inline-flex; align-items: center; gap: 6px; }
+    .legend svg { width: 22px; height: 12px; display: inline-block; flex: none; }
+    .tip { position: fixed; pointer-events: none; display: none; background: var(--bg); color: var(--text);
+      border: 1px solid var(--border); border-radius: 4px; padding: 5px 9px; font-size: 12px; box-shadow: 0 2px 8px rgba(0,0,0,.14); z-index: 5; line-height: 1.45; max-width: 300px; }
+    .pt { cursor: pointer; transition: r 0.12s ease; }
+    :root[data-theme="dark"] figure svg [fill="#1c1c1e"] { fill: var(--text); }
+    :root[data-theme="dark"] figure svg [fill="#555"] { fill: var(--text-secondary); }
+    :root[data-theme="dark"] figure svg [fill="#888"] { fill: var(--text-light); }
+    :root[data-theme="dark"] figure svg [fill="#fff"] { fill: var(--bg); }
+    :root[data-theme="dark"] figure svg [fill="#ffffff"] { fill: var(--bg); }
+    :root[data-theme="dark"] figure svg [stroke="#fff"] { stroke: var(--bg); }
+    :root[data-theme="dark"] figure svg [stroke="#eeeeee"] { stroke: #2c2c2f; }
+    :root[data-theme="dark"] figure svg [stroke="#bbbbbb"] { stroke: #5a5a5e; }
+    :root[data-theme="dark"] figure svg [stroke="#aaa"] { stroke: #5a5a5e; }
+    :root[data-theme="dark"] figure svg [stroke="#cccccc"] { stroke: #5a5a5e; }
+    :root[data-theme="dark"] figure svg [stroke="#999"] { stroke: #8e8e93; }
+    :root[data-theme="dark"] figure svg [fill="#999"] { fill: #8e8e93; }
+    :root[data-theme="dark"] figure svg [fill="#e4e4e4"] { fill: #3a3a3c; }
+    :root[data-theme="dark"] figure svg [stroke="#9a9a9a"] { stroke: #8a8a8e; }
+    :root[data-theme="dark"] figure svg [stroke="#bdbdbd"] { stroke: #5e5e62; }
+    :root[data-theme="dark"] figure svg [fill="#eef3fa"] { fill: #1b2b42; }
+    :root[data-theme="dark"] figure svg [fill="#f6f7f9"] { fill: var(--surface); }
+    :root[data-theme="dark"] figure svg [stroke="#8a8a8a"] { stroke: #9a9a9e; }
+    :root[data-theme="dark"] figure svg [stroke="#d0d0d0"] { stroke: #4a4a4e; }
+    :root[data-theme="dark"] figure svg [stroke="#e2e2e2"] { stroke: #3a3a3e; }
+    :root[data-theme="dark"] figure svg [stroke="#2F63AE"] { stroke: #6ea0e8; }
+    :root[data-theme="dark"] figure svg [fill="#2F63AE"] { fill: #6ea0e8; }
+    :root[data-theme="dark"] figure svg [fill="#fdf0ea"] { fill: #362119; }
+    :root[data-theme="dark"] figure svg [fill="#ebf7f1"] { fill: #172f25; }
+    @media (max-width: 600px) {
+      .container { padding: 0 18px; }
+      .hero { padding: 52px 0 32px; }
+      .hero h1 { font-size: 2.1rem; }
+      th, td { padding: 5px 7px; font-size: 12px; }
+    }
+  </style>
+</head>
+<body>
+<header><div class="container hdr">
+  <span><span class="lang-en">Lockgate &middot; project log</span><span class="lang-zh">Lockgate &middot; 项目实验日志</span></span>
+  <div class="hdr-btns">
+    <button id="lang-toggle" class="hdr-btn" type="button" aria-label="Switch language between English and Chinese"><span aria-hidden="true">&#25991;</span><span class="l-label">中文</span></button>
+    <button id="theme-toggle" class="hdr-btn" type="button" aria-label="Switch between light and dark mode"><span aria-hidden="true">&#9680;</span><span class="t-label">Dark</span></button>
+  </div>
+</div></header>
+<div class="container">
+<div class="hero">
+  <h1>Lockgate</h1>
+  <p class="subtitle lang-en">A learned lock at the KV window exit: evict, coarsen, or keep sharp.</p>
+  <p class="subtitle lang-zh">在 KV 滑窗出口装一道学会决策的闸门：排空、粗化，还是保真。</p>
+  <p class="meta lang-en">December 2026 &middot; project log &middot; DeepSeek-R1-Distill-Qwen-1.5B &middot; MATH-500</p>
+  <p class="meta lang-zh">2026 年 12 月 &middot; 项目实验日志 &middot; DeepSeek-R1-Distill-Qwen-1.5B &middot; MATH-500</p>
+</div>
+<div class="prose">
+
+<p class="lead lang-en">We treat per-page KV cache precision as a policy action trained end to end with GRPO, unifying eviction (0-bit) and quantization (2-bit, 4-bit) under a single decode memory-time bill. On 150 held-out MATH-500 problems with R1-Distill-Qwen-1.5B, a first 15-step warm-started run reaches 68.0% pass@1 at 14.78M effective bit-steps: 8.7 points above bf16 at 5.7&times; lower memory-time, 7.3 points above KIVI-2 at 24% lower memory-time, and 2.7 points above a controlled static-2-bit QAT-GRPO baseline at the same budget. The remaining Step 30 convergence runs and sub-9M Pareto sweeps were cut off when the internship pod expired, so this page records the working prototype, the controls, and the three RL failure modes we hit and fixed along the way.</p>
+<p class="lead lang-zh">我们把每个 KV page 的存储精度变成模型自己的策略动作，用 GRPO 端到端训练，在统一的解码 memory-time 账本下将驱逐（0-bit）与量化（2-bit、4-bit）合二为一。在 R1-Distill-Qwen-1.5B 的 150 题 MATH-500 留出集上，首轮 KIVI-2 暖启动训练仅跑 15 步就达到 68.0% pass@1、有效 memory-time 14.78M bit-steps：比 bf16 高 8.7 个点且 memory-time 降 5.7&times;，比 KIVI-2 高 7.3 个点且降 24%，并在同预算下高出严格控制的静态 2-bit QAT-GRPO 基线 2.7 个点。后续的 Step 30 收敛与 9M 以下高压区扫频因实习集群到期中止，本页完整记录已验证的原型、对照实验，以及在真卡训练中抓出并修掉的三个 RL 失稳机理。</p>
+
+<p class="lang-en">The page is laid out like a working draft: the cost accounting and the training-free cliff (section 1), the method and the exact 2-way attention training path (section 2), the controlled experiments and policy diagnostics (section 3), and what remains for a full paper (section 4). Train&ndash;inference parity tests, per-level MATH-500 breakdowns, and failure traces sit in the appendix. Quantization is simulated in bf16; no packed low-bit decode kernel is wired in yet.</p>
+<p class="lang-zh">本页按论文工作稿组织：成本账本与 training-free 断崖（第 1 节）、方法与 exact 2-way attention 训练通路（第 2 节）、对照实验与策略诊断（第 3 节）以及完整论文的后续计划（第 4 节）。训练&ndash;推理数值对齐测试、MATH-500 分难度明细与塌缩解剖放在附录。所有量化目前在 bf16 中模拟实现，尚未接入打包低 bit 解码 kernel。</p>
+
+<h2 id="short"><span class="lang-en">The short version</span><span class="lang-zh">核心摘要</span></h2>
+<ul class="short lang-en">
+  <li><strong>KV precision is treated as a serving knob outside the model; we move it inside the policy.</strong> Existing work either runs training-free quantization/eviction heuristics (KIVI, BreadthKV, ThinKV) or trains binary RL eviction only (Neural Garbage Collection, 0/16-bit). Lockgate trains a lightweight (~1M-parameter) head alongside LoRA with verifiable math rewards and a memory-time cost, choosing $b_p \in \{0, 2, 4\}$ bits per 32-token page.</li>
+  <li><strong>Decide at window exit, not at token write.</strong> Practical KV quantizers already keep a 64-token bf16 recent window. Committing page $p$&rsquo;s archival bit-width only when it leaves that window gives 64 tokens of local lookahead for free, keeps archival strictly write-once ($O(L/P)$ actions), and permits exact single-pass parallel training via disjoint 2-way attention.</li>
+  <li><strong>Training-free methods fall off a cliff below ~9M effective bit-steps.</strong> On R1-1.5B (MATH-500, 150 held-out problems), KIVI-2 is nearly lossless (60.7% vs 59.3% bf16, 19.5M vs 84.3M), KIVI-1 collapses completely (0.0%, 100% derailment), pure bf16 attention eviction crashes to 32.7% at 11.8M, and BreadthKV drops from 58.7% (12.0M) to 54.7% (9.2M), 38.0% (7.7M), and 26.7% (7.0M).</li>
+  <li><strong>Static RL confounder controls are strong and mandatory.</strong> Training the same LoRA with the same memory-time reward and fixed bits already lifts accuracy to 69.3% (fixed 4-bit, 21.0M) and 65.3% (fixed 2-bit with STE, 14.84M) by shortening rambling chains of thought. Any learned-precision claim must beat both, not just training-free KIVI.</li>
+  <li><strong>Pure outcome rewards induce content and difficulty specialization, plus a first head-to-head win over static 2-bit QAT-GRPO.</strong> Without any prompt-protection heuristic, dynamic policies retain 70&ndash;98% of prompt pages (mostly 4-bit) while dropping CoT scratchwork, and allocate +22&ndash;35% more archived bits to Level 4&ndash;5 problems than Level 1&ndash;2. At Step 15, KIVI-2-warm-started Lockgate reaches 68.0% at 14.78M against 65.3% at 14.84M for static-2-bit QAT-GRPO.</li>
+  <li><strong>Three RL traps had to be solved in practice:</strong> a one-way 0-bit ratchet under gated rewards (fixed by a target-budget hinge), CoT length bloat under uncoupled bit penalties (fixed by a coupled anti-bloat precision reward), and greedy <code>argmax</code> blackouts at evaluation (fixed by a single inference-time logit-bias knob $\delta_0$ that sweeps a continuous Pareto curve from one checkpoint).</li>
+</ul>
+<ul class="short lang-zh">
+  <li><strong>把 KV 精度从模型外部的 serving 规则，挪进模型自己的策略里。</strong>现有工作要么是 training-free 启发式量化/驱逐（KIVI、BreadthKV、ThinKV），要么只用 RL 学二元驱逐（Neural Garbage Collection，0/16-bit）。Lockgate 仅加一个约 1M 参数的轻量策略头与 LoRA 联合做 GRPO，由可验证数学奖励与 memory-time 成本共同驱动，为每 32-token page 决定归档位宽 $b_p \in \{0, 2, 4\}$。</li>
+  <li><strong>在“出滑窗”时定级，而不是刚写完 token 就盲猜。</strong>实用 KV 量化器本身都保留最近 64 个 token 的 bf16 滑窗。等 page $p$ 离开滑窗那一刻再决定归档位宽，既白嫖了 64 个 token 的局部前瞻，又保持归档区严格 write-once（总决策仅 $O(L/P)$ 次），还能用两路互不相交的 exact attention 一次并行反传。</li>
+  <li><strong>Training-free 方法在 ~9M 有效 bit-steps 以下集体跌下悬崖。</strong>在 R1-1.5B（MATH-500 150 题留出集）上，KIVI-2 几乎无损（60.7% vs bf16 59.3%，19.5M vs 84.3M），KIVI-1 全崩（0.0%、100% 跑飞），纯 bf16 注意力驱逐在 11.8M 跌到 32.7%，而 BreadthKV 从 58.7%（12.0M）一路掉到 54.7%（9.2M）、38.0%（7.7M）和 26.7%（7.0M）。</li>
+  <li><strong>静态 RL 混淆对照组极强且必不可少。</strong>同样一套 LoRA + memory-time 奖励，仅锁死固定位宽，靠压缩冗余 CoT 就能把准确率推到 69.3%（固定 4-bit，21.0M）和 65.3%（固定 2-bit + STE，14.84M）。任何“动态学精度”的主张都必须赢过这两组对照，而不能只跟 training-free KIVI 比。</li>
+  <li><strong>纯结果奖励就能自发学出内容与难度分化，并首次正面压过静态 2-bit QAT-GRPO。</strong>不写任何 Prompt 保护规则，动态策略自发保留了 70&ndash;98% 的题干页（主用 4-bit）而激进丢弃草稿 CoT，且给 L4&ndash;L5 难题多分配 +22&ndash;35% 的归档 bit。第 15 步上，KIVI-2 暖启动的 Lockgate 拿到 68.0%（14.78M），高于静态 2-bit QAT-GRPO 的 65.3%（14.84M）。</li>
+  <li><strong>实战排掉了三个通用 RL 陷阱：</strong>门控奖励导致的 0-bit 单向棘轮（用目标预算 Hinge 根除）、不耦合长度惩罚引发的 CoT 膨胀（用防膨胀耦合奖励解决），以及评测期直接 <code>argmax</code> 造成的全黑屏拍平（用单个推理偏置标量 $\delta_0$ 从同一 checkpoint 扫出连续 Pareto 曲线）。</li>
+</ul>
+
+<h2 id="observation"><span class="lang-en">1. Observation: the memory-time bill and the sub-2-bit cliff</span><span class="lang-zh">1. 观察：Memory-Time 账本与 2-bit 以下的断崖</span></h2>
+<p class="lang-en">During autoregressive decode, every archived KV page is read from HBM at every subsequent step. Peak memory scales as $L \cdot \bar b$, which governs capacity and OOMs, but decode bandwidth and multi-tenant memory occupancy scale as <strong>memory-time</strong>:</p>
+<p class="lang-zh">自回归解码受显存带宽约束：每个归档的 KV page 写入后，后续每生成一个 token 都要把它从 HBM 重读一遍。峰值显存按 $L \cdot \bar b$ 增长（决定会不会 OOM），但真实解码带宽与多租户显存占用成本按 <strong>memory-time</strong> 累积：</p>
+<div class="eqn">$$\mathrm{MT}(\tau) \;=\; \sum_{p=1}^{N} e(b_p)\,P_p\,T_p , \qquad T_p \;=\; \max\!\big(0,\; L - t_{\text{exit}}(p)\big),$$</div>
+<p class="where lang-en">$P_p \le 32$ is the number of tokens in page $p$, $t_{\text{exit}}(p)$ is the decode step at which page $p$ leaves the bf16 sliding window, and $e(b)$ is the honest effective bits per scalar element including group scales and zero-points ($e(0)=0$, $e(2)=2.75$, $e(4)=4.75$, $e(16)=16.0$ for 32-token per-channel K and 64-element per-token V with fp16 metadata). Early pages stay resident for the whole chain of thought, so a bit saved on page 1 reduces memory-time by roughly 40&times; more than a bit saved near the end.</p>
+<p class="where lang-zh">$P_p \le 32$ 为第 $p$ 页的 token 数，$t_{\text{exit}}(p)$ 是它滑出 bf16 窗口的步数，$e(b)$ 为计入分组 scale/zero-point 元数据后的真实有效位宽（32-token per-channel K、64-element per-token V、fp16 元数据下：$e(0)=0$，$e(2)=2.75$，$e(4)=4.75$，$e(16)=16.0$）。早期页面在整个推理过程里反复被读，第 1 页省 1 bit 带来的 memory-time 节省大约是末尾页面的 40&times;。</p>
+
+<p class="lang-en">This creates a clean rate&ndash;distortion tension. If page $p$ accumulates total downstream attention mass $A_p = \sum_{\tau > t_{\text{exit}}(p)} \alpha_{p,\tau}$ and quantization distortion scales as $D(b_p) \propto 4^{-b_p}$, minimizing $\sum_p A_p D(b_p) + \lambda \sum_p b_p T_p$ yields</p>
+<p class="lang-zh">由此直接推出一个干净的率失真张力。设第 $p$ 页在剩余寿命内收到的下游总注意力质量为 $A_p = \sum_{\tau > t_{\text{exit}}(p)} \alpha_{p,\tau}$，量化失真按 $D(b_p) \propto 4^{-b_p}$ 衰减，最小化 $\sum_p A_p D(b_p) + \lambda \sum_p b_p T_p$ 的一阶最优条件为：</p>
+<div class="eqn">$$-D'(b_p) \;=\; \lambda\,\frac{T_p}{A_p} \;\;\Longrightarrow\;\; b_p^* \;\propto\; \log_4\!\left(\frac{A_p}{T_p}\right) + \text{const}.$$</div>
+<p class="lang-en">Optimal bit-width tracks <em>average attention density per remaining step</em> ($A_p/T_p$), not total attention times lifetime. An early scratchpad page used briefly and never revisited ($A_p = O(1), T_p \gg 1$) has $A_p/T_p \to 0$ and should be evicted to 0-bit immediately; a problem statement or core lemma consulted persistently ($A_p \propto T_p$) keeps $A_p/T_p$ high and earns 4-bit.</p>
+<p class="lang-zh">最优位宽取决于<strong>剩余每步的平均注意力密度 $A_p / T_p$</strong>，而不是“总注意力 &times; 剩余寿命”。一条早期写下的局部草稿页如果只被紧挨着的几步用到（$A_p = O(1), T_p \gg 1$），则 $A_p/T_p \to 0$，理应尽早 0-bit 排空；而全程被反复回看的题干条件或核心引理（$A_p \propto T_p$）保持高密度，才配得上 4-bit。</p>
+
+<p class="lang-en">Before training anything, we mapped the exact training-free operating cliff on <code>DeepSeek-R1-Distill-Qwen-1.5B</code> across 150 stratified held-out MATH-500 problems (30% of each difficulty level, <code>max_new_tokens=4096</code>, temperature 0.6, top-p 0.95, <code>page_size=32</code>, 32-token sink, 64-token bf16 window).</p>
+<p class="lang-zh">在启动任何 RL 之前，我们先把 <code>DeepSeek-R1-Distill-Qwen-1.5B</code> 的 training-free 性能断崖完整测了一遍：150 题按 L1&ndash;L5 分层抽取的 MATH-500 留出集（每档 30%），<code>max_new_tokens=4096</code>，温度 0.6、top-p 0.95，<code>page_size=32</code>，32-token sink + 64-token bf16 滑窗。</p>
+
+<figure>
+<div class="legend">
+  <span><svg width="22" height="12" aria-hidden="true"><line x1="1" y1="6" x2="21" y2="6" stroke="#8a8a8e" stroke-width="1.8"/><circle cx="11" cy="6" r="3.5" fill="#8a8a8e"/></svg><span class="lang-en">Training-free (BF16 / KIVI / BreadthKV)</span><span class="lang-zh">Training-free（BF16 / KIVI / BreadthKV）</span></span>
+  <span><svg width="22" height="12" aria-hidden="true"><rect x="7" y="2" width="8" height="8" fill="#fdf0ea" stroke="#d95926" stroke-width="1.6"/></svg><span class="lang-en">Pure / binary eviction</span><span class="lang-zh">纯驱逐 / 二元 RL 驱逐</span></span>
+  <span><svg width="22" height="12" aria-hidden="true"><polygon points="11,1 16,10 6,10" fill="#1b9e6c"/></svg><span class="lang-en">RL static controls (4-bit / 2-bit QAT)</span><span class="lang-zh">RL 静态对照组（4-bit / 2-bit QAT）</span></span>
+  <span><svg width="22" height="12" aria-hidden="true"><circle cx="11" cy="6" r="4.5" fill="#2F63AE"/></svg><span class="lang-en">Lockgate (learned {0,2,4})</span><span class="lang-zh">Lockgate（学出的 {0,2,4}）</span></span>
+</div>
+<svg id="pareto-svg" viewBox="0 0 720 350" role="img" aria-label="Held-out MATH-500 accuracy versus effective decode memory-time (M bit-steps, log scale) comparing training-free baselines, pure eviction, RL static controls, and Lockgate.">
+  <defs>
+    <marker id="ahP" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#2F63AE"/></marker>
+  </defs>
+  <g stroke="#eeeeee" stroke-width="1">
+    <line x1="62" y1="294" x2="695" y2="294"/>
+    <line x1="62" y1="244.5" x2="695" y2="244.5"/>
+    <line x1="62" y1="195.1" x2="695" y2="195.1"/>
+    <line x1="62" y1="145.6" x2="695" y2="145.6"/>
+    <line x1="62" y1="96.2" x2="695" y2="96.2"/>
+    <line x1="62" y1="46.7" x2="695" y2="46.7"/>
+  </g>
+  <rect x="62" y="22" width="91.2" height="272" fill="#f6f7f9" opacity="0.8"/>
+  <text class="lang-en" x="107.6" y="38" text-anchor="middle" font-size="10.5" fill="#888" font-style="italic">cliff (&lt;9M)</text>
+  <text class="lang-zh" x="107.6" y="38" text-anchor="middle" font-size="10.5" fill="#888">断崖区 (&lt;9M)</text>
+
+  <g stroke="#eeeeee" stroke-width="1">
+    <line x1="96.6" y1="22" x2="96.6" y2="294"/>
+    <line x1="176.9" y1="22" x2="176.9" y2="294"/>
+    <line x1="268.1" y1="22" x2="268.1" y2="294"/>
+    <line x1="332.9" y1="22" x2="332.9" y2="294"/>
+    <line x1="424.1" y1="22" x2="424.1" y2="294"/>
+    <line x1="539.0" y1="22" x2="539.0" y2="294"/>
+    <line x1="658.4" y1="22" x2="658.4" y2="294"/>
+  </g>
+  <line x1="62" y1="294" x2="695" y2="294" stroke="#999" stroke-width="1.2"/>
+  <line x1="62" y1="22" x2="62" y2="294" stroke="#999" stroke-width="1.2"/>
+
+  <g font-size="11" fill="#555" text-anchor="end">
+    <text x="54" y="298">20%</text>
+    <text x="54" y="248.5">30%</text>
+    <text x="54" y="199.1">40%</text>
+    <text x="54" y="149.6">50%</text>
+    <text x="54" y="100.2">60%</text>
+    <text x="54" y="50.7">70%</text>
+  </g>
+  <g font-size="11" fill="#555" text-anchor="middle">
+    <text x="96.6" y="311">7M</text>
+    <text x="176.9" y="311">10M</text>
+    <text x="268.1" y="311">15M</text>
+    <text x="332.9" y="311">20M</text>
+    <text x="424.1" y="311">30M</text>
+    <text x="539.0" y="311">50M</text>
+    <text x="658.4" y="311">85M</text>
+  </g>
+  <text class="lang-en" x="378" y="335" text-anchor="middle" font-size="12" fill="#555">Effective decode memory-time (M bit-steps, log scale &mdash; lower is cheaper)</text>
+  <text class="lang-zh" x="378" y="335" text-anchor="middle" font-size="12" fill="#555">有效解码 Memory-Time（M bit-steps，对数坐标，越左越省）</text>
+  <text class="lang-en" x="17" y="158" text-anchor="middle" font-size="12" fill="#555" transform="rotate(-90 17 158)">MATH-500 held-out pass@1</text>
+  <text class="lang-zh" x="17" y="158" text-anchor="middle" font-size="12" fill="#555" transform="rotate(-90 17 158)">MATH-500 留出集 pass@1</text>
+
+  <polyline fill="none" stroke="#8a8a8e" stroke-width="2" points="95.0,260.9 118.4,205.0 158.4,122.4 218.7,102.6 326.8,92.7 399.0,79.9 656.5,99.6"/>
+  <line x1="129.8" y1="267.8" x2="359.5" y2="125.9" stroke="#2F63AE" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#ahP)"/>
+  <text class="lang-en" x="248" y="185" font-size="10.5" fill="#2F63AE" transform="rotate(-32 248 185)">&delta;<tspan baseline-shift="sub" font-size="8">0</tspan>: 0 &rarr; &minus;2.0 (frozen LLM)</text>
+  <text class="lang-zh" x="248" y="185" font-size="10.5" fill="#2F63AE" transform="rotate(-32 248 185)">&delta;<tspan baseline-shift="sub" font-size="8">0</tspan>: 0 &rarr; &minus;2.0（冻结基座）</text>
+
+  <circle class="pt" cx="95.0" cy="260.9" r="4.2" fill="#8a8a8e" stroke="#fff" stroke-width="1.2"
+    data-tip="TF: BreadthKV cap16|Acc: 26.7% (trunc 61.3%)|EffMT: 6.95M · Peak: 2.2K · AvgB: 1.58"
+    data-tip-zh="Training-free：BreadthKV cap16|准确率 26.7%（截断 61.3%）|有效 MT：6.95M · 峰值 2.2K · 均位宽 1.58"/>
+  <circle class="pt" cx="118.4" cy="205.0" r="4.2" fill="#8a8a8e" stroke="#fff" stroke-width="1.2"
+    data-tip="TF: BreadthKV cap32|Acc: 38.0% (trunc 53.3%)|EffMT: 7.71M · Peak: 2.5K · AvgB: 1.84"
+    data-tip-zh="Training-free：BreadthKV cap32|准确率 38.0%（截断 53.3%）|有效 MT：7.71M · 峰值 2.5K · 均位宽 1.84"/>
+  <circle class="pt" cx="158.4" cy="122.4" r="4.2" fill="#8a8a8e" stroke="#fff" stroke-width="1.2"
+    data-tip="TF: BreadthKV cap64|Acc: 54.7% (trunc 44.7%)|EffMT: 9.21M · Peak: 3.2K · AvgB: 2.30"
+    data-tip-zh="Training-free：BreadthKV cap64|准确率 54.7%（截断 44.7%）|有效 MT：9.21M · 峰值 3.2K · 均位宽 2.30"/>
+  <circle class="pt" cx="218.7" cy="102.6" r="4.2" fill="#8a8a8e" stroke="#fff" stroke-width="1.2"
+    data-tip="TF: BreadthKV cap128|Acc: 58.7% (trunc 41.3%)|EffMT: 12.04M · Peak: 4.6K · AvgB: 2.97"
+    data-tip-zh="Training-free：BreadthKV cap128|准确率 58.7%（截断 41.3%）|有效 MT：12.04M · 峰值 4.6K · 均位宽 2.97"/>
+  <circle class="pt" cx="326.8" cy="92.7" r="4.2" fill="#8a8a8e" stroke="#fff" stroke-width="1.2"
+    data-tip="TF: KIVI-2 (uniform 2-bit)|Acc: 60.7% (trunc 42.0%)|EffMT: 19.46M · Peak: 10.0K · AvgB: 3.90"
+    data-tip-zh="Training-free：KIVI-2（全 2-bit）|准确率 60.7%（截断 42.0%）|有效 MT：19.46M · 峰值 10.0K · 均位宽 3.90"/>
+  <circle class="pt" cx="399.0" cy="79.9" r="4.2" fill="#8a8a8e" stroke="#fff" stroke-width="1.2"
+    data-tip="TF: KIVI-4 (uniform 4-bit)|Acc: 63.3% (trunc 36.0%)|EffMT: 26.84M · Peak: 15.0K · AvgB: 5.81"
+    data-tip-zh="Training-free：KIVI-4（全 4-bit）|准确率 63.3%（截断 36.0%）|有效 MT：26.84M · 峰值 15.0K · 均位宽 5.81"/>
+  <circle class="pt" cx="656.5" cy="99.6" r="4.2" fill="#8a8a8e" stroke="#fff" stroke-width="1.2"
+    data-tip="TF: BF16 (dense KV)|Acc: 59.3% (trunc 40.7%)|EffMT: 84.30M · Peak: 48.4K · AvgB: 16.00"
+    data-tip-zh="Training-free：BF16（全精度）|准确率 59.3%（截断 40.7%）|有效 MT：84.30M · 峰值 48.4K · 均位宽 16.00"/>
+
+  <rect class="pt" x="210.9" y="227.2" width="8" height="8" fill="#fdf0ea" stroke="#d95926" stroke-width="1.6"
+    data-tip="TF: Pure BF16 Eviction (cap128)|Acc: 32.7% (trunc 56.0%)|EffMT: 11.84M · Peak: 3.9K · AvgB: 2.91"
+    data-tip-zh="Training-free：纯 BF16 驱逐 cap128|准确率 32.7%（截断 56.0%）|有效 MT：11.84M · 峰值 3.9K · 均位宽 2.91"/>
+  <rect class="pt" x="279.6" y="201.0" width="8" height="8" fill="#fdf0ea" stroke="#d95926" stroke-width="1.6"
+    data-tip="RL: Binary Eviction {0,16} @15|Acc: 38.0% (trunc 62.0%)|EffMT: 16.09M · Peak: 7.1K · 0b:90% 16b:10%"
+    data-tip-zh="RL 二元驱逐 {0,16} @15|准确率 38.0%（截断 62.0%）|有效 MT：16.09M · 峰值 7.1K · 0b:90% 16b:10%"/>
+
+  <polygon class="pt" points="265.7,63.5 271.2,73.5 260.2,73.5" fill="#1b9e6c" stroke="#fff" stroke-width="1"
+    data-tip="RL: Static 2-bit QAT-GRPO @15|Acc: 65.3% (trunc 29.3%)|EffMT: 14.84M · Peak: 8.5K · len 2449"
+    data-tip-zh="RL 静态 2-bit QAT-GRPO @15|准确率 65.3%（截断 29.3%）|有效 MT：14.84M · 峰值 8.5K · 均长 2449"/>
+  <polygon class="pt" points="344.2,43.7 349.7,53.7 338.7,53.7" fill="#1b9e6c" stroke="#fff" stroke-width="1"
+    data-tip="RL: Static 4-bit Length-GRPO @15|Acc: 69.3% (trunc 25.3%)|EffMT: 21.02M · Peak: 12.9K · len 2352"
+    data-tip-zh="RL 静态 4-bit 长度控制 @15|准确率 69.3%（截断 25.3%）|有效 MT：21.02M · 峰值 12.9K · 均长 2352"/>
+
+  <circle class="pt" cx="264.8" cy="56.6" r="6" fill="#2F63AE" stroke="#fff" stroke-width="1.6"
+    data-tip="Lockgate (KIVI-2 warm start) @15|Acc: 68.0% (trunc 28.0%)|EffMT: 14.78M · Peak: 8.5K · +2.7 pp vs static-2bit QAT"
+    data-tip-zh="Lockgate（KIVI-2 暖启动）@15|准确率 68.0%（截断 28.0%）|有效 MT：14.78M · 峰值 8.5K · 胜过静态 2-bit QAT +2.7 pp"/>
+  <circle class="pt" cx="103.0" cy="231.2" r="4.5" fill="#eef3fa" stroke="#2F63AE" stroke-width="1.8"
+    data-tip="Lockgate v1 tight @15 (argmax)|Acc: 32.7% (+6.0 pp vs cap16)|EffMT: 7.20M · Peak: 2.5K · 0b:94%"
+    data-tip-zh="Lockgate v1 tight @15（argmax）|准确率 32.7%（高过 cap16 +6.0 pp）|有效 MT：7.20M · 峰值 2.5K · 0b:94%"/>
+  <circle class="pt" cx="129.8" cy="267.8" r="4.2" fill="#eef3fa" stroke="#2F63AE" stroke-width="1.6"
+    data-tip="Lockgate head-only @15 (δ0=0)|Acc: 25.3% (argmax blackout)|EffMT: 8.11M · Peak: 2.4K · 0b:97%"
+    data-tip-zh="Lockgate 仅策略头 @15（δ0=0）|准确率 25.3%（argmax 拍平黑屏）|有效 MT：8.11M · 峰值 2.4K · 0b:97%"/>
+  <circle class="pt" cx="359.5" cy="125.9" r="4.5" fill="#eef3fa" stroke="#2F63AE" stroke-width="1.8"
+    data-tip="Lockgate head-only @15 (δ0=-2.0)|Acc: 54.0% (frozen LLM)|EffMT: 22.51M · Prompt 98% kept, 33% CoT dropped"
+    data-tip-zh="Lockgate 仅策略头 @15（δ0=-2.0）|准确率 54.0%（基座冻结）|有效 MT：22.51M · Prompt 98% 保留，CoT 丢弃 33%"/>
+
+  <g font-size="10.5" fill="#555">
+    <text x="656.5" y="116" text-anchor="middle">BF16 (59.3%)</text>
+    <text x="399" y="71" text-anchor="middle">KIVI-4 (63.3%)</text>
+    <text x="326.8" y="109" text-anchor="middle">KIVI-2 (60.7%)</text>
+    <text x="218" y="119" text-anchor="middle">cap128</text>
+    <text x="150" y="116" text-anchor="end">cap64</text>
+    <text x="126" y="203">cap32 (38%)</text>
+    <text x="90" y="276" text-anchor="middle">cap16</text>
+    <text x="215" y="249" text-anchor="middle" fill="#d95926">Evict-BF16 (32.7%)</text>
+    <text x="292" y="209" fill="#d95926">RL {0,16} (38.0%)</text>
+    <text x="355" y="49" fill="#1b9e6c" font-weight="600">RL static 4b (69.3%)</text>
+    <text x="275" y="75" fill="#1b9e6c" font-weight="600">RL static 2b QAT (65.3%)</text>
+    <text x="255" y="45" text-anchor="end" fill="#2F63AE" font-weight="700">Lockgate @15 (68.0%)</text>
+    <text x="368" y="129" fill="#2F63AE">head-only (&delta;<tspan baseline-shift="sub" font-size="8">0</tspan>=&minus;2)</text>
+  </g>
+</svg>
+<div id="pareto-tip" class="tip"></div>
+<figcaption class="lang-en">Held-out MATH-500 pass@1 (150 problems, 4096-token cap) against effective decode memory-time (log scale, including fp16 scale/zero-point metadata). Training-free methods collapse sharply below 9M bit-steps. RL with a memory-time reward shifts the entire frontier up and left; warm-started Lockgate reaches 68.0% at 14.78M, above static 2-bit QAT-GRPO (65.3% at 14.84M). Hover any point for details.</figcaption>
+<figcaption class="lang-zh">MATH-500 150 题留出集 pass@1（4096 token 上限）随有效解码 memory-time 的变化（对数横轴，已计入 fp16 scale/zero-point 元数据）。Training-free 方法在 9M bit-steps 以下断崖崩盘；带 memory-time 奖励的 RL 将整条前沿推向左上角，暖启动 Lockgate 在 14.78M 达到 68.0%，超过静态 2-bit QAT-GRPO（65.3% @ 14.84M）。鼠标悬停任意点查看明细。</figcaption>
+</figure>
+
+<p class="lang-en">Three empirical facts fall straight out of the baseline sweep:</p>
+<p class="lang-zh">这轮摸底直接给出三个硬事实：</p>
+<ul class="lang-en">
+  <li><strong>Uniform 1-bit is unusable; uniform 2-bit is nearly lossless.</strong> On R1-1.5B, KIVI-1 derails 100% of problems (0.0% accuracy on the first 50 problems, all hitting the 4096-token cap). KIVI-2 with 32-token per-channel K and 64-element per-token V holds 60.7% against 59.3% for bf16 while cutting memory-time 4.3&times; (84.3M &rarr; 19.5M).</li>
+  <li><strong>Pure eviction breaks long CoT.</strong> At 11.84M memory-time, pure bf16 attention eviction (<code>evict_bf16_cap128</code>) loses 26.6 points against bf16 (32.7%) and pushes truncation from 40.7% to 56.0%. At the same byte cap, BreadthKV (2-bit + attention eviction, <code>cap128</code>) holds 58.7%.</li>
+  <li><strong>The useful action space is $\{0, 2, 4\}$, not $\{2, 4, 8, 16\}$.</strong> Because 4-bit is already lossless (63.3%) and 2-bit nearly so (60.7%), restricting a learned policy to non-zero quantization leaves less than a 1.8&times; spread in effective bytes (2.75 vs 4.75 bits). Including 0-bit unifies eviction and quantization so the policy can drop dead reasoning branches below the 2-bit floor while reserving 2-bit for breadth and 4-bit for numerical anchors.</li>
+</ul>
+<ul class="lang-zh">
+  <li><strong>均匀 1-bit 完全不可用，均匀 2-bit 已经接近无损。</strong>R1-1.5B 上 KIVI-1 在前 50 题 100% 跑飞（0.0% 准确率，全部撞满 4096 上限）；而 KIVI-2（32-token per-channel K + 64-element per-token V）在 19.5M memory-time 下拿到 60.7%（bf16 为 59.3%、84.3M），压缩 4.3&times; 几乎零掉点。</li>
+  <li><strong>纯驱逐会打断长思维链。</strong>在 11.84M memory-time 下，纯 bf16 注意力驱逐（<code>evict_bf16_cap128</code>）骤降到 32.7%（比 bf16 掉 26.6 个点），截断率从 40.7% 飙到 56.0%；同样字节上限下，2-bit 量化加驱逐的 BreadthKV（<code>cap128</code>）稳在 58.7%。</li>
+  <li><strong>有效动作空间应是 $\{0, 2, 4\}$，而不是 $\{2, 4, 8, 16\}$。</strong>既然 4-bit 已无损（63.3%）且 2-bit 接近无损（60.7%），只做非零量化在有效字节上只剩不到 1.8&times; 的跨度（2.75 vs 4.75 bit）。把 0-bit 纳进同一精度谱，策略才能在死分支草稿上打穿 2-bit 下限，同时用 2-bit 保广度、用 4-bit 保关键数值锚点。</li>
+</ul>
+
+<h2 id="method"><span class="lang-en">2. Method</span><span class="lang-zh">2. 方法</span></h2>
+<p class="lang-en">Lockgate adds a lightweight decision head $\pi_\phi$ (~1.0M parameters, 0.06% of the 1.5B backbone) that assigns each 32-token KV page a permanent archival precision $b_p \in \{0, 2, 4\}$ at the moment it leaves the recent bf16 window. Page 0 (first 32 tokens) stays in bf16 as an attention sink; the current page $q = \lfloor t/P \rfloor$ and its two predecessors $\{q-2, q-1\}$ stay in bf16 as the local window ($W=2$ pages, 64&ndash;96 tokens).</p>
+<p class="lang-zh">Lockgate 在基座上挂载一个仅 ~1.0M 参数的轻量决策头 $\pi_\phi$（占 1.5B 模型的 0.06%），在每个 32-token KV page 离开最近 bf16 滑窗的那一刻，为其一次性指定永久归档位宽 $b_p \in \{0, 2, 4\}$。第 0 页（前 32 个 token）固定保留 bf16 作为 attention sink；当前页 $q = \lfloor t/P \rfloor$ 与紧邻前两页 $\{q-2, q-1\}$ 保留 bf16 作为局部滑窗（$W=2$ 页，64&ndash;96 token）。</p>
+
+<figure>
+<div class="legend">
+  <span><svg width="22" height="12" aria-hidden="true"><rect x="1" y="1" width="20" height="10" rx="2" fill="#e4e4e4" stroke="#9a9a9a"/></svg><span class="lang-en">BF16 sink / recent window (Stream 1)</span><span class="lang-zh">BF16 sink / 局部滑窗（通路 1）</span></span>
+  <span><svg width="22" height="12" aria-hidden="true"><rect x="1" y="1" width="20" height="10" rx="2" fill="#eef3fa" stroke="#2F63AE"/></svg><span class="lang-en">Archived quantized page (Stream 2: 2b / 4b)</span><span class="lang-zh">归档量化页（通路 2：2b / 4b）</span></span>
+  <span><svg width="22" height="12" aria-hidden="true"><rect x="1" y="1" width="20" height="10" rx="2" fill="#fdf0ea" stroke="#d95926" stroke-dasharray="3 2"/></svg><span class="lang-en">Evicted page (0-bit, masked)</span><span class="lang-zh">驱逐页（0-bit，注意力屏蔽）</span></span>
+  <span><svg width="22" height="12" aria-hidden="true"><rect x="1" y="1" width="20" height="10" rx="2" fill="#2F63AE"/></svg><span class="lang-en">Lockgate head &pi;<tspan baseline-shift="sub" font-size="8">&phi;</tspan> (~1M params)</span><span class="lang-zh">Lockgate 策略头 &pi;<sub>&phi;</sub>（~1M 参数）</span></span>
+</div>
+<svg viewBox="0 0 720 325" role="img" aria-label="Top: Window-Exit Commitment during rollout. When page p exits the 2-page bf16 sliding window, Lockgate reads its pooled hidden state and the current lookahead state to assign 0, 2, or 4 bits permanently. Bottom: Exact disjoint 2-way attention during parallel GRPO training.">
+  <defs>
+    <marker id="ahM" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#2F63AE"/></marker>
+    <marker id="ahG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#888"/></marker>
+  </defs>
+
+  <text class="lang-en" x="10" y="18" font-size="12" font-weight="600" fill="#1c1c1e">A. Rollout: Window-Exit Commitment (write-once, 64-token lookahead)</text>
+  <text class="lang-zh" x="10" y="18" font-size="12" font-weight="600" fill="#1c1c1e">A. 推理采样：出窗一次性定级（Write-Once + 64-token 局部前瞻）</text>
+
+  <g font-size="11" text-anchor="middle">
+    <rect x="12" y="34" width="66" height="36" rx="4" fill="#e4e4e4" stroke="#9a9a9a"/>
+    <text x="45" y="50" fill="#1c1c1e" font-weight="600">P0</text>
+    <text x="45" y="64" font-size="9.5" fill="#555">sink bf16</text>
+
+    <rect x="86" y="34" width="66" height="36" rx="4" fill="#eef3fa" stroke="#2F63AE" stroke-width="1.6"/>
+    <text x="119" y="50" fill="#1c1c1e" font-weight="600">P1</text>
+    <text x="119" y="64" font-size="9.5" fill="#2F63AE">4-bit</text>
+
+    <rect x="160" y="34" width="66" height="36" rx="4" fill="#fdf0ea" stroke="#d95926" stroke-dasharray="3 2"/>
+    <text x="193" y="50" fill="#888">P2</text>
+    <text x="193" y="64" font-size="9.5" fill="#d95926">0-bit (drop)</text>
+
+    <rect x="234" y="34" width="66" height="36" rx="4" fill="#eef3fa" stroke="#2F63AE"/>
+    <text x="267" y="50" fill="#1c1c1e" font-weight="600">P3</text>
+    <text x="267" y="64" font-size="9.5" fill="#2F63AE">2-bit</text>
+
+    <rect x="316" y="32" width="90" height="40" rx="4" fill="#ffffff" stroke="#2F63AE" stroke-width="2"/>
+    <text x="361" y="49" fill="#2F63AE" font-weight="700">Page p = q&minus;3</text>
+    <text class="lang-en" x="361" y="64" font-size="9.5" fill="#555">exiting window</text>
+    <text class="lang-zh" x="361" y="64" font-size="9.5" fill="#555">正滑出窗口</text>
+
+    <rect x="416" y="27" width="286" height="50" rx="6" fill="none" stroke="#9a9a9a" stroke-dasharray="4 3"/>
+    <text class="lang-en" x="559" y="23" font-size="9.5" fill="#888">recent bf16 window (W = 2 pages + current)</text>
+    <text class="lang-zh" x="559" y="23" font-size="9.5" fill="#888">最近 bf16 滑窗（W = 2 页 + 当前页）</text>
+
+    <rect x="424" y="34" width="84" height="36" rx="4" fill="#e4e4e4" stroke="#9a9a9a"/>
+    <text x="466" y="50" fill="#1c1c1e" font-weight="600">P<tspan baseline-shift="sub" font-size="8">q&minus;2</tspan></text>
+    <text x="466" y="64" font-size="9.5" fill="#555">bf16</text>
+
+    <rect x="516" y="34" width="84" height="36" rx="4" fill="#e4e4e4" stroke="#9a9a9a"/>
+    <text x="558" y="50" fill="#1c1c1e" font-weight="600">P<tspan baseline-shift="sub" font-size="8">q&minus;1</tspan></text>
+    <text x="558" y="64" font-size="9.5" fill="#555">bf16</text>
+
+    <rect x="608" y="34" width="86" height="36" rx="4" fill="#e4e4e4" stroke="#9a9a9a"/>
+    <text x="651" y="50" fill="#1c1c1e" font-weight="600">P<tspan baseline-shift="sub" font-size="8">q</tspan> (t<tspan baseline-shift="sub" font-size="8">exit</tspan>)</text>
+    <text class="lang-en" x="651" y="64" font-size="9.5" fill="#555">bf16 lookahead</text>
+    <text class="lang-zh" x="651" y="64" font-size="9.5" fill="#555">前瞻状态</text>
+  </g>
+
+  <path d="M361,72 L361,114 L424,114" fill="none" stroke="#2F63AE" stroke-width="1.6" marker-end="url(#ahM)"/>
+  <text class="lang-en" x="353" y="99" text-anchor="end" font-size="10" fill="#555">mean state h&#772;<tspan baseline-shift="sub" font-size="8">p</tspan></text>
+  <text class="lang-zh" x="353" y="99" text-anchor="end" font-size="10" fill="#555">页均值 h&#772;<tspan baseline-shift="sub" font-size="8">p</tspan></text>
+  <path d="M651,70 L651,114 L574,114" fill="none" stroke="#2F63AE" stroke-width="1.6" marker-end="url(#ahM)"/>
+  <text x="658" y="99" text-anchor="start" font-size="10" fill="#555">h<tspan baseline-shift="sub" font-size="8">cur</tspan></text>
+
+  <rect x="428" y="96" width="142" height="36" rx="5" fill="#2F63AE"/>
+  <text x="499" y="112" text-anchor="middle" font-size="11.5" font-weight="600" fill="#fff">Lockgate &pi;<tspan baseline-shift="sub" font-size="8">&phi;</tspan></text>
+  <text x="499" y="125" text-anchor="middle" font-size="9.5" fill="#eef3fa">[h&#772;<tspan baseline-shift="sub" font-size="7">p</tspan>, h<tspan baseline-shift="sub" font-size="7">cur</tspan>, cos, pos] &rarr; {0,2,4}</text>
+
+  <path d="M428,123 L267,123 L267,74" fill="none" stroke="#888" stroke-width="1.3" stroke-dasharray="3 2" marker-end="url(#ahG)"/>
+  <text class="lang-en" x="335" y="137" text-anchor="middle" font-size="10" fill="#555">commit b<tspan baseline-shift="sub" font-size="8">p</tspan> once; never re-scored</text>
+  <text class="lang-zh" x="335" y="137" text-anchor="middle" font-size="10" fill="#555">一次性写入 b<tspan baseline-shift="sub" font-size="8">p</tspan>，后续无需重扫</text>
+
+  <line x1="10" y1="160" x2="710" y2="160" stroke="#e2e2e2" stroke-width="1"/>
+
+  <text class="lang-en" x="10" y="182" font-size="12" font-weight="600" fill="#1c1c1e">B. GRPO Training: Exact Disjoint 2-Way Attention (zero train&ndash;inference mismatch)</text>
+  <text class="lang-zh" x="10" y="182" font-size="12" font-weight="600" fill="#1c1c1e">B. GRPO 并行训练：互不相交的两路 Exact Attention（零训练&ndash;推理错位）</text>
+
+  <g font-size="10.5">
+    <rect x="12" y="206" width="110" height="72" rx="4" fill="#f6f7f9" stroke="#bdbdbd"/>
+    <text class="lang-en" x="67" y="232" text-anchor="middle" font-weight="600" fill="#1c1c1e">Full rollout</text>
+    <text class="lang-zh" x="67" y="232" text-anchor="middle" font-weight="600" fill="#1c1c1e">完整轨迹</text>
+    <text x="67" y="248" text-anchor="middle" font-size="10" fill="#555">[prompt + gen]</text>
+    <text class="lang-en" x="67" y="264" text-anchor="middle" font-size="9.5" fill="#888">Q, K, V in 1 pass</text>
+    <text class="lang-zh" x="67" y="264" text-anchor="middle" font-size="9.5" fill="#888">单次前向算 Q,K,V</text>
+
+    <path d="M122,226 L168,226" fill="none" stroke="#888" stroke-width="1.5" marker-end="url(#ahG)"/>
+    <rect x="172" y="198" width="218" height="44" rx="4" fill="#e4e4e4" stroke="#9a9a9a"/>
+    <text class="lang-en" x="281" y="216" text-anchor="middle" font-weight="600" fill="#1c1c1e">Stream 1 (BF16 KV, mask m<tspan baseline-shift="sub" font-size="8">1</tspan>)</text>
+    <text class="lang-zh" x="281" y="216" text-anchor="middle" font-weight="600" fill="#1c1c1e">通路 1（BF16 KV，掩码 m<tspan baseline-shift="sub" font-size="8">1</tspan>）</text>
+    <text x="281" y="232" text-anchor="middle" font-size="9.5" fill="#555">prefill &cup; sink P0 &cup; [q&minus;2, q]</text>
+
+    <path d="M122,260 L168,260" fill="none" stroke="#2F63AE" stroke-width="1.5" marker-end="url(#ahM)"/>
+    <rect x="172" y="252" width="218" height="44" rx="4" fill="#eef3fa" stroke="#2F63AE"/>
+    <text class="lang-en" x="281" y="270" text-anchor="middle" font-weight="600" fill="#2F63AE">Stream 2 (K<tspan baseline-shift="sub" font-size="8">q</tspan>, V<tspan baseline-shift="sub" font-size="8">q</tspan> + STE, mask m<tspan baseline-shift="sub" font-size="8">2</tspan>)</text>
+    <text class="lang-zh" x="281" y="270" text-anchor="middle" font-weight="600" fill="#2F63AE">通路 2（K<tspan baseline-shift="sub" font-size="8">q</tspan>, V<tspan baseline-shift="sub" font-size="8">q</tspan> + STE，掩码 m<tspan baseline-shift="sub" font-size="8">2</tspan>）</text>
+    <text x="281" y="286" text-anchor="middle" font-size="9.5" fill="#555">1 &le; p &le; q&minus;3, b<tspan baseline-shift="sub" font-size="8">p</tspan> &gt; 0</text>
+
+    <path d="M390,220 L436,242" fill="none" stroke="#888" stroke-width="1.5" marker-end="url(#ahG)"/>
+    <path d="M390,274 L436,252" fill="none" stroke="#2F63AE" stroke-width="1.5" marker-end="url(#ahM)"/>
+
+    <rect x="440" y="210" width="142" height="72" rx="4" fill="#ffffff" stroke="#2F63AE" stroke-width="1.6"/>
+    <text class="lang-en" x="511" y="232" text-anchor="middle" font-weight="600" fill="#1c1c1e">Single FP32 Softmax</text>
+    <text class="lang-zh" x="511" y="232" text-anchor="middle" font-weight="600" fill="#1c1c1e">单路 FP32 Softmax</text>
+    <text x="511" y="248" text-anchor="middle" font-size="9.5" fill="#555">m<tspan baseline-shift="sub" font-size="7">1</tspan> &cap; m<tspan baseline-shift="sub" font-size="7">2</tspan> = &empty;</text>
+    <text class="lang-en" x="511" y="264" text-anchor="middle" font-size="9.5" fill="#2F63AE">chunked Q (256 tok)</text>
+    <text class="lang-zh" x="511" y="264" text-anchor="middle" font-size="9.5" fill="#2F63AE">分块 Q（256 tok）</text>
+
+    <path d="M582,246 L612,246" fill="none" stroke="#2F63AE" stroke-width="1.5" marker-end="url(#ahM)"/>
+    <rect x="616" y="216" width="90" height="60" rx="4" fill="#ebf7f1" stroke="#1b9e6c"/>
+    <text x="661" y="238" text-anchor="middle" font-weight="600" fill="#1c1c1e">GRPO Loss</text>
+    <text x="661" y="253" text-anchor="middle" font-size="9.5" fill="#555">LM + &pi;<tspan baseline-shift="sub" font-size="7">&phi;</tspan></text>
+    <text x="661" y="266" text-anchor="middle" font-size="9" fill="#1b9e6c">|r&minus;1| = 0.014</text>
+  </g>
+</svg>
+<figcaption class="lang-en">Top: Window-Exit Commitment defers page $p$&rsquo;s archival decision by $W=2$ pages (64 tokens), giving the policy head local lookahead while keeping compressed storage strictly write-once. Bottom: during GRPO updates, every query attends over two strictly disjoint key sets&mdash;unquantized bf16 (Stream 1) and fake-quantized archived pages (Stream 2)&mdash;combined in one FP32-accumulated softmax. Both paths match to within 0.014 mean importance-ratio error.</figcaption>
+<figcaption class="lang-zh">上：出窗一次性定级把第 $p$ 页的归档决策延后 $W=2$ 页（64 token），让策略头获得局部前瞻，同时压缩区严格 write-once。下：GRPO 更新时每个 query 在两套严格互不相交的 key 集合——未量化 bf16（通路 1）与带 STE 模拟量化的归档页（通路 2）——上做单次 FP32 累加 softmax，推理与训练重要性比率平均误差仅 0.014。</figcaption>
+</figure>
+
+<h3><span class="lang-en">Window-exit policy</span><span class="lang-zh">出窗决策头</span></h3>
+<p class="lang-en">Every archived page $p \ge 1$ leaves the bf16 window at the exact token index</p>
+<p class="lang-zh">每个归档页 $p \ge 1$ 离开 bf16 滑窗的精确 token 位置为：</p>
+<div class="eqn">$$t_{\text{exit}}(p) \;=\; \max\!\big(L_{\text{prompt}} - 1,\; (p + W + 1)\,P - 1\big),$$</div>
+<p class="where lang-en">where $P=32$ and $W=2$. At $t_{\text{exit}}(p)$, token $t_{\text{exit}}(p)$ itself still attends to page $p$ in bf16; immediately afterward, $\pi_\phi$ reads the mean final-layer hidden state $\bar h_p$ of page $p$, the current lookahead state $h_{t_{\text{exit}}(p)}$, and four scalar context features (<code>is_prompt</code>, normalized page index, current page index, and $\cos(\bar h_p, h_{\text{cur}})$). It projects $\bar h_p$ and $h_{\text{cur}}$ to 256 dimensions, concatenates $[u, v, u \odot v, \text{scalars}]$, and outputs categorical logits over $\{0, 2, 4\}$. Pages given 0-bit are masked out for all queries $t &gt; t_{\text{exit}}(p)$; pages given 2-bit or 4-bit are fake-quantized in place (KIVI per-channel K over the 32-token page, per-token V in groups of 64).</p>
+<p class="where lang-zh">其中 $P=32, W=2$。在 $t_{\text{exit}}(p)$ 这一步，该 token 本身看到的仍是 bf16 的第 $p$ 页；紧接着 $\pi_\phi$ 读取第 $p$ 页末层隐状态均值 $\bar h_p$、当前前瞻隐状态 $h_{t_{\text{exit}}(p)}$ 与 4 个归一化标量特征（<code>is_prompt</code>、页号、当前页号与 $\cos(\bar h_p, h_{\text{cur}})$），分别投影到 256 维后拼接 $[u, v, u \odot v, \text{scalars}]$，输出 $\{0, 2, 4\}$ 的分类 logits。选 0-bit 则对后续所有 query $t &gt; t_{\text{exit}}(p)$ 屏蔽；选 2-bit 或 4-bit 则原地做 KIVI 风格模拟量化。</p>
+
+<h3><span class="lang-en">Exact 2-way attention for GRPO training</span><span class="lang-zh">GRPO 并行训练的 Exact 2-Way Attention</span></h3>
+<p class="lang-en">A subtle train&ndash;inference trap appears as soon as a sliding bf16 window is paired with quantized history: during rollout, queries inside page $q \le p + W$ saw page $p$ in bf16, whereas later queries $q &gt; p + W$ saw page $p$ quantized to $b_p$ bits (or evicted). Passing a single quantized $(K_q, V_q)$ tensor into FlashAttention during training breaks this rule and injects off-policy drift.</p>
+<p class="lang-zh">一旦同时存在 bf16 局部滑窗与量化历史，并行训练就会碰到一个隐蔽的训练&ndash;推理错位：推理时 $q \le p + W$ 的近处 query 看到的是 bf16 的第 $p$ 页，而 $q &gt; p + W$ 的远处 query 看到的是 $b_p$-bit 量化（或已驱逐）的第 $p$ 页。如果训练时把一套全局量化后的 $(K_q, V_q)$ 直接喂给 FlashAttention，近处 query 也会看到量化误差，直接破坏 GRPO 重要性比率。</p>
+<p class="lang-en">We solve this exactly by splitting every query block ($Q_{\text{chunk}} = 256$) over two strictly disjoint key masks: Stream 1 ($m_1$: prefill queries $t &lt; L_{\text{prompt}}$, sink page 0, and local window $p_s \ge p_t - W$) reads raw $(K, V)$; Stream 2 ($m_2$: decode queries $t \ge L_{\text{prompt}}$ attending to $1 \le p_s \le p_t - W - 1$ with $b_{p_s} &gt; 0$) reads quantized $(K_q, V_q)$ with a straight-through estimator (STE). Because $m_1 \cap m_2 = \emptyset$ and every query attends to itself in $m_1$, the two score tensors merge into a single exact softmax with zero empty-row NaNs. One engineering detail proved essential on Qwen2: key channels reach $|k| \approx 414$, so computing $QK^\top$ in bf16 caused a 153.9 score discrepancy against SDPA&rsquo;s FP32 accumulators; moving $QK^\top$ to FP32 cut the rollout-vs-training importance-ratio error to 0.014 (appendix A).</p>
+<p class="lang-zh">我们把每个 query 分块（$Q_{\text{chunk}} = 256$）拆到两套严格互不相交的掩码上精确求解：通路 1（$m_1$：prefill、sink 第 0 页及滑窗 $p_s \ge p_t - W$）读原始 $(K, V)$；通路 2（$m_2$：解码步看 $1 \le p_s \le p_t - W - 1$ 且 $b_{p_s} &gt; 0$ 的归档页）读带 STE 的 $(K_q, V_q)$。由于 $m_1 \cap m_2 = \emptyset$ 且每个 query 至少在 $m_1$ 中看见自己，两路分数直接合并进单次精确 softmax，即便全驱逐也不会出空行 NaN。在 Qwen2 上我们还抓到一个关键细节：Key 通道离群值高达 $|k| \approx 414$，用 bf16 算 $QK^\top$ 会比 SDPA 内部 FP32 累加偏出 153.9；把 $QK^\top$ 改到 FP32 后，真实训练第一步的重要性比率误差立刻降到 0.014（附录 A）。</p>
+
+<h3><span class="lang-en">Rewards and three RL failure modes</span><span class="lang-zh">奖励设计与实战踩出的三个 RL 失稳机理</span></h3>
+<p class="lang-en">Each training step samples 6 prompts &times; 8 rollouts (48 trajectories), grades answers symbolically, and runs 2 PPO-clipped GRPO epochs ($\epsilon=0.2$, LoRA rank 32 on all 7 linear projections, $\beta_{\text{KL}}=0.005$ against the adapter-disabled base model). Running the first version exposed three failure modes that are general to learned memory-precision RL:</p>
+<p class="lang-zh">每步采样 6 题 &times; 8 条轨迹（共 48 条），用符号等价校验打分，做 2 轮 PPO-clip GRPO 更新（$\epsilon=0.2$，全 7 个线性层 LoRA $r=32$，通过 <code>disable_adapter()</code> 零额外显存算 $\beta_{\text{KL}}=0.005$ 参考 KL）。首版（v1）实训暴露出三个在“学内存精度 RL”里非常通用的失稳机制：</p>
+<ol class="lang-en">
+  <li><strong>One-way 0-bit ratchet.</strong> Under a gated reward $R_{\text{prec}} = c \cdot (1 - \lambda_b\,\bar b_{\text{arch}}/e_{\max})$, easy prompts where all 8 rollouts succeed push bits monotonically toward 0; hard prompts where excessive eviction breaks all 8 rollouts have zero reward variance ($\sigma = 0$) and produce zero gradient to push bits back up. <em>Fix:</em> replace linear bit penalty with a target-budget hinge $\max(0, \bar b_{\text{arch}} - b_{\text{target}})$, which shuts off bit pressure once the target is met.</li>
+  <li><strong>Uncoupled CoT bloat.</strong> Because decode memory-time scales as $L^2$ while average bits scale linearly, length-normalized $R_{\text{prec}}$ can reward an eviction that lowers $\bar b_{\text{arch}}$ by 15% while confusing the model into 20% longer reasoning (+44% total memory-time). <em>Fix:</em> couple total memory-time directly into the precision reward, $R_{\text{prec}} = c \cdot \max(0.05,\; 1 - \lambda_{\text{MT}}\,\mathrm{MT}/\mathrm{MT}_{\text{ref}} - \lambda_b\,\text{hinge})$, and drop duplicate lifetime reweighting on the page PG loss.</li>
+  <li><strong>Greedy <code>argmax</code> snapping at eval.</strong> A stochastic policy with $P(0\text{-bit}) = 0.55$ keeps 45% of CoT pages during training, but taking <code>argmax</code> at test time snaps 98% of CoT pages to 0-bit (and symmetrically snaps a trained 27% eviction policy back to 1% when $P(2\text{-bit}) = 0.72$). <em>Fix:</em> add a single scalar inference-time bias $\delta_0$ to the 0-bit logit, letting one trained checkpoint sweep a smooth accuracy vs. memory-time curve.</li>
+</ol>
+<ol class="lang-zh">
+  <li><strong>0-bit 单向棘轮（One-way Ratchet）。</strong>在门控奖励 $R_{\text{prec}} = c \cdot (1 - \lambda_b\,\bar b_{\text{arch}}/e_{\max})$ 下，简单题 8 条全对时梯度永远单向把 bit 往 0 压；而过度驱逐导致难题 8 条全错时，组内方差 $\sigma = 0$，GRPO 跳过更新，没有任何反向梯度把 bit 拉回来。<em>解法：</em>改成目标预算 Hinge $\max(0, \bar b_{\text{arch}} - b_{\text{target}})$，达标后自动关闭压 bit 惩罚。</li>
+  <li><strong>不耦合导致的 CoT 膨胀。</strong>Memory-time 随 $L^2$ 增长，而平均 bit 只是线性项。仅看长度归一化位宽的 $R_{\text{prec}}$ 会奖励“省了 15% 位宽、却把 CoT 搞迷糊变长 20%（总 memory-time 反而涨 44%）”的劣质驱逐。<em>解法：</em>把总 memory-time 直接耦合进 $R_{\text{prec}} = c \cdot \max(0.05,\; 1 - \lambda_{\text{MT}}\,\mathrm{MT}/\mathrm{MT}_{\text{ref}} - \lambda_b\,\text{hinge})$，并去掉 page PG loss 上与 reward 重复的寿命加权。</li>
+  <li><strong>评测期 <code>argmax</code> 拍平失真。</strong>训练时随机策略若输出 $P(0\text{-bit})=0.55$，实际上还保留了 45% 的 CoT；但评测一取 <code>argmax</code> 就把 98% 的 CoT 瞬间拍黑（反过来，$P(2\text{-bit})=0.72, P(0\text{-bit})=0.27$ 时 <code>argmax</code> 又会把 27% 的驱逐拍回 1%）。<em>解法：</em>推理期给 0-bit logit 加单个标量偏置 $\delta_0$，一个 checkpoint 就能连续调节显存预算、扫出整条 Pareto 曲线。</li>
+</ol>
+
+<h2 id="experiments"><span class="lang-en">3. Experiments</span><span class="lang-zh">3. 实验</span></h2>
+<p class="lang-en"><strong>Setup.</strong> All runs use <code>DeepSeek-R1-Distill-Qwen-1.5B</code> on a deterministic stratified split of <code>HuggingFaceH4/MATH-500</code>: 350 training problems and 150 held-out evaluation problems (proportional across Levels 1&ndash;5, seed 42). Training uses <code>max_new_tokens=3072</code>; held-out evaluation matches the training-free harness verbatim (<code>max_new_tokens=4096</code>, temperature 0.6, top-p 0.95, 1 sample per problem). All effective bit numbers include fp16 scale/zero-point overhead. Code and logs stayed on local NVMe (zero bytes written to shared persistent storage).</p>
+<p class="lang-zh"><strong>实验设置。</strong>全部实验基于 <code>DeepSeek-R1-Distill-Qwen-1.5B</code> 与 <code>HuggingFaceH4/MATH-500</code> 确定性分层切分：350 题训练、150 题留出评测（L1&ndash;L5 按原比例分层，seed 42）。训练生成上限 3072 token，留出集评测与 training-free 基线完全同配置（上限 4096、温度 0.6、top-p 0.95、每题 1 样本）。全部有效 bit 均诚实计入 fp16 scale/zero-point 元数据；代码与日志全部放在本地 NVMe，零写入共享存储。</p>
+
+<p class="lang-en"><strong>Confounder controls.</strong> To separate learned per-page precision from (1) shorter CoT and (2) quantization-aware weight hardening, we trained two identical GRPO controls on the same prompts, LoRA config, and memory-time reward: <code>RL static 4-bit</code> (length-penalized GRPO + fixed KIVI-4) and <code>RL static 2-bit QAT</code> (length-penalized GRPO + fixed KIVI-2 with STE). We also trained an NGC-style binary RL eviction arm (<code>RL binary {0, 16}</code>) and a frozen-LLM <code>head-only</code> arm.</p>
+<p class="lang-zh"><strong>混淆变量控制。</strong>为了严格剥离（1）CoT 变短带来的收益与（2）带模拟量化训练带来的 QAT 权重鲁棒化收益，我们在完全相同的题目顺序、LoRA 配置与 memory-time 奖励下并行训练了两组静态对照：<code>RL static 4-bit</code>（只做长度优化 + 固定 KIVI-4）与 <code>RL static 2-bit QAT</code>（长度优化 + 固定 KIVI-2 + STE），并同时跑了 NGC 风格二元驱逐组（<code>RL binary {0, 16}</code>）和冻结基座的 <code>head-only</code> 组。</p>
+
+<div class="table-wrap"><table>
+<tr><th><span class="lang-en">method</span><span class="lang-zh">方法</span></th><th class="num">pass@1</th><th class="num"><span class="lang-en">trunc</span><span class="lang-zh">截断</span></th><th class="num"><span class="lang-en">gen tok</span><span class="lang-zh">均长</span></th><th class="num"><span class="lang-en">nom MT</span><span class="lang-zh">名义 MT</span></th><th class="num"><span class="lang-en">eff MT</span><span class="lang-zh">有效 MT</span></th><th class="num"><span class="lang-en">eff peak</span><span class="lang-zh">有效峰值</span></th><th class="num"><span class="lang-en">eff b/tok</span><span class="lang-zh">有效位宽</span></th></tr>
+<tr class="band"><td colspan="8"><span class="lang-en">Training-free baselines (R1-1.5B, 150 held-out MATH-500)</span><span class="lang-zh">Training-free 基线（R1-1.5B，150 题 MATH-500 留出集）</span></td></tr>
+<tr><td>BF16 (dense KV)</td><td class="num">59.3%</td><td class="num">40.7%</td><td class="num">2932</td><td class="num">84.30M</td><td class="num">84.30M</td><td class="num">48.4K</td><td class="num">16.00</td></tr>
+<tr><td>KIVI-4 (uniform 4-bit)</td><td class="num">63.3%</td><td class="num">36.0%</td><td class="num">2796</td><td class="num">23.39M</td><td class="num">26.84M</td><td class="num">15.0K</td><td class="num">5.81</td></tr>
+<tr><td>KIVI-2 (uniform 2-bit)</td><td class="num">60.7%</td><td class="num">42.0%</td><td class="num">2996</td><td class="num">15.62M</td><td class="num">19.46M</td><td class="num">10.0K</td><td class="num">3.90</td></tr>
+<tr><td>BreadthKV 2-bit cap128</td><td class="num">58.7%</td><td class="num">41.3%</td><td class="num">2936</td><td class="num">10.19M</td><td class="num">12.04M</td><td class="num">4.6K</td><td class="num">2.97</td></tr>
+<tr><td>BreadthKV 2-bit cap64</td><td class="num">54.7%</td><td class="num">44.7%</td><td class="num">2998</td><td class="num">8.17M</td><td class="num">9.21M</td><td class="num">3.2K</td><td class="num">2.30</td></tr>
+<tr><td>BreadthKV 2-bit cap32</td><td class="num">38.0%</td><td class="num">53.3%</td><td class="num">3127</td><td class="num">7.14M</td><td class="num">7.71M</td><td class="num">2.5K</td><td class="num">1.84</td></tr>
+<tr><td>BreadthKV 2-bit cap16</td><td class="num">26.7%</td><td class="num">61.3%</td><td class="num">3250</td><td class="num">6.64M</td><td class="num">6.95M</td><td class="num">2.2K</td><td class="num">1.58</td></tr>
+<tr><td>Pure BF16 eviction cap128</td><td class="num">32.7%</td><td class="num">56.0%</td><td class="num">3130</td><td class="num">11.84M</td><td class="num">11.84M</td><td class="num">3.9K</td><td class="num">2.91</td></tr>
+<tr><td class="dim">KIVI-1 (first 50 problems)</td><td class="num dim">0.0%</td><td class="num dim">100.0%</td><td class="num dim">4096</td><td class="num dim">&ndash;</td><td class="num dim">&ndash;</td><td class="num dim">&ndash;</td><td class="num dim">&ndash;</td></tr>
+<tr class="band"><td colspan="8"><span class="lang-en">RL confounder controls &amp; binary RL eviction (Step 15 held-out)</span><span class="lang-zh">RL 混淆对照组与二元 RL 驱逐（第 15 步留出集）</span></td></tr>
+<tr><td>RL static 4-bit (length only)</td><td class="num best">69.3%</td><td class="num">25.3%</td><td class="num">2352</td><td class="num">18.37M</td><td class="num">21.02M</td><td class="num">12.9K</td><td class="num">6.10</td></tr>
+<tr><td>RL static 2-bit QAT (length + STE)</td><td class="num">65.3%</td><td class="num">29.3%</td><td class="num">2449</td><td class="num">11.99M</td><td class="num">14.84M</td><td class="num">8.5K</td><td class="num">4.27</td></tr>
+<tr><td>RL binary eviction {0, 16} (v1)</td><td class="num">38.0%</td><td class="num">62.0%</td><td class="num">3358</td><td class="num">16.09M</td><td class="num">16.09M</td><td class="num">7.1K</td><td class="num">2.72</td></tr>
+<tr class="band"><td colspan="8"><span class="lang-en">Lockgate: learned {0, 2, 4} per-page precision (Step 15 held-out)</span><span class="lang-zh">Lockgate：学出的 {0, 2, 4} 逐页精度策略（第 15 步留出集）</span></td></tr>
+<tr><td><strong>Lockgate (KIVI-2 warm start)</strong></td><td class="num best">68.0%</td><td class="num">28.0%</td><td class="num">2481</td><td class="num">11.96M</td><td class="num best">14.78M</td><td class="num">8.5K</td><td class="num">4.15</td></tr>
+<tr><td>Lockgate v1 tight (greedy argmax)</td><td class="num">32.7%</td><td class="num">66.7%</td><td class="num">3318</td><td class="num">6.94M</td><td class="num">7.20M</td><td class="num">2.5K</td><td class="num">1.61</td></tr>
+<tr><td>Lockgate v1 balanced (greedy argmax)</td><td class="num">33.3%</td><td class="num">66.0%</td><td class="num">3380</td><td class="num">9.01M</td><td class="num">9.64M</td><td class="num">3.6K</td><td class="num">1.80</td></tr>
+<tr><td>Lockgate head-only, frozen LLM (&delta;<sub>0</sub>=0)</td><td class="num">25.3%</td><td class="num">82.7%</td><td class="num">3755</td><td class="num">7.87M</td><td class="num">8.11M</td><td class="num">2.4K</td><td class="num">1.20</td></tr>
+<tr><td>Lockgate head-only, frozen LLM (&delta;<sub>0</sub>=&minus;2.0)</td><td class="num">54.0%</td><td class="num">46.0%</td><td class="num">3089</td><td class="num dim">&ndash;</td><td class="num">22.51M</td><td class="num">11.6K</td><td class="num">4.11</td></tr>
+<tr class="band"><td colspan="8"><span class="lang-en">Pending (cut off by pod expiry at 20:55 CT)</span><span class="lang-zh">待补完（20:55 CT 集群到期截断）</span></td></tr>
+<tr><td class="dim">Lockgate v2 coupled / v3 hinge (b<sub>target</sub>=1.4, 0.8) &amp; Step 30</td><td class="num dim"></td><td class="num dim"></td><td class="num dim"></td><td class="num dim"></td><td class="num dim"></td><td class="num dim"></td><td class="num dim"></td></tr>
+</table></div>
+<p class="tabnote lang-en">150 held-out MATH-500 problems, one sample per question (temp 0.6, top-p 0.95). Eff MT and eff peak include fp16 scale/zero-point overhead. Empty bottom row marks runs that were mid-flight (Steps 8&ndash;24) when cluster access ended.</p>
+<p class="tabnote lang-zh">150 题 MATH-500 留出集，每题 1 样本（温度 0.6，top-p 0.95）。有效 MT 与有效峰值均已计入 fp16 scale/zero-point 元数据开销。底行空缺为集群到期时正运行至第 8&ndash;24 步的实验组。</p>
+
+<h3><span class="lang-en">What the policy learned on its own</span><span class="lang-zh">策略自己学出了什么</span></h3>
+<p class="lang-en">Two structural behaviors emerged across every dynamic run without any hand-crafted rule:</p>
+<p class="lang-zh">没有任何人工保护规则，每组动态策略都自发涌现出两种高度一致的结构化行为：</p>
+<figure>
+<div class="legend">
+  <span><svg width="22" height="12" aria-hidden="true"><rect x="1" y="1" width="20" height="10" rx="2" fill="#2F63AE"/></svg><span class="lang-en">4-bit (or 16-bit for binary)</span><span class="lang-zh">4-bit（二元组为 16-bit）</span></span>
+  <span><svg width="22" height="12" aria-hidden="true"><rect x="1" y="1" width="20" height="10" rx="2" fill="#89b0e6"/></svg>2-bit</span>
+  <span><svg width="22" height="12" aria-hidden="true"><rect x="1" y="1" width="20" height="10" rx="2" fill="#e4e4e4" stroke="#bdbdbd"/></svg><span class="lang-en">0-bit (evicted)</span><span class="lang-zh">0-bit（驱逐）</span></span>
+</div>
+<svg id="spec-svg" viewBox="0 0 720 236" role="img" aria-label="Stacked horizontal bars comparing Prompt versus Chain-of-Thought bit-width allocation across learned policies, showing strong spontaneous prompt preservation.">
+  <g font-size="11" fill="#1c1c1e">
+    <text x="152" y="24" text-anchor="end" font-weight="600">head-only (&delta;<tspan baseline-shift="sub" font-size="8">0</tspan>=&minus;2)</text>
+    <text x="166" y="17" font-size="10" fill="#555">Prompt</text>
+    <rect class="pt" x="214" y="6" width="374.4" height="14" rx="2" fill="#2F63AE"
+      data-tip="head-only (δ0=-2.0) Prompt|4-bit: 78% · 2-bit: 21% · 0-bit: 2%|98% of prompt retained"
+      data-tip-zh="仅策略头 (δ0=-2.0) 题干 Prompt|4-bit: 78% · 2-bit: 21% · 0-bit: 2%|题干保留 98%"/>
+    <rect class="pt" x="588.4" y="6" width="96.0" height="14" fill="#89b0e6"
+      data-tip="head-only (δ0=-2.0) Prompt|2-bit: 21%" data-tip-zh="仅策略头 (δ0=-2.0) 题干 Prompt|2-bit: 21%"/>
+    <rect class="pt" x="684.4" y="6" width="9.6" height="14" rx="2" fill="#e4e4e4" stroke="#bdbdbd"
+      data-tip="head-only (δ0=-2.0) Prompt|0-bit: 2%" data-tip-zh="仅策略头 (δ0=-2.0) 题干 Prompt|0-bit: 2%"/>
+    <text x="166" y="34" font-size="10" fill="#555">CoT</text>
+    <rect class="pt" x="214" y="23" width="316.8" height="14" rx="2" fill="#2F63AE"
+      data-tip="head-only (δ0=-2.0) CoT|4-bit: 66% · 2-bit: 0% · 0-bit: 33%"
+      data-tip-zh="仅策略头 (δ0=-2.0) 思维链 CoT|4-bit: 66% · 2-bit: 0% · 0-bit: 33%"/>
+    <rect class="pt" x="530.8" y="23" width="163.2" height="14" rx="2" fill="#e4e4e4" stroke="#bdbdbd"
+      data-tip="head-only (δ0=-2.0) CoT|0-bit: 33% evicted" data-tip-zh="仅策略头 (δ0=-2.0) 思维链 CoT|0-bit 驱逐 33%"/>
+
+    <text x="152" y="74" text-anchor="end" font-weight="600">v1 balanced @15</text>
+    <text x="166" y="67" font-size="10" fill="#555">Prompt</text>
+    <rect class="pt" x="214" y="56" width="258.7" height="14" rx="2" fill="#2F63AE"
+      data-tip="v1 balanced @15 Prompt|4-bit: 53.9% · 2-bit: 28.1% · 0-bit: 18.0%|82% retained"
+      data-tip-zh="v1 balanced @15 题干 Prompt|4-bit: 53.9% · 2-bit: 28.1% · 0-bit: 18.0%|保留 82%"/>
+    <rect class="pt" x="472.7" y="56" width="134.9" height="14" fill="#89b0e6"
+      data-tip="v1 balanced @15 Prompt|2-bit: 28.1%" data-tip-zh="v1 balanced @15 题干 Prompt|2-bit: 28.1%"/>
+    <rect class="pt" x="607.6" y="56" width="86.4" height="14" rx="2" fill="#e4e4e4" stroke="#bdbdbd"
+      data-tip="v1 balanced @15 Prompt|0-bit: 18.0%" data-tip-zh="v1 balanced @15 题干 Prompt|0-bit: 18.0%"/>
+    <text x="166" y="84" font-size="10" fill="#555">CoT</text>
+    <rect class="pt" x="214" y="73" width="39.8" height="14" rx="2" fill="#2F63AE"
+      data-tip="v1 balanced @15 CoT|4-bit: 8.3% · 2-bit: 3.0% · 0-bit: 88.7%"
+      data-tip-zh="v1 balanced @15 思维链 CoT|4-bit: 8.3% · 2-bit: 3.0% · 0-bit: 88.7%"/>
+    <rect class="pt" x="253.8" y="73" width="14.4" height="14" fill="#89b0e6"
+      data-tip="v1 balanced @15 CoT|2-bit: 3.0%" data-tip-zh="v1 balanced @15 思维链 CoT|2-bit: 3.0%"/>
+    <rect class="pt" x="268.2" y="73" width="425.8" height="14" rx="2" fill="#e4e4e4" stroke="#bdbdbd"
+      data-tip="v1 balanced @15 CoT|0-bit: 88.7% (argmax snap)" data-tip-zh="v1 balanced @15 思维链 CoT|0-bit: 88.7%（argmax 拍平）"/>
+
+    <text x="152" y="124" text-anchor="end" font-weight="600">v1 tight @15</text>
+    <text x="166" y="117" font-size="10" fill="#555">Prompt</text>
+    <rect class="pt" x="214" y="106" width="36.5" height="14" rx="2" fill="#2F63AE"
+      data-tip="v1 tight @15 Prompt|4-bit: 7.6% · 2-bit: 58.1% · 0-bit: 34.3%|66% retained"
+      data-tip-zh="v1 tight @15 题干 Prompt|4-bit: 7.6% · 2-bit: 58.1% · 0-bit: 34.3%|保留 66%"/>
+    <rect class="pt" x="250.5" y="106" width="278.9" height="14" fill="#89b0e6"
+      data-tip="v1 tight @15 Prompt|2-bit: 58.1%" data-tip-zh="v1 tight @15 题干 Prompt|2-bit: 58.1%"/>
+    <rect class="pt" x="529.4" y="106" width="164.6" height="14" rx="2" fill="#e4e4e4" stroke="#bdbdbd"
+      data-tip="v1 tight @15 Prompt|0-bit: 34.3%" data-tip-zh="v1 tight @15 题干 Prompt|0-bit: 34.3%"/>
+    <text x="166" y="134" font-size="10" fill="#555">CoT</text>
+    <rect class="pt" x="214" y="123" width="10.6" height="14" rx="2" fill="#2F63AE"
+      data-tip="v1 tight @15 CoT|4-bit: 2.2% · 2-bit: 2.1% · 0-bit: 95.6%"
+      data-tip-zh="v1 tight @15 思维链 CoT|4-bit: 2.2% · 2-bit: 2.1% · 0-bit: 95.6%"/>
+    <rect class="pt" x="224.6" y="123" width="10.1" height="14" fill="#89b0e6"
+      data-tip="v1 tight @15 CoT|2-bit: 2.1%" data-tip-zh="v1 tight @15 思维链 CoT|2-bit: 2.1%"/>
+    <rect class="pt" x="234.7" y="123" width="459.3" height="14" rx="2" fill="#e4e4e4" stroke="#bdbdbd"
+      data-tip="v1 tight @15 CoT|0-bit: 95.6%" data-tip-zh="v1 tight @15 思维链 CoT|0-bit: 95.6%"/>
+
+    <text x="152" y="174" text-anchor="end" font-weight="600">binary {0,16} @15</text>
+    <text x="166" y="167" font-size="10" fill="#555">Prompt</text>
+    <rect class="pt" x="214" y="156" width="321.1" height="14" rx="2" fill="#2F63AE"
+      data-tip="binary {0,16} @15 Prompt|16-bit: 66.9% · 0-bit: 33.1%"
+      data-tip-zh="二元 {0,16} @15 题干 Prompt|16-bit: 66.9% · 0-bit: 33.1%"/>
+    <rect class="pt" x="535.1" y="156" width="158.9" height="14" rx="2" fill="#e4e4e4" stroke="#bdbdbd"
+      data-tip="binary {0,16} @15 Prompt|0-bit: 33.1%" data-tip-zh="二元 {0,16} @15 题干 Prompt|0-bit: 33.1%"/>
+    <text x="166" y="184" font-size="10" fill="#555">CoT</text>
+    <rect class="pt" x="214" y="173" width="40.6" height="14" rx="2" fill="#2F63AE"
+      data-tip="binary {0,16} @15 CoT|16-bit: 8.5% · 0-bit: 91.5%"
+      data-tip-zh="二元 {0,16} @15 思维链 CoT|16-bit: 8.5% · 0-bit: 91.5%"/>
+    <rect class="pt" x="254.6" y="173" width="439.4" height="14" rx="2" fill="#e4e4e4" stroke="#bdbdbd"
+      data-tip="binary {0,16} @15 CoT|0-bit: 91.5%" data-tip-zh="二元 {0,16} @15 思维链 CoT|0-bit: 91.5%"/>
+  </g>
+  <line x1="214" y1="204" x2="694" y2="204" stroke="#999" stroke-width="1"/>
+  <g font-size="10.5" fill="#555" text-anchor="middle">
+    <text x="214" y="219">0%</text>
+    <text x="334" y="219">25%</text>
+    <text x="454" y="219">50%</text>
+    <text x="574" y="219">75%</text>
+    <text x="694" y="219">100%</text>
+  </g>
+</svg>
+<figcaption class="lang-en">Spontaneous content specialization learned purely from outcome accuracy and memory-time cost, with no prompt-protection rule. Every dynamic run protects problem-statement pages while aggressively compressing CoT scratchwork. On the same held-out split, policies also assign more archived bits to hard problems (L4&ndash;5) than easy ones (L1&ndash;2): 0.56 vs 0.46 (+22%) in <code>v1 balanced</code>, 0.23 vs 0.17 (+35%) in <code>head-only</code>, and 1.66 vs 1.36 (+22%) in <code>binary {0,16}</code>.</figcaption>
+<figcaption class="lang-zh">纯靠结果对错与 memory-time 成本自发学出的内容分化（零人工题干保护规则）：每组动态策略都优先保住题干 Prompt，同时大幅压缩草稿 CoT。同一留出集上，策略还会按题目难度动态给位宽——L4&ndash;5 难题比 L1&ndash;2 简单题多分配 +22%～+35% 的归档 bit（<code>v1 balanced</code> 0.56 vs 0.46，<code>head-only</code> 0.23 vs 0.17，<code>binary {0,16}</code> 1.66 vs 1.36）。</figcaption>
+</figure>
+
+<h3><span class="lang-en">Head-to-head against static QAT-GRPO and matched-batch trends</span><span class="lang-zh">正面对比静态 QAT-GRPO 与同 batch 训练走势</span></h3>
+<p class="lang-en">The clean test of dynamic precision is not whether it beats training-free KIVI-2 (length shortening alone does that), but whether it beats <code>RL static 2-bit QAT</code> under identical training steps and cost weights. At Step 15 held-out evaluation, warm-started Lockgate (<code>dynamic_024_kivi2@15</code>) scores <strong>68.0%</strong> at 14.78M memory-time against <strong>65.3%</strong> at 14.84M for <code>RL static 2-bit QAT</code> (+2.7 points), and +7.3 points above training-free KIVI-2 (60.7% at 19.46M). Because default greedy evaluation snapped its trained 27% 0-bit CoT eviction down to 1%, its held-out gain at Step 15 comes mostly from mixed-precision memory-dropout regularization during training rather than test-time eviction.</p>
+<p class="lang-zh">检验动态精度是否真有效的试金石，不是赢过 training-free KIVI-2（光缩 CoT 就能赢），而是能否在相同步数与成本权重下压过 <code>RL static 2-bit QAT</code>。第 15 步留出集上，KIVI-2 暖启动的 Lockgate 拿到 <strong>68.0%</strong>（14.78M），比 <code>RL static 2-bit QAT</code>（<strong>65.3%</strong> @ 14.84M）高 +2.7 个点，比 training-free KIVI-2 高 +7.3 个点。注意由于默认 greedy 评测把它训练期 27% 的 0-bit 驱逐拍回了 1%，第 15 步留出集上这部分领先主要来自训练期的混合精度记忆 dropout 正则，而非测试期驱逐。</p>
+
+<p class="lang-en">The coupled anti-bloat run (<code>v2 coupled</code>) and the warm-started run show where the test-time bit savings actually land on identical training batches (all arms share seed 42, so every step sees the exact same 6 problems):</p>
+<p class="lang-zh">真正体现测试期省 bit 与防膨胀效果的，是耦合防膨胀组（<code>v2 coupled</code>）和暖启动组在完全相同训练 batch 上的正面对比（所有组共享 seed 42，每一步看到的 6 道题完全一致）：</p>
+
+<div class="table-wrap"><table>
+<tr><th><span class="lang-en">matched training batch (48 rollouts)</span><span class="lang-zh">同题训练 batch（48 条轨迹）</span></th><th class="num"><span class="lang-en">acc</span><span class="lang-zh">准确率</span></th><th class="num"><span class="lang-en">gen tok</span><span class="lang-zh">均长</span></th><th class="num"><span class="lang-en">eff MT</span><span class="lang-zh">有效 MT</span></th><th class="num"><span class="lang-en">arch b</span><span class="lang-zh">归档 bit</span></th><th><span class="lang-en">archived mix</span><span class="lang-zh">归档位宽分布</span></th></tr>
+<tr class="band"><td colspan="6"><span class="lang-en">Step 11 (identical 6 prompts)</span><span class="lang-zh">第 11 步（完全相同的 6 题）</span></td></tr>
+<tr><td>RL static 4-bit (length only)</td><td class="num">93.8%</td><td class="num">1430</td><td class="num">7.92M</td><td class="num">4.75</td><td class="dim">fixed 4b</td></tr>
+<tr><td>RL static 2-bit QAT</td><td class="num">95.8%</td><td class="num">1361</td><td class="num">5.28M</td><td class="num">2.75</td><td class="dim">fixed 2b</td></tr>
+<tr><td>Lockgate (KIVI-2 warm start)</td><td class="num">91.7%</td><td class="num">1500</td><td class="num">5.85M</td><td class="num">2.42</td><td>0b:12% &middot; 2b:85% &middot; 4b:3%</td></tr>
+<tr><td><strong>Lockgate v2 coupled</strong></td><td class="num best">97.9%</td><td class="num">1409</td><td class="num best">5.09M</td><td class="num">2.47</td><td>0b:16% &middot; 2b:74% &middot; 4b:10%</td></tr>
+<tr class="band"><td colspan="6"><span class="lang-en">Step 13 (identical 6 prompts)</span><span class="lang-zh">第 13 步（完全相同的 6 题）</span></td></tr>
+<tr><td>RL static 4-bit (length only)</td><td class="num">68.8%</td><td class="num">2218</td><td class="num">17.58M</td><td class="num">4.75</td><td class="dim">fixed 4b</td></tr>
+<tr><td>RL static 2-bit QAT</td><td class="num">70.8%</td><td class="num">2188</td><td class="num">11.52M</td><td class="num">2.75</td><td class="dim">fixed 2b</td></tr>
+<tr><td><strong>Lockgate (KIVI-2 warm start)</strong></td><td class="num best">72.9%</td><td class="num">2239</td><td class="num best">10.52M</td><td class="num">2.25</td><td>0b:16% &middot; 2b:82% &middot; 4b:2%</td></tr>
+<tr class="band"><td colspan="6"><span class="lang-en">Step 14 (identical 6 prompts)</span><span class="lang-zh">第 14 步（完全相同的 6 题）</span></td></tr>
+<tr><td>RL static 2-bit QAT</td><td class="num">79.2%</td><td class="num">1918</td><td class="num">9.01M</td><td class="num">2.75</td><td class="dim">fixed 2b</td></tr>
+<tr><td>Lockgate v2 coupled</td><td class="num">72.9%</td><td class="num">2201</td><td class="num">9.42M</td><td class="num">2.10</td><td>0b:27% &middot; 2b:68% &middot; 4b:5%</td></tr>
+</table></div>
+<p class="tabnote lang-en">Training-batch snapshots (stochastic sampling, 6 prompts &times; 8 rollouts, temp 0.7). Unlike v1, both KIVI-2-warm-started runs keep all three tiers active without collapsing to 0-bit.</p>
+<p class="tabnote lang-zh">训练 batch 快照（随机采样，6 题 &times; 8 轨迹，温度 0.7）。与 v1 不同，两组 KIVI-2 暖启动模型均保持三档位宽同时健康工作，未出现 0-bit 塌缩。</p>
+
+<div class="box">
+  <p class="lang-en"><strong>Honest status at cutoff.</strong> What is established: (1) exact 2-way attention training works with near-zero train&ndash;inference drift; (2) training-free methods collapse below ~9M memory-time; (3) pure outcome rewards reliably learn prompt-vs-CoT and difficulty-aware precision; (4) warm-started Lockgate beats static-2-bit QAT-GRPO by +2.7 points on held-out MATH-500 at Step 15 (single sample, within ~3&ndash;4 point sampling noise). What is <em>not</em> yet established: a completed held-out Pareto curve below 9M memory-time beating both BreadthKV <code>cap32/cap16</code> and <code>RL static 2-bit QAT</code> at Step 30, because cluster access ended before <code>v2 coupled</code>, <code>v3 hinge</code>, and the $\delta_0$ sweeps finished.</p>
+  <p class="lang-zh"><strong>截断时的诚实进度盘点。</strong>已经坐实的部分：（1）Exact 2-way attention 并行训练完全打通，训练&ndash;推理漂移接近零；（2）Training-free 方法在 ~9M memory-time 以下的断崖已精确定位；（3）纯结果奖励稳定学出题干保护与按难度分配 bit；（4）暖启动 Lockgate 在第 15 步留出集上领先静态 2-bit QAT-GRPO +2.7 个点（单样本评测，仍在约 3&ndash;4 点采样噪声内）。<strong>尚未坐实的部分：</strong>由于 20:55 CT 集群访问到期，<code>v2 coupled</code>、<code>v3 hinge</code> 的 Step 30 收敛与 9M 以下高压区 $\delta_0$ 扫频还没来得及收完，完整压穿 9M 以下前沿的留出集曲线待换卡补齐。</p>
+</div>
+
+<h2 id="plan"><span class="lang-en">4. Plan</span><span class="lang-zh">4. 后续计划</span></h2>
+<p class="lang-en">The prototype is ready to resume on any 4&ndash;8&times;H100/H200 node with zero rewrite. Four items remain before a full paper submission:</p>
+<p class="lang-zh">整套原型代码无需重写，拿到任意 4&ndash;8&times;H100/H200 节点即可一键续跑。距完整论文投稿还差四件事：</p>
+<div class="table-wrap"><table>
+<tr><th><span class="lang-en">item</span><span class="lang-zh">事项</span></th><th><span class="lang-en">what to run</span><span class="lang-zh">要补的实验</span></th><th><span class="lang-en">why it matters</span><span class="lang-zh">为什么关键</span></th></tr>
+<tr>
+  <td><span class="lang-en">Complete the sub-9M Pareto curve</span><span class="lang-zh">补齐 9M 以下高压 Pareto 曲线</span></td>
+  <td><span class="lang-en">Finish 30&ndash;60 steps of <code>v2 coupled</code> and <code>v3 hinge</code> ($b_{\text{target}} \in \{0.8, 1.4\}$), then sweep $\delta_0 \in [-0.5, 1.5]$ with 3 samples per problem</span><span class="lang-zh">跑满 30&ndash;60 步 <code>v2 coupled</code> 与 <code>v3 hinge</code>（$b_{\text{target}} \in \{0.8, 1.4\}$），并对 $\delta_0 \in [-0.5, 1.5]$ 做每题 3 样本扫频</span></td>
+  <td><span class="lang-en">Proves decisive wins where static 2-bit physically cannot go (&lt;2.75 eff bits/page) and shrinks pass@1 variance</span><span class="lang-zh">在静态 2-bit 物理上到不了的 &lt;2.75 有效位宽区拉出决定性优势，同时压低 pass@1 方差</span></td>
+</tr>
+<tr>
+  <td><span class="lang-en">Harder &amp; higher-variance regimes</span><span class="lang-zh">更大模型与高方差场景</span></td>
+  <td><span class="lang-en">Scale to R1-Distill-Qwen-7B / Qwen3-8B; evaluate OOD on AIME24/25 and long-context multi-hop / tool-use tasks (MuSiQue, LongBench, agentic traces)</span><span class="lang-zh">扩到 R1-7B / Qwen3-8B；测 AIME24/25 泛化，并扩到长上下文多跳问答与工具调用轨迹（MuSiQue、LongBench、agentic traces）</span></td>
+  <td><span class="lang-en">In pure math CoT every token is self-generated; in retrieval/tool traces, inter-page salience variance is 10&times; wider, amplifying per-page precision gains</span><span class="lang-zh">纯数学 CoT 全是自生成，而检索/工具轨迹里不同 page 的信息密度方差大一个量级，动态逐页精度的收益会成倍放大</span></td>
+</tr>
+<tr>
+  <td><span class="lang-en">Stronger baselines</span><span class="lang-zh">更强基线</span></td>
+  <td><span class="lang-en">ThinKV (thought-adaptive mixed precision), BreadthKV calibrated on the same split, NGC-style learned eviction with fixed budget, and ReQAT-style uniform 2-bit QAT</span><span class="lang-zh">ThinKV（按思维片段分精度）、同切分校准的 BreadthKV、定预算 NGC 风格 RL 驱逐、ReQAT 风格均匀 2-bit QAT</span></td>
+  <td><span class="lang-en">Closes every reviewer confounder: length, QAT hardening, training-free mixed precision, and binary RL eviction</span><span class="lang-zh">堵死审稿人所有质疑角度：长度缩短、QAT 鲁棒化、免训练混合精度与二元 RL 驱逐</span></td>
+</tr>
+<tr>
+  <td><span class="lang-en">Systems &amp; real memory savings</span><span class="lang-zh">系统实测显存与吞吐</span></td>
+  <td><span class="lang-en">Plug the learned page bit-map into packed Triton KIVI kernels or Allotrope&rsquo;s slab + virtual page table backend</span><span class="lang-zh">把学出的逐页位宽表接入打包 Triton KIVI kernel 或 Allotrope 的 slab + 虚拟页表后端</span></td>
+  <td><span class="lang-en">Converts simulated effective bit-steps into measured HBM footprint and decode throughput on H100</span><span class="lang-zh">把模拟的有效 bit-steps 转化为 H100 上实测的显存占用与解码吞吐</span></td>
+</tr>
+</table></div>
+
+<h2 id="appendix"><span class="lang-en">Appendix</span><span class="lang-zh">附录</span></h2>
+
+<h3><span class="lang-en">A. Exact train&ndash;inference parity and the Qwen2 FP32 $QK^\top$ catch</span><span class="lang-zh">A. 训练&ndash;推理精确对齐与 Qwen2 的 FP32 $QK^\top$ 排坑</span></h3>
+<p class="lang-en">Before running GRPO, we verified bit-exact parity between autoregressive Window-Exit rollout (<code>PreallocKVCache</code>) and parallel 2-way training (<code>TwoWayQwen2AttentionContext</code>) on a 315-token multi-page prompt plus 160 generated tokens with a forced heterogeneous bit pattern $\{0, 2, 4, 16\}$ across 11 archived pages (<code>src/test_two_way_exact.py</code>).</p>
+<p class="lang-zh">开训前，我们在一条 315-token 多页题干 + 160 生成 token、横跨 11 个归档页强制混排 $\{0, 2, 4, 16\}$ 的测试轨迹上，逐层校验了自回归出窗推理（<code>PreallocKVCache</code>）与并行两路训练（<code>TwoWayQwen2AttentionContext</code>）的数值一致性（<code>src/test_two_way_exact.py</code>）。</p>
+<div class="table-wrap"><table>
+<tr><th><span class="lang-en">check</span><span class="lang-zh">校验项</span></th><th class="num"><span class="lang-en">before fix (bf16 $QK^\top$)</span><span class="lang-zh">修复前（bf16 $QK^\top$）</span></th><th class="num"><span class="lang-en">after fix (fp32 $QK^\top$)</span><span class="lang-zh">修复后（fp32 $QK^\top$）</span></th></tr>
+<tr><td><code>PreallocKVCache</code> vs HF <code>DynamicCache</code> max logit diff</td><td class="num">0.000000</td><td class="num best">0.000000</td></tr>
+<tr><td>Layer-0 attention score max diff vs SDPA ($|k|_{\max}=414$)</td><td class="num">153.89</td><td class="num best">&lt;0.01</td></tr>
+<tr><td>Rollout vs 2-way parallel LM logit mean diff (28 layers)</td><td class="num">0.5703</td><td class="num best">0.0459</td></tr>
+<tr><td>Chosen-token mean $|\text{ratio} - 1|$ (unit test)</td><td class="num">&gt;1.45</td><td class="num best">0.0181</td></tr>
+<tr><td>Live GRPO Step 1 mean $|\text{ratio} - 1|$ (LM / PrecisionHead)</td><td class="num dim">&ndash;</td><td class="num best">0.0143 / 0.0011</td></tr>
+<tr><td><code>PrecisionPolicyHead</code> max logit diff (rollout vs parallel)</td><td class="num">0.0474</td><td class="num best">0.0015</td></tr>
+<tr><td>Backward NaN gradients (LM + STE + Head, with 0-bit pages)</td><td class="num dim">&ndash;</td><td class="num best">0</td></tr>
+</table></div>
+<p class="tabnote lang-en">One additional bug caught by the same test: slicing <code>k[:, :, :L_full, :]</code> before <code>.reshape()</code> produced a non-contiguous copy when $L_{\text{full}} &lt; L$, silently discarding in-place writes to archived pages until written back explicitly. Putting <code>.backward()</code> inside the 2-way context manager was also required so gradient checkpointing recomputes the same 2-way graph.</p>
+<p class="tabnote lang-zh">同一套单测还拦下了另外两个隐蔽坑：当 $L_{\text{full}} &lt; L$ 时对切片 <code>k[:, :, :L_full, :]</code> 直接 <code>.reshape()</code> 会生成非连续副本，导致原地量化写回被静默丢弃；此外 <code>.backward()</code> 必须留在 2-way context 内，才能让 gradient checkpointing 重算时走同一套两路计算图。</p>
+
+<h3><span class="lang-en">B. Per-level MATH-500 breakdown (training-free baselines)</span><span class="lang-zh">B. MATH-500 分难度明细（Training-Free 基线）</span></h3>
+<p class="lang-en">The 150-problem held-out split contains 13 L1, 27 L2, 32 L3, 38 L4, and 40 L5 problems. Compression damage concentrates heavily in Levels 4&ndash;5, where reasoning traces exceed 3000 tokens.</p>
+<p class="lang-zh">150 题留出集包含 13 题 L1、27 题 L2、32 题 L3、38 题 L4 与 40 题 L5。压缩损伤高度集中在推理长度超过 3000 token 的 L4&ndash;L5 难题上。</p>
+<div class="table-wrap"><table>
+<tr><th><span class="lang-en">method</span><span class="lang-zh">方法</span></th><th class="num"><span class="lang-en">overall</span><span class="lang-zh">总计</span></th><th class="num">L1 (13)</th><th class="num">L2 (27)</th><th class="num">L3 (32)</th><th class="num">L4 (38)</th><th class="num">L5 (40)</th><th class="num"><span class="lang-en">eff MT</span><span class="lang-zh">有效 MT</span></th></tr>
+<tr><td>BF16 (dense KV)</td><td class="num">59.3%</td><td class="num">76.9%</td><td class="num">77.8%</td><td class="num">75.0%</td><td class="num">52.6%</td><td class="num">35.0%</td><td class="num">84.30M</td></tr>
+<tr><td>KIVI-4</td><td class="num best">63.3%</td><td class="num best">84.6%</td><td class="num best">81.5%</td><td class="num best">81.2%</td><td class="num best">63.2%</td><td class="num">30.0%</td><td class="num">26.84M</td></tr>
+<tr><td>KIVI-2</td><td class="num">60.7%</td><td class="num">76.9%</td><td class="num">74.1%</td><td class="num">65.6%</td><td class="num best">63.2%</td><td class="num">40.0%</td><td class="num">19.46M</td></tr>
+<tr><td>BreadthKV 2-bit cap128</td><td class="num">58.7%</td><td class="num">76.9%</td><td class="num">77.8%</td><td class="num">59.4%</td><td class="num">55.3%</td><td class="num best">42.5%</td><td class="num">12.04M</td></tr>
+<tr><td>BreadthKV 2-bit cap64</td><td class="num">54.7%</td><td class="num">76.9%</td><td class="num">77.8%</td><td class="num">62.5%</td><td class="num">50.0%</td><td class="num">30.0%</td><td class="num">9.21M</td></tr>
+<tr><td>BreadthKV 2-bit cap32</td><td class="num">38.0%</td><td class="num">69.2%</td><td class="num">63.0%</td><td class="num">43.8%</td><td class="num">31.6%</td><td class="num">12.5%</td><td class="num">7.71M</td></tr>
+<tr><td>BreadthKV 2-bit cap16</td><td class="num">26.7%</td><td class="num">46.2%</td><td class="num">51.9%</td><td class="num">34.4%</td><td class="num">18.4%</td><td class="num">5.0%</td><td class="num">6.95M</td></tr>
+<tr><td>Pure BF16 eviction cap128</td><td class="num">32.7%</td><td class="num">53.8%</td><td class="num">55.6%</td><td class="num">37.5%</td><td class="num">28.9%</td><td class="num">10.0%</td><td class="num">11.84M</td></tr>
+</table></div>
+<p class="tabnote lang-en">All rows re-graded with the unified symbolic normalizer in <code>src/math_eval.py</code> (handles shorthand <code>\frac14</code>, <code>\sqrt2</code>, degree symbols, unordered root lists, and matrices).</p>
+<p class="tabnote lang-zh">全部结果经 <code>src/math_eval.py</code> 统一符号等价器复判（兼容 <code>\frac14</code>、<code>\sqrt2</code>、角度符号、无序多根集合与矩阵）。</p>
+
+<h3><span class="lang-en">C. Anatomy of the v1 collapse vs. v2 stability</span><span class="lang-zh">C. v1 塌缩解剖与 v2 稳定机制</span></h3>
+<p class="lang-en">In v1 (<code>init_bias=(-0.6, 0.2, 0.5)</code>, <code>lr_head=1e-3</code>, double lifetime-weighted PG, uncoupled $R_{\text{prec}}$), <code>head_only_024</code> drifted monotonically from <code>0b:15%</code> at Step 1 to <code>0b:39%</code> (Step 7), <code>0b:55%</code> (Step 9), <code>0b:63%</code> (Step 10), and <code>0b:80%</code> (Step 13), after which greedy evaluation snapped 98.1% of CoT pages to 0-bit. Notably, 2-bit share shrank faster than 4-bit because $0.5 \cdot e(0) + 0.5 \cdot e(4) = 2.375 &lt; e(2) = 2.75$ once scale/zero-point metadata is counted honestly. Switching to KIVI-2 warm-start (<code>init_bias=(-1.4, 1.1, -0.7)</code>), removing duplicate PG lifetime weighting, and lowering <code>lr_head</code> to <code>3e-4</code> eliminated collapse across all three v2/v3 runs (<code>kivi2</code>, <code>v2 coupled</code>, and <code>v3 hinge</code>).</p>
+<p class="lang-zh">在 v1 配置（<code>init_bias=(-0.6, 0.2, 0.5)</code>、<code>lr_head=1e-3</code>、PG 重复乘剩余寿命、不耦合 $R_{\text{prec}}$）下，<code>head_only_024</code> 的 0-bit 占比单调漂移：Step 1 <code>15%</code> &rarr; Step 7 <code>39%</code> &rarr; Step 9 <code>55%</code> &rarr; Step 10 <code>63%</code> &rarr; Step 13 <code>80%</code>，评测一取 <code>argmax</code> 就把 98.1% 的 CoT 拍黑。更有意思的是 2-bit 占比缩得比 4-bit 还快：一旦诚实计入 scale/zero-point 元数据，$0.5 \cdot e(0) + 0.5 \cdot e(4) = 2.375 &lt; e(2) = 2.75$，一半 0-bit 配一半 4-bit 在账面上比全 2-bit 更便宜。切到 KIVI-2 暖启动（<code>init_bias=(-1.4, 1.1, -0.7)</code>）、去掉 PG 重复寿命计权并把 <code>lr_head</code> 调到 <code>3e-4</code> 后，<code>kivi2</code>、<code>v2 coupled</code>、<code>v3 hinge</code> 三组全部稳定收敛、不再塌缩。</p>
+
+<h3><span class="lang-en">D. Where things are</span><span class="lang-zh">D. 代码与数据归档位置</span></h3>
+<p class="lang-en">Everything lives in <code>ongoing_project/learned_kvq/</code> on Google Drive (836 KB total, verified intact).</p>
+<p class="lang-zh">所有代码、日志与原始 JSON 均已完整校验归档至 Google Drive 的 <code>ongoing_project/learned_kvq/</code>（共 836 KB）。</p>
+<ul class="lang-en">
+  <li>Code (<code>src/</code>): <code>kv_quant.py</code> (page-aligned KIVI fake quantizer, <code>PreallocKVCache</code>, exact memory-time accounting), <code>policy_model.py</code> (<code>PrecisionPolicyHead</code> and <code>TwoWayQwen2AttentionContext</code>), <code>test_two_way_exact.py</code>, <code>math_eval.py</code>, <code>eval_cliff.py</code>, <code>train_grpo.py</code>, <code>eval_pareto_sweep.py</code>, and <code>analyze_results.py</code>.</li>
+  <li>Notes: <code>EXPERIMENT_LOG.md</code> and <code>README.md</code> (exact resume commands for any 4&ndash;8&times;H100/H200 node).</li>
+  <li>Raw numbers (<code>runs/</code>): <code>cliff_r1_1.5b/*.json</code> (all 8 training-free 150-problem runs) and <code>grpo_r1_1.5b_captured_summary.json</code> (every Step 15 held-out GRPO evaluation and matched-batch snapshot).</li>
+</ul>
+<ul class="lang-zh">
+  <li>代码（<code>src/</code>）：<code>kv_quant.py</code>（逐页 KIVI 模拟量化、<code>PreallocKVCache</code> 与精确 memory-time 核算）、<code>policy_model.py</code>（<code>PrecisionPolicyHead</code> 与 <code>TwoWayQwen2AttentionContext</code>）、<code>test_two_way_exact.py</code>、<code>math_eval.py</code>、<code>eval_cliff.py</code>、<code>train_grpo.py</code>、<code>eval_pareto_sweep.py</code>、<code>analyze_results.py</code>。</li>
+  <li>文档：<code>EXPERIMENT_LOG.md</code> 与 <code>README.md</code>（含任意 4&ndash;8&times;H100/H200 节点一键续跑命令）。</li>
+  <li>原始数据（<code>runs/</code>）：<code>cliff_r1_1.5b/*.json</code>（8 组完整 150 题 training-free 结果）与 <code>grpo_r1_1.5b_captured_summary.json</code>（所有第 15 步留出集 GRPO 评测与同 batch 快照）。</li>
+</ul>
+
+</div>
+</div>
+<footer><div class="container"><span class="lang-en">Lockgate project log &middot; December 2026</span><span class="lang-zh">Lockgate 项目实验日志 &middot; 2026 年 12 月</span></div></footer>
+<script>
+(function () {
+  var root = document.documentElement;
+  var themeBtn = document.getElementById('theme-toggle');
+  var langBtn = document.getElementById('lang-toggle');
+
+  function syncTheme() {
+    var d = root.getAttribute('data-theme') === 'dark';
+    var zh = root.getAttribute('data-lang') === 'zh';
+    themeBtn.querySelector('.t-label').textContent = zh ? (d ? '浅色' : '深色') : (d ? 'Light' : 'Dark');
+    themeBtn.setAttribute('aria-pressed', d ? 'true' : 'false');
+  }
+  function syncLang() {
+    var zh = root.getAttribute('data-lang') === 'zh';
+    langBtn.querySelector('.l-label').textContent = zh ? 'EN' : '中文';
+    langBtn.setAttribute('aria-pressed', zh ? 'true' : 'false');
+    root.setAttribute('lang', zh ? 'zh-CN' : 'en');
+    syncTheme();
+  }
+
+  themeBtn.addEventListener('click', function () {
+    var t = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', t);
+    try { localStorage.setItem('theme', t); } catch (e) {}
+    syncTheme();
+  });
+  langBtn.addEventListener('click', function () {
+    var l = root.getAttribute('data-lang') === 'zh' ? 'en' : 'zh';
+    root.setAttribute('data-lang', l);
+    try { localStorage.setItem('lockgate_lang', l); } catch (e) {}
+    syncLang();
+  });
+  try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
+    var saved = null; try { saved = localStorage.getItem('theme'); } catch (x) {}
+    if (!saved) { root.setAttribute('data-theme', e.matches ? 'dark' : 'light'); syncTheme(); }
+  }); } catch (e) {}
+  syncLang();
+
+  // Bilingual interactive hover tooltips
+  var tip = document.getElementById('pareto-tip');
+  document.querySelectorAll('.pt').forEach(function (el) {
+    el.addEventListener('mousemove', function (e) {
+      var zh = root.getAttribute('data-lang') === 'zh';
+      var raw = (zh && el.getAttribute('data-tip-zh')) ? el.getAttribute('data-tip-zh') : (el.getAttribute('data-tip') || '');
+      var parts = raw.split('|');
+      tip.innerHTML = parts.map(function (s, idx) { return idx === 0 ? '<strong>' + s + '</strong>' : s; }).join('<br>');
+      tip.style.left = Math.min(window.innerWidth - 310, e.clientX + 14) + 'px';
+      tip.style.top = (e.clientY + 14) + 'px';
+      tip.style.display = 'block';
+    });
+    el.addEventListener('mouseleave', function () { tip.style.display = 'none'; });
+  });
+})();
+</script>
+</body>
+</html>
