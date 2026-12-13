@@ -85,11 +85,56 @@
     code { font-family: 'SFMono-Regular', Menlo, monospace; font-size: 12.5px; background: var(--surface); border: 1px solid var(--border); border-radius: 3px; padding: 1px 5px; }
     footer { border-top: 1px solid var(--border); padding: 24px 0; text-align: center; font-size: 12px; color: var(--text-light); }
     .legend { display: flex; flex-wrap: wrap; gap: 16px; font-size: 12.5px; color: var(--text-secondary); margin: 0 0 8px 4px; }
-    .legend span { display: inline-flex; align-items: center; gap: 6px; }
+    .legend > span { display: inline-flex; align-items: center; gap: 6px; }
     .legend svg { width: 22px; height: 12px; display: inline-block; flex: none; }
     .tip { position: fixed; pointer-events: none; display: none; background: var(--bg); color: var(--text);
       border: 1px solid var(--border); border-radius: 4px; padding: 5px 9px; font-size: 12px; box-shadow: 0 2px 8px rgba(0,0,0,.14); z-index: 5; line-height: 1.45; max-width: 300px; }
     .pt { cursor: pointer; transition: r 0.12s ease; }
+    /* Interactive 2-Way Disjoint Attention Stepper Demo */
+    .tw-demo { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; margin: 22px 0 8px; }
+    .tw-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border); margin-bottom: 10px; font-size: 12px; }
+    .tw-btns { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .tw-btn { font: inherit; font-size: 12px; padding: 4px 10px; border-radius: 5px; border: 1px solid var(--border); background: var(--bg); color: var(--text); cursor: pointer; }
+    .tw-btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+    .tw-btn:disabled { opacity: 0.4; cursor: default; }
+    .tw-btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 500; }
+    .tw-btn.primary:hover { filter: brightness(1.06); color: #fff; }
+    .tw-slider-wrap { display: inline-flex; align-items: center; gap: 8px; flex: 1; min-width: 170px; max-width: 280px; }
+    .tw-slider-wrap input[type="range"] { flex: 1; accent-color: var(--accent); cursor: pointer; }
+    .tw-badge { font-family: 'SFMono-Regular', Menlo, monospace; font-weight: 600; color: var(--accent); min-width: 44px; text-align: right; }
+    .tw-wbar { display: inline-flex; align-items: center; gap: 4px; color: var(--text-secondary); }
+    .tw-narr { background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 8px 11px; font-size: 12.5px; line-height: 1.55; color: var(--text); margin-bottom: 12px; }
+    .tw-scroll { overflow-x: auto; }
+    .tw-inner { min-width: 540px; }
+    .tw-grid-row { display: grid; grid-template-columns: 88px repeat(8, minmax(48px, 1fr)); gap: 4px; align-items: center; padding: 2px 4px; border-radius: 5px; }
+    .tw-head { font-size: 11.5px; color: var(--text-light); margin-bottom: 4px; font-family: 'SFMono-Regular', Menlo, monospace; text-align: center; }
+    .tw-rlbl { text-align: right; padding-right: 6px; font-family: 'SFMono-Regular', Menlo, monospace; font-size: 11.5px; color: var(--text-secondary); white-space: nowrap; }
+    .tw-cell { height: 23px; border-radius: 3px; font-family: 'SFMono-Regular', Menlo, monospace; font-size: 11px; display: flex; align-items: center; justify-content: center; user-select: none; }
+    .tw-m1 { background: #e4e4e4; border: 1px solid #b8b8bc; color: #1c1c1e; }
+    .tw-m2-4b { background: #2F63AE; border: 1px solid #245194; color: #fff; font-weight: 600; }
+    .tw-m2-2b { background: #cfe0f7; border: 1px solid #7aa4de; color: #163766; font-weight: 500; }
+    .tw-evict { background: repeating-linear-gradient(-45deg, rgba(217,89,38,0.14), rgba(217,89,38,0.14) 4px, transparent 4px, transparent 8px); border: 1px dashed #d95926; color: #c44717; font-weight: 600; }
+    .tw-causal { background: transparent; border: 1px solid var(--border); color: var(--text-light); opacity: 0.65; }
+    .tw-empty { background: transparent; border: 1px dashed var(--border); color: var(--text-light); }
+    :root[data-theme="dark"] .tw-m1 { background: #34353a; border-color: #565860; color: #ececec; }
+    :root[data-theme="dark"] .tw-m2-4b { background: #3b74c7; border-color: #6ea0e8; color: #fff; }
+    :root[data-theme="dark"] .tw-m2-2b { background: #1c3150; border-color: #4f7ec0; color: #d5e6ff; }
+    :root[data-theme="dark"] .tw-evict { background: repeating-linear-gradient(-45deg, rgba(235,104,52,0.22), rgba(235,104,52,0.22) 4px, transparent 4px, transparent 8px); border-color: #e67647; color: #f5946c; }
+    .tw-past { opacity: 0.8; }
+    .tw-unborn { opacity: 0.25; }
+    .tw-active { background: rgba(47, 99, 174, 0.09); box-shadow: inset 0 0 0 1.5px var(--accent); }
+    :root[data-theme="dark"] .tw-active { background: rgba(110, 160, 232, 0.13); }
+    .tw-active .tw-rlbl { color: var(--accent); font-weight: 700; }
+    .tw-exited { box-shadow: 0 0 0 2px #d98218; }
+    .tw-arrows { font-size: 11.5px; text-align: center; margin: 4px 0; font-weight: 600; }
+    .tw-kv-card { border-radius: 5px; padding: 5px 2px; font-size: 11px; line-height: 1.3; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; font-family: inherit; }
+    .tw-kv-card .pg { font-family: 'SFMono-Regular', Menlo, monospace; font-weight: 700; font-size: 11.5px; }
+    .tw-kv-card.clickable { cursor: pointer; }
+    .tw-kv-card.clickable:hover { filter: brightness(1.06); }
+    .tw-kv-card:not(.clickable) { cursor: default; }
+    .tw-legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: 11.5px; color: var(--text-secondary); margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--border); }
+    .tw-legend span { display: inline-flex; align-items: center; gap: 5px; }
+    .tw-sw { display: inline-block; width: 12px; height: 12px; border-radius: 2px; }
     :root[data-theme="dark"] figure svg [fill="#1c1c1e"] { fill: var(--text); }
     :root[data-theme="dark"] figure svg [fill="#555"] { fill: var(--text-secondary); }
     :root[data-theme="dark"] figure svg [fill="#888"] { fill: var(--text-light); }
@@ -140,15 +185,15 @@
 </div>
 <div class="prose">
 
-<p class="lead lang-en">We treat per-page KV cache precision as a policy action trained end to end with GRPO, unifying eviction (0-bit) and quantization (2-bit, 4-bit) under a single decode memory-time bill. On 150 held-out MATH-500 problems with R1-Distill-Qwen-1.5B, a first 15-step warm-started run reaches 68.0% pass@1 at 14.78M effective bit-steps: 8.7 points above bf16 at 5.7&times; lower memory-time, 7.3 points above KIVI-2 at 24% lower memory-time, and 2.7 points above a controlled static-2-bit QAT-GRPO baseline at the same budget. The remaining Step 30 convergence runs and sub-9M Pareto sweeps were cut off when the internship pod expired, so this page records the working prototype, the controls, and the three RL failure modes we hit and fixed along the way.</p>
-<p class="lead lang-zh">我们把每个 KV page 的存储精度变成模型自己的策略动作，用 GRPO 端到端训练，在统一的解码 memory-time 账本下将驱逐（0-bit）与量化（2-bit、4-bit）合二为一。在 R1-Distill-Qwen-1.5B 的 150 题 MATH-500 留出集上，首轮 KIVI-2 暖启动训练仅跑 15 步就达到 68.0% pass@1、有效 memory-time 14.78M bit-steps：比 bf16 高 8.7 个点且 memory-time 降 5.7&times;，比 KIVI-2 高 7.3 个点且降 24%，并在同预算下高出严格控制的静态 2-bit QAT-GRPO 基线 2.7 个点。后续的 Step 30 收敛与 9M 以下高压区扫频因实习集群到期中止，本页完整记录已验证的原型、对照实验，以及在真卡训练中抓出并修掉的三个 RL 失稳机理。</p>
+<p class="lead lang-en">We treat per-page KV cache precision as a policy action trained end to end with <strong>Bit-GRPO</strong>, unifying eviction (0-bit) and quantization (2-bit, 4-bit) under a single decode memory-time bill. On 150 held-out MATH-500 problems with R1-Distill-Qwen-1.5B, a first 15-step warm-started run reaches 68.0% pass@1 at 14.78M effective bit-steps: 8.7 points above bf16 at 5.7&times; lower memory-time, 7.3 points above KIVI-2 at 24% lower memory-time, and 2.7 points above a controlled static-2-bit QAT-GRPO baseline at the same budget. The remaining Step 30 convergence runs and sub-9M Pareto sweeps were cut off when the internship pod expired, so this page records the working prototype, the exact 2-way training formulation, the Bit-GRPO algorithm, and the controls.</p>
+<p class="lead lang-zh">我们把每个 KV page 的存储精度变成模型自己的策略动作，用 <strong>Bit-GRPO</strong> 端到端训练，在统一的解码 memory-time 账本下将驱逐（0-bit）与量化（2-bit、4-bit）合二为一。在 R1-Distill-Qwen-1.5B 的 150 题 MATH-500 留出集上，首轮 KIVI-2 暖启动训练仅跑 15 步就达到 68.0% pass@1、有效 memory-time 14.78M bit-steps：比 bf16 高 8.7 个点且 memory-time 降 5.7&times;，比 KIVI-2 高 7.3 个点且降 24%，并在同预算下高出严格控制的静态 2-bit QAT-GRPO 基线 2.7 个点。后续的 Step 30 收敛与 9M 以下高压区扫频因实习集群到期中止，本页完整记录已验证的原型、Exact Disjoint 2-Way Attention 推导、Bit-GRPO 训练细节与对照实验。</p>
 
-<p class="lang-en">The page is laid out like a working draft: the cost accounting and the training-free cliff (section 1), the method and the exact 2-way attention training path (section 2), the controlled experiments and policy diagnostics (section 3), and what remains for a full paper (section 4). Train&ndash;inference parity tests, per-level MATH-500 breakdowns, and failure traces sit in the appendix. Quantization is simulated in bf16; no packed low-bit decode kernel is wired in yet.</p>
-<p class="lang-zh">本页按论文工作稿组织：成本账本与 training-free 断崖（第 1 节）、方法与 exact 2-way attention 训练通路（第 2 节）、对照实验与策略诊断（第 3 节）以及完整论文的后续计划（第 4 节）。训练&ndash;推理数值对齐测试、MATH-500 分难度明细与塌缩解剖放在附录。所有量化目前在 bf16 中模拟实现，尚未接入打包低 bit 解码 kernel。</p>
+<p class="lang-en">The page is laid out like a working paper: the cost accounting and the training-free cliff (section 1), the method including Exact Disjoint 2-Way Attention with an interactive walkthrough and Bit-GRPO (section 2), the controlled experiments and policy diagnostics (section 3), and what remains for a full paper (section 4). Train&ndash;inference parity tests, per-level MATH-500 breakdowns, and failure traces sit in the appendix. Quantization is simulated in bf16; no packed low-bit decode kernel is wired in yet.</p>
+<p class="lang-zh">本页按论文工作稿组织：成本账本与 training-free 断崖（第 1 节）、方法细节——含 Exact Disjoint 2-Way Attention 交互演示与 Bit-GRPO 完整公式（第 2 节）、对照实验与策略诊断（第 3 节）以及完整论文的后续计划（第 4 节）。训练&ndash;推理数值对齐测试、MATH-500 分难度明细与塌缩解剖放在附录。所有量化目前在 bf16 中模拟实现，尚未接入打包低 bit 解码 kernel。</p>
 
 <h2 id="short"><span class="lang-en">The short version</span><span class="lang-zh">核心摘要</span></h2>
 <ul class="short lang-en">
-  <li><strong>KV precision is treated as a serving knob outside the model; we move it inside the policy.</strong> Existing work either runs training-free quantization/eviction heuristics (KIVI, BreadthKV, ThinKV) or trains binary RL eviction only (Neural Garbage Collection, 0/16-bit). Lockgate trains a lightweight (~1M-parameter) head alongside LoRA with verifiable math rewards and a memory-time cost, choosing $b_p \in \{0, 2, 4\}$ bits per 32-token page.</li>
+  <li><strong>KV precision is treated as a serving knob outside the model; we move it inside the policy.</strong> Existing work either runs training-free quantization/eviction heuristics (KIVI, BreadthKV, ThinKV) or trains binary RL eviction only (Neural Garbage Collection, 0/16-bit). Lockgate trains a lightweight (~1M-parameter) head alongside LoRA via <strong>Bit-GRPO</strong> with verifiable math rewards and a memory-time cost, choosing $b_p \in \{0, 2, 4\}$ bits per 32-token page.</li>
   <li><strong>Decide at window exit, not at token write.</strong> Practical KV quantizers already keep a 64-token bf16 recent window. Committing page $p$&rsquo;s archival bit-width only when it leaves that window gives 64 tokens of local lookahead for free, keeps archival strictly write-once ($O(L/P)$ actions), and permits exact single-pass parallel training via disjoint 2-way attention.</li>
   <li><strong>Training-free methods fall off a cliff below ~9M effective bit-steps.</strong> On R1-1.5B (MATH-500, 150 held-out problems), KIVI-2 is nearly lossless (60.7% vs 59.3% bf16, 19.5M vs 84.3M), KIVI-1 collapses completely (0.0%, 100% derailment), pure bf16 attention eviction crashes to 32.7% at 11.8M, and BreadthKV drops from 58.7% (12.0M) to 54.7% (9.2M), 38.0% (7.7M), and 26.7% (7.0M).</li>
   <li><strong>Static RL confounder controls are strong and mandatory.</strong> Training the same LoRA with the same memory-time reward and fixed bits already lifts accuracy to 69.3% (fixed 4-bit, 21.0M) and 65.3% (fixed 2-bit with STE, 14.84M) by shortening rambling chains of thought. Any learned-precision claim must beat both, not just training-free KIVI.</li>
@@ -156,7 +201,7 @@
   <li><strong>Three RL traps had to be solved in practice:</strong> a one-way 0-bit ratchet under gated rewards (fixed by a target-budget hinge), CoT length bloat under uncoupled bit penalties (fixed by a coupled anti-bloat precision reward), and greedy <code>argmax</code> blackouts at evaluation (fixed by a single inference-time logit-bias knob $\delta_0$ that sweeps a continuous Pareto curve from one checkpoint).</li>
 </ul>
 <ul class="short lang-zh">
-  <li><strong>把 KV 精度从模型外部的 serving 规则，挪进模型自己的策略里。</strong>现有工作要么是 training-free 启发式量化/驱逐（KIVI、BreadthKV、ThinKV），要么只用 RL 学二元驱逐（Neural Garbage Collection，0/16-bit）。Lockgate 仅加一个约 1M 参数的轻量策略头与 LoRA 联合做 GRPO，由可验证数学奖励与 memory-time 成本共同驱动，为每 32-token page 决定归档位宽 $b_p \in \{0, 2, 4\}$。</li>
+  <li><strong>把 KV 精度从模型外部的 serving 规则，挪进模型自己的策略里。</strong>现有工作要么是 training-free 启发式量化/驱逐（KIVI、BreadthKV、ThinKV），要么只用 RL 学二元驱逐（Neural Garbage Collection，0/16-bit）。Lockgate 仅加一个约 1M 参数的轻量策略头与 LoRA 联合做 <strong>Bit-GRPO</strong>，由可验证数学奖励与 memory-time 成本共同驱动，为每 32-token page 决定归档位宽 $b_p \in \{0, 2, 4\}$。</li>
   <li><strong>在“出滑窗”时定级，而不是刚写完 token 就盲猜。</strong>实用 KV 量化器本身都保留最近 64 个 token 的 bf16 滑窗。等 page $p$ 离开滑窗那一刻再决定归档位宽，既白嫖了 64 个 token 的局部前瞻，又保持归档区严格 write-once（总决策仅 $O(L/P)$ 次），还能用两路互不相交的 exact attention 一次并行反传。</li>
   <li><strong>Training-free 方法在 ~9M 有效 bit-steps 以下集体跌下悬崖。</strong>在 R1-1.5B（MATH-500 150 题留出集）上，KIVI-2 几乎无损（60.7% vs bf16 59.3%，19.5M vs 84.3M），KIVI-1 全崩（0.0%、100% 跑飞），纯 bf16 注意力驱逐在 11.8M 跌到 32.7%，而 BreadthKV 从 58.7%（12.0M）一路掉到 54.7%（9.2M）、38.0%（7.7M）和 26.7%（7.0M）。</li>
   <li><strong>静态 RL 混淆对照组极强且必不可少。</strong>同样一套 LoRA + memory-time 奖励，仅锁死固定位宽，靠压缩冗余 CoT 就能把准确率推到 69.3%（固定 4-bit，21.0M）和 65.3%（固定 2-bit + STE，14.84M）。任何“动态学精度”的主张都必须赢过这两组对照，而不能只跟 training-free KIVI 比。</li>
@@ -445,31 +490,162 @@
 <figcaption class="lang-zh">上：出窗一次性定级把第 $p$ 页的归档决策延后 $W=2$ 页（64 token），让策略头获得局部前瞻，同时压缩区严格 write-once。下：GRPO 更新时每个 query 在两套严格互不相交的 key 集合——未量化 bf16（通路 1）与带 STE 模拟量化的归档页（通路 2）——上做单次 FP32 累加 softmax，推理与训练重要性比率平均误差仅 0.014。</figcaption>
 </figure>
 
-<h3><span class="lang-en">Window-exit policy</span><span class="lang-zh">出窗决策头</span></h3>
-<p class="lang-en">Every archived page $p \ge 1$ leaves the bf16 window at the exact token index</p>
-<p class="lang-zh">每个归档页 $p \ge 1$ 离开 bf16 滑窗的精确 token 位置为：</p>
+<h3 id="window-exit"><span class="lang-en">2.1 Window-exit policy</span><span class="lang-zh">2.1 出窗决策头（Window-Exit Policy）</span></h3>
+<p class="lang-en">At decode step $t$ (currently writing page $q = \lfloor t / P \rfloor$), the KV cache is partitioned into three regions: the fixed bf16 attention sink (page $0$), the active bf16 sliding window (pages $\{q-W, \dots, q\}$ with $W=2$, spanning 64&ndash;96 recent tokens), and the write-once archived prefix (pages $1 \le p \le q-W-1$). Every archived page $p \ge 1$ leaves the bf16 window at the exact token index</p>
+<p class="lang-zh">在解码步 $t$（当前正在写入第 $q = \lfloor t / P \rfloor$ 页）时，KV cache 天然划分为三段：固定的 bf16 attention sink（第 $0$ 页）、正在滑动的 bf16 近期窗口（第 $\{q-W, \dots, q\}$ 页，$W=2$，覆盖最近 64&ndash;96 个 token）以及严格只写一次（write-once）的归档前缀（第 $1 \le p \le q-W-1$ 页）。每个归档页 $p \ge 1$ 离开 bf16 滑窗的精确 token 位置为：</p>
 <div class="eqn">$$t_{\text{exit}}(p) \;=\; \max\!\big(L_{\text{prompt}} - 1,\; (p + W + 1)\,P - 1\big),$$</div>
-<p class="where lang-en">where $P=32$ and $W=2$. At $t_{\text{exit}}(p)$, token $t_{\text{exit}}(p)$ itself still attends to page $p$ in bf16; immediately afterward, $\pi_\phi$ reads the mean final-layer hidden state $\bar h_p$ of page $p$, the current lookahead state $h_{t_{\text{exit}}(p)}$, and four scalar context features (<code>is_prompt</code>, normalized page index, current page index, and $\cos(\bar h_p, h_{\text{cur}})$). It projects $\bar h_p$ and $h_{\text{cur}}$ to 256 dimensions, concatenates $[u, v, u \odot v, \text{scalars}]$, and outputs categorical logits over $\{0, 2, 4\}$. Pages given 0-bit are masked out for all queries $t &gt; t_{\text{exit}}(p)$; pages given 2-bit or 4-bit are fake-quantized in place (KIVI per-channel K over the 32-token page, per-token V in groups of 64).</p>
-<p class="where lang-zh">其中 $P=32, W=2$。在 $t_{\text{exit}}(p)$ 这一步，该 token 本身看到的仍是 bf16 的第 $p$ 页；紧接着 $\pi_\phi$ 读取第 $p$ 页末层隐状态均值 $\bar h_p$、当前前瞻隐状态 $h_{t_{\text{exit}}(p)}$ 与 4 个归一化标量特征（<code>is_prompt</code>、页号、当前页号与 $\cos(\bar h_p, h_{\text{cur}})$），分别投影到 256 维后拼接 $[u, v, u \odot v, \text{scalars}]$，输出 $\{0, 2, 4\}$ 的分类 logits。选 0-bit 则对后续所有 query $t &gt; t_{\text{exit}}(p)$ 屏蔽；选 2-bit 或 4-bit 则原地做 KIVI 风格模拟量化。</p>
+<p class="where lang-en">where $P=32$ and $W=2$. At token $t_{\text{exit}}(p)$, token $t_{\text{exit}}(p)$ itself still attends to page $p$ in bf16. Immediately afterward, $\pi_\phi$ scores page $p$ once and never re-scores it. Specifically, it reads the mean final-layer hidden state $\bar h_p = \frac{1}{P}\sum_{s=pP}^{(p+1)P-1} h_s$ of page $p$, the current lookahead state $h_{\text{cur}} = h_{t_{\text{exit}}(p)}$ (64 tokens later), and a 4-dimensional scalar summary $z_p = [\,\mathbb{I}[pP &lt; L_{\text{prompt}}],\; p/128,\; q/128,\; \cos(\bar h_p, h_{\text{cur}})\,]$. Two linear projections map $\bar h_p \mapsto u \in \mathbb{R}^{256}$ and $h_{\text{cur}} \mapsto v \in \mathbb{R}^{256}$; a 2-layer MLP over $[u, v, u \odot v, z_p]$ outputs categorical logits $\ell_p \in \mathbb{R}^3$ over $b_p \in \{0, 2, 4\}$. Choosing $b_p = 0$ masks page $p$ out for all $t &gt; t_{\text{exit}}(p)$; choosing $b_p \in \{2, 4\}$ fake-quantizes page $p$ in place across all layers (KIVI per-channel K over the 32-token page, per-token V in groups of 64).</p>
+<p class="where lang-zh">其中 $P=32, W=2$。在 $t_{\text{exit}}(p)$ 这一步，该 token 本身看到的仍是 bf16 的第 $p$ 页；紧接着 $\pi_\phi$ 对第 $p$ 页做唯一一次打分，此后永不重评。具体而言，$\pi_\phi$ 读取第 $p$ 页末层隐状态均值 $\bar h_p = \frac{1}{P}\sum_{s=pP}^{(p+1)P-1} h_s$、64 个 token 后的当前前瞻隐状态 $h_{\text{cur}} = h_{t_{\text{exit}}(p)}$，以及 4 维归一化标量特征 $z_p = [\,\mathbb{I}[pP &lt; L_{\text{prompt}}],\; p/128,\; q/128,\; \cos(\bar h_p, h_{\text{cur}})\,]$；两层线性投影将 $\bar h_p \mapsto u \in \mathbb{R}^{256}$、$h_{\text{cur}} \mapsto v \in \mathbb{R}^{256}$，拼接 $[u, v, u \odot v, z_p]$ 送入 2 层 MLP，输出 $b_p \in \{0, 2, 4\}$ 的三分类 logits $\ell_p \in \mathbb{R}^3$。选 $b_p=0$ 则对所有后续 query $t &gt; t_{\text{exit}}(p)$ 屏蔽；选 $b_p \in \{2, 4\}$ 则跨所有层原地做 KIVI 风格模拟量化（K 按 32-token 页内 per-channel，V 按每 64 维 per-token）。</p>
 
-<h3><span class="lang-en">Exact 2-way attention for GRPO training</span><span class="lang-zh">GRPO 并行训练的 Exact 2-Way Attention</span></h3>
-<p class="lang-en">A subtle train&ndash;inference trap appears as soon as a sliding bf16 window is paired with quantized history: during rollout, queries inside page $q \le p + W$ saw page $p$ in bf16, whereas later queries $q &gt; p + W$ saw page $p$ quantized to $b_p$ bits (or evicted). Passing a single quantized $(K_q, V_q)$ tensor into FlashAttention during training breaks this rule and injects off-policy drift.</p>
-<p class="lang-zh">一旦同时存在 bf16 局部滑窗与量化历史，并行训练就会碰到一个隐蔽的训练&ndash;推理错位：推理时 $q \le p + W$ 的近处 query 看到的是 bf16 的第 $p$ 页，而 $q &gt; p + W$ 的远处 query 看到的是 $b_p$-bit 量化（或已驱逐）的第 $p$ 页。如果训练时把一套全局量化后的 $(K_q, V_q)$ 直接喂给 FlashAttention，近处 query 也会看到量化误差，直接破坏 GRPO 重要性比率。</p>
-<p class="lang-en">We solve this exactly by splitting every query block ($Q_{\text{chunk}} = 256$) over two strictly disjoint key masks: Stream 1 ($m_1$: prefill queries $t &lt; L_{\text{prompt}}$, sink page 0, and local window $p_s \ge p_t - W$) reads raw $(K, V)$; Stream 2 ($m_2$: decode queries $t \ge L_{\text{prompt}}$ attending to $1 \le p_s \le p_t - W - 1$ with $b_{p_s} &gt; 0$) reads quantized $(K_q, V_q)$ with a straight-through estimator (STE). Because $m_1 \cap m_2 = \emptyset$ and every query attends to itself in $m_1$, the two score tensors merge into a single exact softmax with zero empty-row NaNs. One engineering detail proved essential on Qwen2: key channels reach $|k| \approx 414$, so computing $QK^\top$ in bf16 caused a 153.9 score discrepancy against SDPA&rsquo;s FP32 accumulators; moving $QK^\top$ to FP32 cut the rollout-vs-training importance-ratio error to 0.014 (appendix A).</p>
-<p class="lang-zh">我们把每个 query 分块（$Q_{\text{chunk}} = 256$）拆到两套严格互不相交的掩码上精确求解：通路 1（$m_1$：prefill、sink 第 0 页及滑窗 $p_s \ge p_t - W$）读原始 $(K, V)$；通路 2（$m_2$：解码步看 $1 \le p_s \le p_t - W - 1$ 且 $b_{p_s} &gt; 0$ 的归档页）读带 STE 的 $(K_q, V_q)$。由于 $m_1 \cap m_2 = \emptyset$ 且每个 query 至少在 $m_1$ 中看见自己，两路分数直接合并进单次精确 softmax，即便全驱逐也不会出空行 NaN。在 Qwen2 上我们还抓到一个关键细节：Key 通道离群值高达 $|k| \approx 414$，用 bf16 算 $QK^\top$ 会比 SDPA 内部 FP32 累加偏出 153.9；把 $QK^\top$ 改到 FP32 后，真实训练第一步的重要性比率误差立刻降到 0.014（附录 A）。</p>
+<h3 id="two-way"><span class="lang-en">2.2 Exact Disjoint 2-Way Attention</span><span class="lang-zh">2.2 精确互不相交两路注意力（Exact Disjoint 2-Way Attention）</span></h3>
+<p class="lang-en"><strong>The train&ndash;inference mismatch trap.</strong> During autoregressive rollout, a single historical page $p$ is observed at <em>two different precisions</em> by different queries: nearby queries inside pages $p_t \in [p, p+W]$ read page $p$ while it is still inside the bf16 window, whereas later decode queries $p_t \ge p + W + 1$ read page $p$ after it has been committed to $b_p \in \{0, 2, 4\}$ bits. When Bit-GRPO replays the full trajectory $[x, y]$ in one parallel forward pass to compute $\log \pi_\theta(y_t)$, feeding a single globally quantized $(K_q, V_q)$ tensor into standard FlashAttention corrupts every nearby query (e.g., an evicted 0-bit page would vanish even for tokens written right after it), breaking the on-policy importance ratio $r_t = \pi_\theta / \pi_{\theta_{\text{old}}}$. Drag the timeline below to watch how each row of the attention mask reads directly from the live KV cache at step $t$:</p>
+<p class="lang-zh"><strong>训练&ndash;推理错位陷阱。</strong>在自回归推理期间，同一个历史页 $p$ 会被不同位置的 query 以<strong>两种不同精度</strong>读到：仍在滑窗内的近处 query（$p_t \in [p, p+W]$）看到的是无损 bf16 的第 $p$ 页，而滑出窗口后的远处 query（$p_t \ge p+W+1$）看到的才是被压成 $b_p \in \{0, 2, 4\}$ bit（或已被删掉）的第 $p$ 页。当 Bit-GRPO 把整条轨迹 $[x, y]$ 一次并行送进前向重算 $\log \pi_\theta(y_t)$ 时，如果直接把全局量化后的单套 $(K_q, V_q)$ 喂给 FlashAttention，近处 query 就会错读量化/驱逐后的缓存（例如某页后来被删成 0-bit，刚写完它紧挨着的滑窗内 query 也会瞬间看不见它），直接毁掉重要性比率 $r_t = \pi_\theta / \pi_{\theta_{\text{old}}}$。拖动下方的时间进度滑块，可以直观看到每一步 $t$ 的 KV cache 现状如何逐行拼出完整的两路注意力掩码：</p>
 
-<h3><span class="lang-en">Rewards and three RL failure modes</span><span class="lang-zh">奖励设计与实战踩出的三个 RL 失稳机理</span></h3>
-<p class="lang-en">Each training step samples 6 prompts &times; 8 rollouts (48 trajectories), grades answers symbolically, and runs 2 PPO-clipped GRPO epochs ($\epsilon=0.2$, LoRA rank 32 on all 7 linear projections, $\beta_{\text{KL}}=0.005$ against the adapter-disabled base model). Running the first version exposed three failure modes that are general to learned memory-precision RL:</p>
-<p class="lang-zh">每步采样 6 题 &times; 8 条轨迹（共 48 条），用符号等价校验打分，做 2 轮 PPO-clip GRPO 更新（$\epsilon=0.2$，全 7 个线性层 LoRA $r=32$，通过 <code>disable_adapter()</code> 零额外显存算 $\beta_{\text{KL}}=0.005$ 参考 KL）。首版（v1）实训暴露出三个在“学内存精度 RL”里非常通用的失稳机制：</p>
+<figure id="tw-demo-fig">
+<div class="tw-demo">
+  <div class="tw-top">
+    <div class="tw-btns">
+      <button id="tw-play" class="tw-btn primary" type="button"></button>
+      <button id="tw-prev" class="tw-btn" type="button" aria-label="Previous step">&#9664;</button>
+      <button id="tw-next" class="tw-btn" type="button" aria-label="Next step">&#9654;</button>
+    </div>
+    <label class="tw-slider-wrap">
+      <span class="lang-en" style="color: var(--text-secondary);">Step:</span>
+      <span class="lang-zh" style="color: var(--text-secondary);">进度:</span>
+      <input id="tw-slider" type="range" min="0" max="7" value="4" />
+      <span id="tw-badge" class="tw-badge">t = P4</span>
+    </label>
+    <div class="tw-wbar">
+      <span>W:</span>
+      <button id="tw-w1" class="tw-btn" type="button">1</button>
+      <button id="tw-w2" class="tw-btn primary" type="button">2</button>
+    </div>
+  </div>
+  <div id="tw-narr" class="tw-narr"></div>
+  <div class="tw-scroll">
+    <div class="tw-inner">
+      <div class="tw-grid-row tw-head">
+        <div style="text-align:right; padding-right:6px;"><span class="lang-en">Query &darr; \ Key &rarr;</span><span class="lang-zh">当前行 Q &darr; \ K &rarr;</span></div>
+        <div>K: P0</div><div>K: P1</div><div>K: P2</div><div>K: P3</div><div>K: P4</div><div>K: P5</div><div>K: P6</div><div>K: P7</div>
+      </div>
+      <div id="tw-rows"></div>
+      <div id="tw-arrows" class="tw-grid-row tw-arrows"></div>
+      <div id="tw-strip" class="tw-grid-row"></div>
+    </div>
+  </div>
+  <div class="tw-legend">
+    <span><i class="tw-sw tw-m1"></i><span class="lang-en">Stream 1 <b>m<sub>1</sub></b> (raw BF16)</span><span class="lang-zh">通路 1 <b>m<sub>1</sub></b>（原始 BF16）</span></span>
+    <span><i class="tw-sw tw-m2-4b"></i><span class="lang-en">Stream 2 <b>m<sub>2</sub></b> (4-bit + STE)</span><span class="lang-zh">通路 2 <b>m<sub>2</sub></b>（4-bit + STE）</span></span>
+    <span><i class="tw-sw tw-m2-2b"></i><span class="lang-en">Stream 2 <b>m<sub>2</sub></b> (2-bit + STE)</span><span class="lang-zh">通路 2 <b>m<sub>2</sub></b>（2-bit + STE）</span></span>
+    <span><i class="tw-sw tw-evict"></i><span class="lang-en">0-bit evicted (&minus;&infin;)</span><span class="lang-zh">0-bit 驱逐（&minus;&infin;）</span></span>
+  </div>
+</div>
+<figcaption class="lang-en">Interactive step-by-step walkthrough ($P_0, P_1$: prompt; $P_2\text{--}P_7$: CoT decode). Drag the slider from $P_3 \to P_4 \to P_5$ to see why $(Q{:}P_4, K{:}P_1)$ and $(Q{:}P_5, K{:}P_1)$ both read 4-bit: $P_1$ is compressed in place when exiting at $P_4$ and stays 4-bit permanently underneath. Click any archived KV card at the bottom to cycle its decision $\{4, 2, 0\}$ live.</figcaption>
+<figcaption class="lang-zh">交互式逐步演示（$P_0, P_1$ 为题干，$P_2\text{--}P_7$ 为思维链解码）。把滑块从 $P_3 \to P_4 \to P_5$ 拖动即可看清为何 $(Q{:}P_4, K{:}P_1)$ 与 $(Q{:}P_5, K{:}P_1)$ 都是 4b：$P_1$ 在进入 $P_4$ 时被挤出滑窗并原地压成 4-bit，此后永久以 4-bit 留在下方 KV cache 中。点击底部已归档页面卡片可实时切换 $\{4, 2, 0\}$-bit 观察整列变化。</figcaption>
+</figure>
+
+<p class="lang-en"><strong>Why two ways suffice for arbitrarily many bit-widths.</strong> Notice that although the attention grid displays four visual cell types (BF16, 4-bit, 2-bit, and 0-bit), the parallel computation only ever needs <strong>two</strong> KV tensors per layer: the raw unquantized view $(K^{(1)}, V^{(1)}) = (K, V)$ and a single write-once archived view $(K^{(2)}, V^{(2)}) = (K_{\text{arch}}, V_{\text{arch}})$. Because every archived page $p$ occupies its own disjoint slice $[pP, (p+1)P)$ along the sequence axis $L$ and receives exactly one permanent bit-width $b_p$ upon window exit, all 2-bit pages and all 4-bit pages coexist without collision inside $(K_{\text{arch}}, V_{\text{arch}})$:</p>
+<p class="lang-zh"><strong>为什么无论有多少档位宽，都只需要两路（2-Way）？</strong>注意上图中虽然画出了 4 种颜色的格子（BF16、4b、2b、0b），但实际并行计算每层只需要构造<strong>两套</strong> KV 张量：未量化的原始视图 $(K^{(1)}, V^{(1)}) = (K, V)$，以及单份混合精度归档视图 $(K^{(2)}, V^{(2)}) = (K_{\text{arch}}, V_{\text{arch}})$。因为归档严格 write-once，每个归档页 $p$ 一生最多只有两种精度状态（出窗前 BF16，出窗后唯一固定的 $b_p$），且不同页在序列长度轴 $L$ 上占据互不重叠的列区间 $[pP, (p+1)P)$，因此所有 2-bit 页与 4-bit 页可以毫无冲突地拼进同一张 $(K_{\text{arch}}, V_{\text{arch}})$：</p>
+<div class="eqn">$$K_{\text{arch}}[:, :, pP{:}(p{+}1)P, :] \;=\; \begin{cases} K_p + \operatorname{sg}\!\big(\mathcal{Q}_{b_p}(K_p) - K_p\big) & \text{if } b_p \in \{2, 4\}, \\ 0 & \text{if } b_p = 0, \end{cases}$$</div>
+<p class="where lang-en">and identically for $V_{\text{arch}}$, where $\mathcal{Q}_b(\cdot)$ is the deterministic page-local KIVI quantizer and $\operatorname{sg}(\cdot)$ is stop-gradient (Straight-Through Estimator, STE). Thus even if the action space grows to $\{0, 2, 3, 4, 8\}$, computing $QK_{\text{arch}}^\top$ still requires only one extra matmul.</p>
+<p class="where lang-zh">$V_{\text{arch}}$ 同理；其中 $\mathcal{Q}_b(\cdot)$ 为确定性逐页 KIVI 量化算子，$\operatorname{sg}(\cdot)$ 表示停止梯度（直通估计器 STE，前向用离散量化值、反向直通梯度回传 $K, V$ 与 LoRA）。因此哪怕未来位宽档位扩到 $\{0, 2, 3, 4, 8\}$，计算 $QK_{\text{arch}}^\top$ 永远只需多做一次矩阵乘。</p>
+
+<p class="lang-en"><strong>Disjoint masks and single-softmax equivalence.</strong> Let $p_t = \lfloor t/P \rfloor$ and $p_s = \lfloor s/P \rfloor$ be the query and key page indices. We partition every causal pair $(t, s)$ into two strictly disjoint boolean masks ($m_1 \cap m_2 = \emptyset$):</p>
+<p class="lang-zh"><strong>互不相交掩码与单次 Softmax 严格等价。</strong>记 $p_t = \lfloor t/P \rfloor$ 与 $p_s = \lfloor s/P \rfloor$ 分别为 query 与 key 所在页号。我们对所有因果对 $(t, s)$ 构造两张严格互不相交的布尔掩码（$m_1 \cap m_2 = \emptyset$）：</p>
+<div class="eqn">$$m_1(t, s) \;=\; \mathbb{I}[s \le t] \;\wedge\; \Big(\mathbb{I}[t &lt; L_{\text{prompt}}] \;\vee\; \mathbb{I}[p_s = 0] \;\vee\; \mathbb{I}[p_s \ge p_t - W]\Big),$$</div>
+<div class="eqn">$$m_2(t, s) \;=\; \mathbb{I}[s \le t] \;\wedge\; \mathbb{I}[t \ge L_{\text{prompt}}] \;\wedge\; \mathbb{I}[1 \le p_s \le p_t - W - 1] \;\wedge\; \mathbb{I}[b_{p_s} &gt; 0].$$</div>
+<p class="lang-en">Crucially, we do <em>not</em> run two separate attention calls and sum their outputs&mdash;doing so would split the softmax denominator between window keys and archived keys. Instead, because $m_1$ and $m_2$ never overlap, we route the two pre-softmax score matrices $S_1 = \frac{1}{\sqrt d}Q (K^{(1)})^\top$ and $S_2 = \frac{1}{\sqrt d}Q (K^{(2)})^\top$ into a <strong>single</strong> logit table and evaluate one exact softmax:</p>
+<p class="lang-zh">关键在于，我们<strong>绝不能</strong>分别跑两次独立 FlashAttention 再把输出相加——那样会把滑窗 key 与归档 key 的 softmax 分母拆坏。恰恰因为 $m_1$ 与 $m_2$ 严格互不相交，我们可以在 softmax <strong>之前</strong>把两路分数 $S_1 = \frac{1}{\sqrt d}Q (K^{(1)})^\top$ 与 $S_2 = \frac{1}{\sqrt d}Q (K^{(2)})^\top$ 路由进<strong>同一张分数表</strong>，共享同一个精确 softmax 分母：</p>
+<div class="eqn">$$S(t, s) \;=\; \begin{cases} S_1(t, s) &amp; m_1(t, s)=1, \\ S_2(t, s) &amp; m_2(t, s)=1, \\ -\infty &amp; \text{otherwise}, \end{cases} \qquad A \;=\; \mathrm{softmax}(S), \qquad o_t \;=\; \sum_{s} A(t, s)\Big(m_1(t, s)\,v^{(1)}_s + m_2(t, s)\,v^{(2)}_s\Big).$$</div>
+<p class="where lang-en">Every query attends to itself in $m_1$ ($m_1(t,t)=1$), guaranteeing zero empty-row NaNs even if every archived page is evicted. We evaluate $S$ in query chunks of $Q_{\text{chunk}} = 256$ tokens ($O(Q_{\text{chunk}} L)$ memory, never materializing $L \times L$) and accumulate $QK^\top$ in FP32 to match SDPA&rsquo;s internal accumulators&mdash;essential on Qwen2 where key channel outliers reach $|k| \approx 414$ (bf16 matmul caused a 153.9 score discrepancy; FP32 cut live rollout-vs-training ratio error $|r-1|$ to <strong>0.014</strong>, appendix A). Moreover, <code>loss.backward()</code> stays inside the patched attention context so gradient-checkpointing recomputation executes the exact same 2-way path.</p>
+<p class="where lang-zh">每个 query 至少在 $m_1$ 中看见自己（$m_1(t,t)=1$），即便归档页 100% 全驱逐也不会产生空行 NaN。实现上按 $Q_{\text{chunk}} = 256$ token 分块计算（显存 $O(Q_{\text{chunk}} L)$，绝不分配完整 $L \times L$ 矩阵），并将 $QK^\top$ 放到 FP32 中累加对齐 SDPA 内部精度——在 Qwen2 上 Key 通道离群值高达 $|k| \approx 414$，bf16 矩阵乘曾造成 153.9 的分数偏差，改为 FP32 后真实训练重要性比率误差 $|r-1|$ 直接压至 <strong>0.014</strong>（附录 A）。同时 <code>loss.backward()</code> 必须保持在 patched attention 上下文内，确保 gradient checkpointing 重算走完全相同的两路逻辑。</p>
+
+<div class="table-wrap"><table>
+<tr><th><span class="lang-en">training replay scheme</span><span class="lang-zh">训练前向重算方案</span></th><th><span class="lang-en">exact rollout parity?</span><span class="lang-zh">与推理严格等价？</span></th><th><span class="lang-en">STE QAT grad?</span><span class="lang-zh">含 STE QAT 梯度？</span></th><th><span class="lang-en">compute / memory</span><span class="lang-zh">计算与显存代价</span></th></tr>
+<tr><td><span class="lang-en">Naive 1-way (all quantized)</span><span class="lang-zh">朴素单路（全序列量化）</span></td><td><span class="lang-en">No &mdash; corrupts window $m_1$</span><span class="lang-zh">否 &mdash; 破坏滑窗 $m_1$（近处错读量化/被删页）</span></td><td><span class="lang-en">Corrupted</span><span class="lang-zh">失真</span></td><td><span class="lang-en">1&times; parallel</span><span class="lang-zh">1&times; 并行</span></td></tr>
+<tr><td><span class="lang-en">Naive 1-way (unquantized BF16)</span><span class="lang-zh">朴素单路（全 BF16 不量化）</span></td><td><span class="lang-en">No &mdash; ignores $m_2$ &amp; 0-bit</span><span class="lang-zh">否 &mdash; 忽略归档量化与驱逐</span></td><td><span class="lang-en">None</span><span class="lang-zh">无</span></td><td><span class="lang-en">1&times; parallel</span><span class="lang-zh">1&times; 并行</span></td></tr>
+<tr><td><span class="lang-en">Two separate FlashAttns summed</span><span class="lang-zh">两路独立 Softmax 相加</span></td><td><span class="lang-en">No &mdash; wrong softmax normalizer</span><span class="lang-zh">否 &mdash; Softmax 分母拆坏</span></td><td><span class="lang-en">Biased</span><span class="lang-zh">有偏</span></td><td><span class="lang-en">~2&times; parallel</span><span class="lang-zh">~2&times; 并行</span></td></tr>
+<tr><td><span class="lang-en">Step-by-step autoregressive unroll</span><span class="lang-zh">逐 token 串行展开</span></td><td><span class="lang-en">Yes</span><span class="lang-zh">是</span></td><td><span class="lang-en">Yes</span><span class="lang-zh">是</span></td><td><span class="lang-en">Impractical ($O(L)$ graph)</span><span class="lang-zh">不可行（慢百倍 + BPTT 爆显存）</span></td></tr>
+<tr><td><strong><span class="lang-en">Exact Disjoint 2-Way (ours)</span><span class="lang-zh">Exact Disjoint 2-Way（本文）</span></strong></td><td class="best"><span class="lang-en">Yes ($|r-1| = 0.014$)</span><span class="lang-zh">是（$|r-1| = 0.014$）</span></td><td class="best"><span class="lang-en">Yes (exact)</span><span class="lang-zh">是（精确）</span></td><td><strong><span class="lang-en">~2&times; parallel ($Q_{\text{chunk}}=256$)</span><span class="lang-zh">~2&times; 并行（分块 256）</span></strong></td></tr>
+</table></div>
+<p class="tabnote lang-en">Comparison of parallel training attention schemes for window-exit quantized KV caches. Write-once commitment ensures 2-way suffices for any number of bit-width tiers.</p>
+<p class="tabnote lang-zh">带滑窗出窗量化 KV 的并行训练方案对比。Write-once 机制保证无论有多少档位宽，都只需 2-Way 即可实现与串行推理的严格等价。</p>
+
+<h3 id="bit-grpo"><span class="lang-en">2.3 Bit-GRPO: decoupled-advantage RL for joint text and KV precision</span><span class="lang-zh">2.3 Bit-GRPO：联合优化文本与 KV 精度的解耦优势强化学习</span></h3>
+<p class="lang-en"><strong>Dual-action rollouts and per-trajectory statistics.</strong> Each Bit-GRPO step samples $M=6$ training prompts and generates a group of $G=8$ trajectories $\{\tau_1, \dots, \tau_G\}$ per prompt (48 trajectories total). Every trajectory $\tau_i$ contains two interleaved action sequences: text tokens $(y_1, \dots, y_{L_{\text{gen}}})$ sampled from the LoRA-adapted backbone $\pi_\theta$ (storing $\log \pi_{\theta_{\text{old}}}(y_t)$), and page exit bit-widths $(b_{p_1}, \dots, b_{p_K}) \in \{0, 2, 4\}^K$ sampled from the Lockgate head $\pi_\phi$ (storing $\log \pi_{\phi_{\text{old}}}(b_{p_k})$ for every page that actually affects at least one subsequent token). From each completed trajectory $\tau_i$, we extract three physical quantities:</p>
+<p class="lang-zh"><strong>双动作轨迹采样与三项物理统计量。</strong>每一步 Bit-GRPO 抽取 $M=6$ 道题，每题生成一组 $G=8$ 条轨迹 $\{\tau_1, \dots, \tau_G\}$（共 48 条）。每条轨迹 $\tau_i$ 同时包含两串交织产生的动作：由 LoRA 基座 $\pi_\theta$ 采样的文本 token 序列 $(y_1, \dots, y_{L_{\text{gen}}})$（记录旧对数概率 $\log \pi_{\theta_{\text{old}}}(y_t)$），以及每次页面出窗时由 Lockgate 策略头 $\pi_\phi$ 采样的位宽序列 $(b_{p_1}, \dots, b_{p_K}) \in \{0, 2, 4\}^K$（仅记录真正影响了至少一个后续 token 的出窗决策 $\log \pi_{\phi_{\text{old}}}(b_{p_k})$）。每条轨迹跑完后提取 3 个物理量：</p>
+<ul class="lang-en">
+  <li><strong>Symbolic correctness $c_i \in \{0, 1\}$:</strong> graded by symbolic equivalence of the final <code>\boxed{}</code> answer against ground truth.</li>
+  <li><strong>Total effective decode memory-time $\mathrm{MT}_i$:</strong> $\mathrm{MT}_i = \sum_p e(b_p)\, P_p\, T_p$ (in bit-steps), capturing the full HBM bandwidth bill across both generation length ($O(L^2)$) and page precision ($O(\bar b)$).</li>
+  <li><strong>Lifetime-weighted archived effective bit-width $\bar b_{\text{arch}, i}$:</strong> isolating how aggressively $\pi_\phi$ compresses archived pages independent of length $L$,
+    $$\bar b_{\text{arch}, i} \;=\; \frac{\sum_{k=1}^{K} e(b_{p_k})\, T_{p_k}}{\sum_{k=1}^{K} T_{p_k}}, \qquad T_{p_k} \;=\; \max\!\big(1,\; (L_i - 1) - t_{\text{exit}}(p_k)\big).$$
+  </li>
+</ul>
+<ul class="lang-zh">
+  <li><strong>符号正确性 $c_i \in \{0, 1\}$：</strong>对最终 <code>\boxed{}</code> 答案做符号等价校验，答对为 1、答错为 0。</li>
+  <li><strong>总有效解码 memory-time $\mathrm{MT}_i$：</strong>$\mathrm{MT}_i = \sum_p e(b_p)\, P_p\, T_p$（单位 bit-steps），同时反映推理长度（$O(L^2)$）与逐页位宽（$O(\bar b)$）造成的全部显存带宽账单。</li>
+  <li><strong>归档区寿命加权平均位宽 $\bar b_{\text{arch}, i}$：</strong>剔除 $L^2$ 长度因子，专门度量策略头 $\pi_\phi$ 在归档区的真实压缩力度（全 4b 为 4.75、全 2b 为 2.75、全 0b 为 0）：
+    $$\bar b_{\text{arch}, i} \;=\; \frac{\sum_{k=1}^{K} e(b_{p_k})\, T_{p_k}}{\sum_{k=1}^{K} T_{p_k}}, \qquad T_{p_k} \;=\; \max\!\big(1,\; (L_i - 1) - t_{\text{exit}}(p_k)\big).$$
+  </li>
+</ul>
+
+<p class="lang-en"><strong>Why decoupled rewards?</strong> Within a group of $G=8$ rollouts for the same problem, stochastic CoT length varies widely (e.g., 1000 vs. 3000 tokens). Because $\mathrm{MT} \propto L^2$, length variance creates up to a 9&times; spread in $\mathrm{MT}$, completely drowning out the &lt;2&times; variation caused by page bit choices if $\pi_\phi$ is trained purely from a single raw-MT reward. Bit-GRPO therefore defines two aligned, attribution-clean gated rewards:</p>
+<p class="lang-zh"><strong>为什么要拆成两份解耦奖励？</strong>同一道题采出的 $G=8$ 条轨迹在推理长度上天然波动巨大（如 1000 vs 3000 token）。由于 $\mathrm{MT} \propto L^2$，长度随机波动带来的 $\mathrm{MT}$ 差异可达 9&times;，而位宽差异不到 2&times;——如果两套参数共用同一个纯 $\mathrm{MT}$ 奖励，策略头 $\pi_\phi$ 的梯度信噪比会被长度噪声彻底淹没。因此 Bit-GRPO 定义两份目标一致、归因更干净的门控奖励：</p>
+<div class="eqn">$$\text{mt\_pen}_i \;=\; \min\!\left(0.85,\; \frac{\mathrm{MT}_i}{\mathrm{MT}_{\text{ref}}}\right), \qquad b_{\text{excess}, i} \;=\; \min\!\left(1.0,\; \frac{\max\!\big(0,\; \bar b_{\text{arch}, i} - b_{\text{target}}\big)}{\max\!\big(0.5,\; e_{\max} - b_{\text{target}}\big)}\right),$$</div>
+<div class="eqn">$$R_{\text{text}}(\tau_i) \;=\; c_i \cdot \max\!\big(0.05,\;\; 1 - \lambda_{\text{MT}}\,\text{mt\_pen}_i\big),$$</div>
+<div class="eqn">$$R_{\text{prec}}(\tau_i) \;=\; c_i \cdot \max\!\big(0.05,\;\; 1 - \lambda_{\text{MT}}\,\text{mt\_pen}_i - \lambda_b\, b_{\text{excess}, i}\big).$$</div>
+
+<div class="table-wrap"><table>
+<tr><th><span class="lang-en">symbol</span><span class="lang-zh">符号</span></th><th><span class="lang-en">default</span><span class="lang-zh">默认值</span></th><th><span class="lang-en">meaning &amp; intuition</span><span class="lang-zh">含义与设计直觉</span></th></tr>
+<tr><td>$c_i$</td><td>$\{0, 1\}$</td><td><span class="lang-en">Correctness gate: wrong trajectories always score 0, preventing short-wrong reward hacking.</span><span class="lang-zh">正确性门控开关：答错一律 0 分，彻底堵死“乱猜极短答案骗省显存”的 reward hacking。</span></td></tr>
+<tr><td>$\mathrm{MT}_{\text{ref}}$</td><td><code>20e6</code></td><td><span class="lang-en">Reference memory-time scale (matches training-free KIVI-2 at 19.5M) normalizing $\mathrm{MT}_i$ into $[0,1]$.</span><span class="lang-zh">参考尺度常数（对应 training-free KIVI-2 的 19.5M），将 $\mathrm{MT}_i$ 归一到 $[0, 1]$ 量纲。</span></td></tr>
+<tr><td>$0.85,\; 0.05$</td><td><span class="lang-en">cap / floor</span><span class="lang-zh">上限 / 保底</span></td><td><span class="lang-en">Caps runaway penalty on truncated rollouts and guarantees every correct answer outscores every wrong answer ($R \ge 0.05 &gt; 0$).</span><span class="lang-zh">截断超长轨迹的过度扣分，并保证任何答对的轨迹（$\ge 0.05$）永远严格高于答错（$0$）。</span></td></tr>
+<tr><td>$b_{\text{target}}$</td><td><code>0.8 / 1.4</code></td><td><span class="lang-en">Target archived effective bit-width hinge: shuts off bit pressure once $\bar b_{\text{arch}, i} \le b_{\text{target}}$, eliminating the 0-bit ratchet.</span><span class="lang-zh">目标归档位宽 Hinge：一旦 $\bar b_{\text{arch}, i} \le b_{\text{target}}$ 即令 $b_{\text{excess}}=0$ 停止压 bit，根除 0-bit 单向棘轮。</span></td></tr>
+<tr><td>$e_{\max}$</td><td><code>4.75</code></td><td><span class="lang-en">Effective bits of the highest tier (4-bit + metadata); denominator normalizes excess bits to $[0,1]$.</span><span class="lang-zh">最高档位宽（4-bit 含元数据）的有效比特数，用于把超标位宽归一化到 $[0, 1]$。</span></td></tr>
+<tr><td>$\lambda_{\text{MT}},\, \lambda_b$</td><td><code>0.35 / 0.45</code></td><td><span class="lang-en">Trade-off weights; coupling $\text{mt\_pen}_i$ into $R_{\text{prec}}$ penalizes bad evictions that save bits only by bloating CoT length.</span><span class="lang-zh">效率权衡系数；把 $\text{mt\_pen}_i$ 耦合进 $R_{\text{prec}}$，直接惩罚“删错页把模型搞迷糊导致 CoT 变长”的劣质驱逐。</span></td></tr>
+</table></div>
+
+<p class="lang-en"><strong>Critic-free group-relative advantages.</strong> Within each prompt&rsquo;s group of $G=8$ trajectories, we Z-normalize each reward independently without a value network:</p>
+<p class="lang-zh"><strong>免 Critic 的组内相对优势。</strong>对同一道题的 $G=8$ 条轨迹分别做组内 Z-score 标准化，无需额外训练价值网络：</p>
+<div class="eqn">$$A_{\text{text}, i} \;=\; \frac{R_{\text{text}}(\tau_i) - \mu_{\text{text}}}{\sigma_{\text{text}} + 10^{-6}}, \qquad A_{\text{prec}, i} \;=\; \frac{R_{\text{prec}}(\tau_i) - \mu_{\text{prec}}}{\sigma_{\text{prec}} + 10^{-6}},$$</div>
+<p class="where lang-en">where $\mu, \sigma$ are the within-group mean and standard deviation. Groups with zero variance ($\sigma &lt; 10^{-6}$, e.g. all 8 trajectories wrong) receive $A_i = 0$ and are skipped cleanly.</p>
+<p class="where lang-zh">其中 $\mu, \sigma$ 为同题 8 条轨迹奖励的均值与标准差；若组内方差为零（$\sigma &lt; 10^{-6}$，例如难题 8 条全错均为 0），则令 $A_i = 0$ 并跳过更新。</p>
+
+<p class="lang-en"><strong>Joint Bit-GRPO objective with gradient isolation.</strong> Over the $N_{\text{active}}$ trajectories with non-zero advantage, we run 2 PPO-clipped epochs ($\epsilon = 0.2$, single-trajectory gradient accumulation inside the 2-way attention context) minimizing</p>
+<p class="lang-zh"><strong>带梯度隔离的联合 Bit-GRPO 目标函数。</strong>对本批中优势非零的 $N_{\text{active}}$ 条轨迹，在 2-Way Attention 上下文内逐条累加梯度、执行 2 轮 PPO-Clip 更新（$\epsilon = 0.2$），最小化联合损失：</p>
+<div class="eqn">$$\mathcal{L}(\theta, \phi) \;=\; \frac{1}{N_{\text{active}}} \sum_{i=1}^{N_{\text{active}}} \Big(\; \mathcal{L}_{\text{LM}, i}(\theta) \;+\; \mathcal{L}_{\text{prec}, i}(\phi) \;\Big).$$</div>
+
+<p class="lang-en"><em>1) Text LoRA loss $\mathcal{L}_{\text{LM}, i}(\theta)$.</em> Using the Exact Disjoint 2-Way Attention pass to compute $\log \pi_\theta(y_t)$ and the adapter-disabled base model (<code>model.disable_adapter()</code>, zero extra VRAM) for $\log \pi_{\text{ref}}(y_t)$:</p>
+<p class="lang-zh"><em>① 文本 LoRA 损失 $\mathcal{L}_{\text{LM}, i}(\theta)$。</em>通过 Exact Disjoint 2-Way Attention 重算 $\log \pi_\theta(y_t)$，并通过 <code>model.disable_adapter()</code> 零额外显存复算参考模型 $\log \pi_{\text{ref}}(y_t)$：</p>
+<div class="eqn">$$r_t(\theta) \;=\; \exp\!\Big(\operatorname{clamp}\big(\log \pi_\theta(y_t) - \log \pi_{\theta_{\text{old}}}(y_t),\; -5,\; 5\big)\Big), \qquad \Delta_t \;=\; \log \pi_{\text{ref}}(y_t) - \log \pi_\theta(y_t),$$</div>
+<div class="eqn">$$\mathcal{L}_{\text{LM}, i}(\theta) \;=\; -\frac{1}{L_{\text{gen}}}\sum_{t=1}^{L_{\text{gen}}} \min\!\Big(r_t A_{\text{text}, i},\; \operatorname{clip}(r_t, 1-\epsilon, 1+\epsilon)\, A_{\text{text}, i}\Big) \;+\; \beta_{\text{KL}}\,\frac{1}{L_{\text{gen}}}\sum_{t=1}^{L_{\text{gen}}} \!\big(e^{\Delta_t} - \Delta_t - 1\big),$$</div>
+<p class="where lang-en">with $\beta_{\text{KL}} = 0.005$ using the non-negative unbiased Schulman $k_3$ KL estimator ($e^x - x - 1 \ge 0$). Because $\log \pi_\theta(y_t)$ passes through Stream 2&rsquo;s STE-quantized $(K_{\text{arch}}, V_{\text{arch}})$, $\nabla_\theta \mathcal{L}_{\text{LM}}$ simultaneously optimizes reasoning accuracy, CoT conciseness, and quantization-aware KV representations inside $q/k/v$ projections.</p>
+<p class="where lang-zh">其中 $\beta_{\text{KL}} = 0.005$，采用无偏非负的 Schulman $k_3$ KL 估计器（$e^x - x - 1 \ge 0$）。由于 $\log \pi_\theta(y_t)$ 经过通路 2 带 STE 的 $(K_{\text{arch}}, V_{\text{arch}})$，梯度 $\nabla_\theta \mathcal{L}_{\text{LM}}$ 一举同时优化推理准确率、CoT 简洁度以及 $q/k/v$ 投影层对低 bit KV 噪声的鲁棒性（QAT 协同适应）。</p>
+
+<p class="lang-en"><em>2) Precision head loss $\mathcal{L}_{\text{prec}, i}(\phi)$.</em> Crucially, we apply <strong>stop-gradient</strong> (<code>h_src = out_h.detach()</code>) before feeding pooled page states and lookahead states into $\pi_\phi$, preventing high-variance discrete page gradients from destabilizing the backbone&rsquo;s language representations:</p>
+<p class="lang-zh"><em>② 精度闸门损失 $\mathcal{L}_{\text{prec}, i}(\phi)$。</em>一个关键工程隔离是在把池化页状态与前瞻状态送入 $\pi_\phi$ 之前执行<strong>梯度截断</strong>（<code>h_src = out_h.detach()</code>），防止离散动作的高方差策略梯度倒灌回基座模型震坏语言表征：</p>
+<div class="eqn">$$\rho_k(\phi) \;=\; \exp\!\Big(\operatorname{clamp}\big(\log \pi_\phi(b_{p_k}) - \log \pi_{\phi_{\text{old}}}(b_{p_k}),\; -5,\; 5\big)\Big),$$</div>
+<div class="eqn">$$\mathcal{L}_{\text{prec}, i}(\phi) \;=\; -\sum_{k=1}^{K} w_k \min\!\Big(\rho_k A_{\text{prec}, i},\; \operatorname{clip}(\rho_k, 1-\epsilon, 1+\epsilon)\, A_{\text{prec}, i}\Big) \;-\; \beta_{\text{ent}}\,\frac{1}{K}\sum_{k=1}^{K} H\!\big(\pi_\phi(\cdot \mid s_k)\big),$$</div>
+<p class="where lang-en">where $w_k = 1/K$ assigns uniform policy-gradient weight per exited page (since $\mathrm{MT}_i$ and $\bar b_{\text{arch}, i}$ in the reward already weight pages by remaining lifetime $T_{p_k}$; re-weighting $w_k \propto T_{p_k}$ double-counts lifetime and inflates early-page variance), and $H(\pi_\phi) = -\sum_{b \in \{0,2,4\}} \pi_\phi(b)\log\pi_\phi(b)$ is the Shannon entropy bonus ($\beta_{\text{ent}} = 0.01$, max $\ln 3 \approx 1.10$) preventing premature collapse onto a single tier.</p>
+<p class="where lang-zh">其中 $w_k = 1/K$ 为均匀页权重（因为奖励里的 $\mathrm{MT}_i$ 与 $\bar b_{\text{arch}, i}$ 已经按剩余寿命 $T_{p_k}$ 加权，若再令 $w_k \propto T_{p_k}$ 会造成双重寿命加权并放大早期页方差）；$H(\pi_\phi) = -\sum_{b \in \{0,2,4\}} \pi_\phi(b)\log\pi_\phi(b)$ 为香农熵奖励项（$\beta_{\text{ent}} = 0.01$，三分类最大熵 $\ln 3 \approx 1.10$），最小化损失时前面的负号鼓励保留适度探索，防止闸门过早锁死单一档位。</p>
+
+<div class="table-wrap"><table>
+<tr><th><span class="lang-en">module</span><span class="lang-zh">训练模块</span></th><th><span class="lang-en">reward &rarr; advantage</span><span class="lang-zh">奖励 &rarr; 优势</span></th><th><span class="lang-en">loss structure</span><span class="lang-zh">损失结构</span></th><th><span class="lang-en">gradient boundary</span><span class="lang-zh">梯度流向与隔离</span></th></tr>
+<tr><td><strong><span class="lang-en">LoRA ($\theta$, $r=32$, 7 proj)</span><span class="lang-zh">LoRA（$\theta$，$r=32$，全 7 投影）</span></strong></td><td>$R_{\text{text}} \to A_{\text{text}}$</td><td><span class="lang-en">Token PPO-Clip + $\beta_{\text{KL}}\,\widehat{\mathrm{KL}}$</span><span class="lang-zh">Token 级 PPO-Clip + $\beta_{\text{KL}}\,\widehat{\mathrm{KL}}$</span></td><td><span class="lang-en">Updates $\theta$ only (incl. STE QAT through $K, V$)</span><span class="lang-zh">仅更新 $\theta$（含经 STE 传入 $K, V$ 的 QAT 梯度）</span></td></tr>
+<tr><td><strong><span class="lang-en">Lockgate head ($\phi$, ~1M)</span><span class="lang-zh">Lockgate 策略头（$\phi$，~1M）</span></strong></td><td>$R_{\text{prec}} \to A_{\text{prec}}$</td><td><span class="lang-en">Page PPO-Clip ($w_k=1/K$) $-\; \beta_{\text{ent}} H$</span><span class="lang-zh">Page 级 PPO-Clip（$w_k=1/K$）$-\; \beta_{\text{ent}} H$</span></td><td><span class="lang-en">Updates $\phi$ only (<code>out_h.detach()</code> blocks backflow)</span><span class="lang-zh">仅更新 $\phi$（<code>out_h.detach()</code> 隔绝倒灌）</span></td></tr>
+</table></div>
+
+<p class="lang-en"><strong>Three RL failure modes exposed and fixed in practice.</strong> Iterating from v1 to the final Bit-GRPO recipe surfaced three traps general to learned memory-precision RL:</p>
+<p class="lang-zh"><strong>实战踩出并根除的三个通用 RL 失稳机理。</strong>从首版（v1）迭代到最终版 Bit-GRPO 的过程中，我们在真卡训练上抓出三个对“学习内存精度 RL”非常通用的陷阱：</p>
 <ol class="lang-en">
-  <li><strong>One-way 0-bit ratchet.</strong> Under a gated reward $R_{\text{prec}} = c \cdot (1 - \lambda_b\,\bar b_{\text{arch}}/e_{\max})$, easy prompts where all 8 rollouts succeed push bits monotonically toward 0; hard prompts where excessive eviction breaks all 8 rollouts have zero reward variance ($\sigma = 0$) and produce zero gradient to push bits back up. <em>Fix:</em> replace linear bit penalty with a target-budget hinge $\max(0, \bar b_{\text{arch}} - b_{\text{target}})$, which shuts off bit pressure once the target is met.</li>
-  <li><strong>Uncoupled CoT bloat.</strong> Because decode memory-time scales as $L^2$ while average bits scale linearly, length-normalized $R_{\text{prec}}$ can reward an eviction that lowers $\bar b_{\text{arch}}$ by 15% while confusing the model into 20% longer reasoning (+44% total memory-time). <em>Fix:</em> couple total memory-time directly into the precision reward, $R_{\text{prec}} = c \cdot \max(0.05,\; 1 - \lambda_{\text{MT}}\,\mathrm{MT}/\mathrm{MT}_{\text{ref}} - \lambda_b\,\text{hinge})$, and drop duplicate lifetime reweighting on the page PG loss.</li>
-  <li><strong>Greedy <code>argmax</code> snapping at eval.</strong> A stochastic policy with $P(0\text{-bit}) = 0.55$ keeps 45% of CoT pages during training, but taking <code>argmax</code> at test time snaps 98% of CoT pages to 0-bit (and symmetrically snaps a trained 27% eviction policy back to 1% when $P(2\text{-bit}) = 0.72$). <em>Fix:</em> add a single scalar inference-time bias $\delta_0$ to the 0-bit logit, letting one trained checkpoint sweep a smooth accuracy vs. memory-time curve.</li>
+  <li><strong>One-way 0-bit ratchet.</strong> Under a linear gated bit penalty ($b_{\text{target}}=0$), easy prompts where all 8 rollouts succeed push bits monotonically toward 0; hard prompts where over-eviction breaks all 8 rollouts have zero variance ($\sigma = 0$) and produce zero gradient to pull bits back up. <em>Fix:</em> target-budget hinge $\max(0, \bar b_{\text{arch}} - b_{\text{target}})$ plus KIVI-2 warm-start bias <code>(-1.4, 1.1, -0.7)</code> and lower <code>lr_head = 3e-4</code>.</li>
+  <li><strong>Uncoupled CoT bloat.</strong> Because decode memory-time scales as $L^2$ while average bits scale linearly, an uncoupled $R_{\text{prec}}$ can reward an eviction that lowers $\bar b_{\text{arch}}$ by 15% while confusing the model into 20% longer reasoning (+44% total memory-time). <em>Fix:</em> couple $\text{mt\_pen}_i$ directly into $R_{\text{prec}}$ and drop duplicate lifetime reweighting on the page PG loss.</li>
+  <li><strong>Greedy <code>argmax</code> snapping at eval.</strong> A stochastic policy with $P(0\text{-bit}) = 0.55$ keeps 45% of CoT pages during training, but taking <code>argmax</code> at test time snaps 98% of CoT pages to 0-bit (and symmetrically snaps a trained 27% eviction policy back to 1% when $P(2\text{-bit}) = 0.72$). <em>Fix:</em> add a single scalar inference-time bias $\delta_0$ to the 0-bit logit ($\ell_{p,0} \leftarrow \ell_{p,0} + \delta_0$), letting one trained checkpoint sweep a smooth accuracy vs. memory-time curve without retraining.</li>
 </ol>
 <ol class="lang-zh">
-  <li><strong>0-bit 单向棘轮（One-way Ratchet）。</strong>在门控奖励 $R_{\text{prec}} = c \cdot (1 - \lambda_b\,\bar b_{\text{arch}}/e_{\max})$ 下，简单题 8 条全对时梯度永远单向把 bit 往 0 压；而过度驱逐导致难题 8 条全错时，组内方差 $\sigma = 0$，GRPO 跳过更新，没有任何反向梯度把 bit 拉回来。<em>解法：</em>改成目标预算 Hinge $\max(0, \bar b_{\text{arch}} - b_{\text{target}})$，达标后自动关闭压 bit 惩罚。</li>
-  <li><strong>不耦合导致的 CoT 膨胀。</strong>Memory-time 随 $L^2$ 增长，而平均 bit 只是线性项。仅看长度归一化位宽的 $R_{\text{prec}}$ 会奖励“省了 15% 位宽、却把 CoT 搞迷糊变长 20%（总 memory-time 反而涨 44%）”的劣质驱逐。<em>解法：</em>把总 memory-time 直接耦合进 $R_{\text{prec}} = c \cdot \max(0.05,\; 1 - \lambda_{\text{MT}}\,\mathrm{MT}/\mathrm{MT}_{\text{ref}} - \lambda_b\,\text{hinge})$，并去掉 page PG loss 上与 reward 重复的寿命加权。</li>
-  <li><strong>评测期 <code>argmax</code> 拍平失真。</strong>训练时随机策略若输出 $P(0\text{-bit})=0.55$，实际上还保留了 45% 的 CoT；但评测一取 <code>argmax</code> 就把 98% 的 CoT 瞬间拍黑（反过来，$P(2\text{-bit})=0.72, P(0\text{-bit})=0.27$ 时 <code>argmax</code> 又会把 27% 的驱逐拍回 1%）。<em>解法：</em>推理期给 0-bit logit 加单个标量偏置 $\delta_0$，一个 checkpoint 就能连续调节显存预算、扫出整条 Pareto 曲线。</li>
+  <li><strong>0-bit 单向棘轮（One-way Ratchet）。</strong>在线性门控扣分（$b_{\text{target}}=0$）下，简单题 8 条全对时梯度永远单向把 bit 往 0 压；而过度驱逐导致难题 8 条全错时，组内方差 $\sigma = 0$，GRPO 跳过更新，没有任何反向梯度把 bit 拉回来。<em>解法：</em>引入目标预算 Hinge $\max(0, \bar b_{\text{arch}} - b_{\text{target}})$，配合 KIVI-2 暖启动偏置 <code>(-1.4, 1.1, -0.7)</code> 与更稳的 <code>lr_head = 3e-4</code>。</li>
+  <li><strong>不耦合导致的 CoT 膨胀。</strong>Memory-time 随 $L^2$ 增长，而平均 bit 只是线性项。仅看长度归一化位宽的 $R_{\text{prec}}$ 会奖励“省了 15% 位宽、却把 CoT 搞迷糊变长 20%（总 memory-time 反而涨 44%）”的劣质驱逐。<em>解法：</em>把 $\text{mt\_pen}_i$ 直接耦合进 $R_{\text{prec}}$，并把 page PG 权重改为均匀 $w_k=1/K$。</li>
+  <li><strong>评测期 <code>argmax</code> 拍平失真。</strong>训练时随机策略若输出 $P(0\text{-bit})=0.55$，实际上还保留了 45% 的 CoT；但评测一取 <code>argmax</code> 就把 98% 的 CoT 瞬间拍黑（反过来，$P(2\text{-bit})=0.72, P(0\text{-bit})=0.27$ 时 <code>argmax</code> 又会把 27% 的驱逐拍回 1%）。<em>解法：</em>推理期给 0-bit logit 加单个标量偏置 $\delta_0$（$\ell_{p,0} \leftarrow \ell_{p,0} + \delta_0$），无需重训，一个 checkpoint 就能按系统显存压力连续扫出整条 Pareto 曲线。</li>
 </ol>
 
 <h2 id="experiments"><span class="lang-en">3. Experiments</span><span class="lang-zh">3. 实验</span></h2>
@@ -728,6 +904,7 @@
     langBtn.setAttribute('aria-pressed', zh ? 'true' : 'false');
     root.setAttribute('lang', zh ? 'zh-CN' : 'en');
     syncTheme();
+    if (window._renderTwoWayDemo) { window._renderTwoWayDemo(); }
   }
 
   themeBtn.addEventListener('click', function () {
@@ -746,6 +923,179 @@
     var saved = null; try { saved = localStorage.getItem('theme'); } catch (x) {}
     if (!saved) { root.setAttribute('data-theme', e.matches ? 'dark' : 'light'); syncTheme(); }
   }); } catch (e) {}
+
+  // Bilingual interactive 2-Way Disjoint Attention Stepper Demo
+  (function () {
+    var N = 8, PROMPT_PAGES = 2, W = 2, curT = 4, timer = null;
+    var archivedBits = [16, 4, 0, 2, 0, 2, 16, 16];
+    var playBtn = document.getElementById('tw-play');
+    var prevBtn = document.getElementById('tw-prev');
+    var nextBtn = document.getElementById('tw-next');
+    var slider = document.getElementById('tw-slider');
+    var badge = document.getElementById('tw-badge');
+    var narr = document.getElementById('tw-narr');
+    var rowsEl = document.getElementById('tw-rows');
+    var arrowsEl = document.getElementById('tw-arrows');
+    var stripEl = document.getElementById('tw-strip');
+    var w1Btn = document.getElementById('tw-w1');
+    var w2Btn = document.getElementById('tw-w2');
+    if (!rowsEl) return;
+
+    function keyStateAtStep(qt, ks) {
+      if (ks > qt) return { kind: 'causal', label: '\u00b7' };
+      var isPrefill = qt < PROMPT_PAGES;
+      var isSinkOrWin = (ks === 0) || (ks >= qt - W);
+      if (isPrefill || isSinkOrWin) return { kind: 'm1', label: 'BF16' };
+      var b = archivedBits[ks];
+      if (b === 0) return { kind: 'evict', label: '\u00d7' };
+      return { kind: b === 4 ? 'm2-4b' : 'm2-2b', label: b + 'b', bits: b };
+    }
+
+    function getNarration(t, zh) {
+      if (zh) {
+        if (t === 0) return '<strong>第 0 步 (Q: P0，读题干)：</strong>写入 <strong>P0</strong> 到 KV Cache。P0 永远固定为 <strong>BF16 Sink</strong>，绝不压缩或驱逐。';
+        if (t === 1) return '<strong>第 1 步 (Q: P1，读题干)：</strong>将题干页 <strong>P1</strong> 以 BF16 写入 KV Cache。此时缓存中只有 P0、P1，全部为 <strong>BF16</strong>。';
+        if (t < W + 2) return '<strong>第 ' + t + ' 步 (Q: P' + t + '，解码)：</strong>滑窗最多保留最近 W=' + W + ' 页加当前页，<strong>此时 P1 仍在滑窗内尚未出窗</strong>，所以 Q: P' + t + ' 读到的全部是 <strong>BF16</strong>（通路 1）。';
+        var exitP = t - W - 1, b = archivedBits[exitP];
+        var act = b === 0 ? '<span style="color:#d95926;font-weight:600;">0-bit 驱逐删除（&times;）</span>' : '<span style="color:var(--accent);font-weight:600;">' + b + '-bit 原地压缩归档</span>';
+        var tail = (t === W + 2)
+          ? '因此 <strong>(Q: P' + t + ', K: P1)</strong> 立刻变成 <strong>' + (b === 0 ? '&times;' : b + 'b') + '</strong>——因为此刻 KV Cache 里的 P1 刚被压成 ' + b + '-bit！'
+          : (t === N - 1)
+            ? '整条轨迹走完，填满的 8&times;8 矩阵正是 Bit-GRPO 并行前向中 <strong>Exact Disjoint 2-Way Attention</strong> 要 100% 复现的掩码（灰=m<sub>1</sub>，蓝=m<sub>2</sub>）。'
+            : '之前已归档的页（如 P1=' + archivedBits[1] + 'b）<strong>永久保持其归档位宽</strong>留在 KV Cache 中，因此当前行 Q: P' + t + ' 回看它们时继续读对应归档位宽。';
+        return '<strong>第 ' + t + ' 步 (Q: P' + t + ') &mdash; &#9889; P' + exitP + ' 刚被挤出滑窗！</strong>闸门将 <strong>P' + exitP + '</strong> ' + act + '。' + tail;
+      } else {
+        if (t === 0) return '<strong>Step 0 (Q: P0, prefill):</strong> writes <strong>P0</strong> into the KV cache. Page 0 is fixed forever as a <strong>BF16 attention sink</strong>.';
+        if (t === 1) return '<strong>Step 1 (Q: P1, prefill):</strong> writes prompt page <strong>P1</strong> in BF16. Both P0 and P1 stay full-precision <strong>BF16</strong>.';
+        if (t < W + 2) return '<strong>Step ' + t + ' (Q: P' + t + ', decode):</strong> the window holds W=' + W + ' recent pages plus current; <strong>P1 has not exited yet</strong>, so Q: P' + t + ' reads all keys via <strong>BF16 (Stream 1)</strong>.';
+        var exitPe = t - W - 1, be = archivedBits[exitPe];
+        var acte = be === 0 ? '<span style="color:#d95926;font-weight:600;">evicted to 0-bit (&times;)</span>' : '<span style="color:var(--accent);font-weight:600;">compressed in place to ' + be + '-bit</span>';
+        var taile = (t === W + 2)
+          ? 'Entry <strong>(Q: P' + t + ', K: P1)</strong> therefore becomes <strong>' + (be === 0 ? '&times;' : be + 'b') + '</strong> because P1 in the live KV cache is now ' + be + '-bit.'
+          : (t === N - 1)
+            ? 'Trajectory complete: this filled 8&times;8 grid is the exact mask that <strong>Exact Disjoint 2-Way Attention</strong> reproduces in one parallel Bit-GRPO forward pass.'
+            : 'Earlier archived pages (e.g., P1=' + archivedBits[1] + 'b) <strong>stay permanently at their committed bit-width</strong> underneath, so Q: P' + t + ' keeps reading those exact archived bits.';
+        return '<strong>Step ' + t + ' (Q: P' + t + ') &mdash; &#9889; P' + exitPe + ' just exited the window!</strong> Lockgate commits <strong>P' + exitPe + '</strong> as ' + acte + '. ' + taile;
+      }
+    }
+
+    function renderDemo() {
+      var zh = root.getAttribute('data-lang') === 'zh';
+      slider.value = curT;
+      badge.textContent = 't = P' + curT;
+      playBtn.textContent = timer ? (zh ? '\u23f8 暂停' : '\u23f8 Pause') : (zh ? '\u25b6 播放演示' : '\u25b6 Play');
+      narr.innerHTML = getNarration(curT, zh);
+      w1Btn.className = 'tw-btn' + (W === 1 ? ' primary' : '');
+      w2Btn.className = 'tw-btn' + (W === 2 ? ' primary' : '');
+
+      rowsEl.innerHTML = '';
+      for (var qt = 0; qt < N; qt++) {
+        var isCur = qt === curT, isUnborn = qt > curT;
+        var row = document.createElement('div');
+        row.className = 'tw-grid-row ' + (isCur ? 'tw-active' : (isUnborn ? 'tw-unborn' : 'tw-past'));
+        var rl = document.createElement('div');
+        rl.className = 'tw-rlbl';
+        rl.textContent = (isCur ? '\u25b6 ' : '') + 'Q: P' + qt + (qt < PROMPT_PAGES ? (zh ? ' 题' : ' pr') : '');
+        row.appendChild(rl);
+        for (var ks = 0; ks < N; ks++) {
+          var cell = document.createElement('div');
+          if (isUnborn) {
+            cell.className = 'tw-cell tw-causal';
+            cell.textContent = ks <= qt ? '?' : '\u00b7';
+          } else {
+            var st = keyStateAtStep(qt, ks);
+            var cls = 'tw-cell ' + (st.kind === 'm1' ? 'tw-m1' : st.kind === 'm2-4b' ? 'tw-m2-4b' : st.kind === 'm2-2b' ? 'tw-m2-2b' : st.kind === 'evict' ? 'tw-evict' : 'tw-causal');
+            if (isCur && ks === curT - W - 1 && curT >= W + 2) cls += ' tw-exited';
+            cell.className = cls;
+            cell.textContent = st.label;
+          }
+          row.appendChild(cell);
+        }
+        rowsEl.appendChild(row);
+      }
+
+      arrowsEl.innerHTML = '';
+      var al = document.createElement('div');
+      al.className = 'tw-rlbl';
+      al.style.color = 'var(--accent)';
+      al.style.fontWeight = '600';
+      al.textContent = zh ? '从下方读取 \u2191' : 'reads cache \u2191';
+      arrowsEl.appendChild(al);
+      for (var p = 0; p < N; p++) {
+        var ad = document.createElement('div');
+        if (p > curT) { ad.textContent = ''; }
+        else {
+          var stA = keyStateAtStep(curT, p);
+          ad.style.color = stA.kind === 'evict' ? '#d95926' : (stA.kind === 'm1' ? 'var(--text-light)' : 'var(--accent)');
+          ad.textContent = stA.kind === 'evict' ? '\u2715' : '\u2191';
+        }
+        arrowsEl.appendChild(ad);
+      }
+
+      stripEl.innerHTML = '';
+      var sl = document.createElement('div');
+      sl.className = 'tw-rlbl';
+      sl.innerHTML = '<strong style="color:var(--text);">t = P' + curT + '</strong><br>' + (zh ? 'KV Cache 现状' : 'Live KV Cache');
+      stripEl.appendChild(sl);
+      for (var pp = 0; pp < N; pp++) {
+        (function (idx) {
+          var card = document.createElement('button');
+          card.type = 'button';
+          if (idx > curT) {
+            card.className = 'tw-kv-card tw-empty';
+            card.innerHTML = '<span class="pg">P' + idx + '</span><span>' + (zh ? '未生成' : 'pending') + '</span>';
+            stripEl.appendChild(card);
+            return;
+          }
+          var stK = keyStateAtStep(curT, idx);
+          var justExited = (idx === curT - W - 1) && (curT >= W + 2);
+          var isArchNow = (idx >= 1) && (idx <= curT - W - 1);
+          var clsK = 'tw-kv-card ' + (stK.kind === 'm1' ? 'tw-m1' : stK.kind === 'm2-4b' ? 'tw-m2-4b' : stK.kind === 'm2-2b' ? 'tw-m2-2b' : 'tw-evict');
+          if (justExited) clsK += ' tw-exited';
+          if (isArchNow) clsK += ' clickable';
+          var l2 = stK.kind === 'm1' ? 'BF16' : (stK.kind === 'evict' ? '0-bit' : stK.bits + '-bit');
+          var l3 = '';
+          if (stK.kind === 'm1') l3 = idx === 0 ? 'Sink' : (idx === curT ? (zh ? '正在写' : 'writing') : (zh ? '滑窗内' : 'window'));
+          else if (stK.kind === 'evict') l3 = justExited ? (zh ? '\u26a1刚删' : '\u26a1drop') : (zh ? '已删除' : 'evicted');
+          else l3 = justExited ? (zh ? '\u26a1刚压' : '\u26a1exit') : (zh ? '已归档' : 'archived');
+          card.className = clsK;
+          card.innerHTML = '<span class="pg">P' + idx + '</span><span>' + l2 + '</span><span style="opacity:0.85;">' + l3 + '</span>';
+          if (isArchNow) {
+            card.title = zh ? ('点击切换 P' + idx + ' 归档位宽 (4b / 2b / 0b)') : ('Click to cycle P' + idx + ' bit-width (4b / 2b / 0b)');
+            card.addEventListener('click', function () {
+              var ord = [4, 2, 0];
+              archivedBits[idx] = ord[(ord.indexOf(archivedBits[idx]) + 1) % ord.length];
+              renderDemo();
+            });
+          }
+          stripEl.appendChild(card);
+        })(pp);
+      }
+      prevBtn.disabled = curT <= 0;
+      nextBtn.disabled = curT >= N - 1;
+    }
+
+    function stopPlay() {
+      if (timer) { clearInterval(timer); timer = null; }
+      renderDemo();
+    }
+    slider.addEventListener('input', function (e) { stopPlay(); curT = Number(e.target.value); renderDemo(); });
+    prevBtn.addEventListener('click', function () { stopPlay(); if (curT > 0) { curT--; renderDemo(); } });
+    nextBtn.addEventListener('click', function () { stopPlay(); if (curT < N - 1) { curT++; renderDemo(); } });
+    w1Btn.addEventListener('click', function () { stopPlay(); W = 1; renderDemo(); });
+    w2Btn.addEventListener('click', function () { stopPlay(); W = 2; renderDemo(); });
+    playBtn.addEventListener('click', function () {
+      if (timer) { stopPlay(); return; }
+      curT = 0; renderDemo();
+      timer = setInterval(function () {
+        if (curT < N - 1) { curT++; renderDemo(); }
+        else { stopPlay(); }
+      }, 1350);
+      renderDemo();
+    });
+    window._renderTwoWayDemo = renderDemo;
+  })();
+
   syncLang();
 
   // Bilingual interactive hover tooltips
