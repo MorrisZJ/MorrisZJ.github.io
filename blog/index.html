@@ -113,14 +113,14 @@
       <div class="post-head">
         <a class="post-title" href="./Lockgate.html">Lockgate</a>
         <div class="tags">
-          <span class="tag accent">KV Cache &middot; GRPO</span>
+          <span class="tag accent">KV Cache &middot; Bit-GRPO</span>
           <span class="tag">EN / 中文</span>
         </div>
       </div>
       <p class="post-sub lang-en">A learned lock at the KV window exit: evict, coarsen, or keep sharp.</p>
       <p class="post-sub lang-zh">在 KV 滑窗出口装一道学会决策的闸门：排空、粗化，还是保真。</p>
-      <p class="post-desc lang-en">Per-page <code>{0, 2, 4}</code>-bit KV cache precision trained end to end with GRPO under a decode memory-time bill, using exact disjoint 2-way attention. Reaches 68.0% pass@1 at 14.78M effective bit-steps on held-out MATH-500 (R1-Distill-Qwen-1.5B): +8.7 pts above bf16 at 5.7&times; lower memory-time and +2.7 pts above controlled static 2-bit QAT-GRPO.</p>
-      <p class="post-desc lang-zh">在统一的解码 memory-time 成本下用 GRPO 端到端学习逐页 <code>{0, 2, 4}</code>-bit KV 精度，配合两路互不相交的 Exact 2-Way Attention 实现零训练&ndash;推理错位。在 R1-Distill-Qwen-1.5B 的 150 题 MATH-500 留出集上达到 68.0% pass@1（14.78M 有效 bit-steps）：比 bf16 高 +8.7 个点且 memory-time 降 5.7&times;，并超过静态 2-bit QAT-GRPO 对照组 +2.7 个点。</p>
+      <p class="post-desc lang-en">Per-page <code>{0, 2, 4}</code>-bit KV cache precision trained end to end with Bit-GRPO under a decode memory-time bill, using Exact Disjoint 2-Way Attention. Reaches 68.0% pass@1 at 14.78M effective bit-steps on held-out MATH-500 (R1-Distill-Qwen-1.5B): +8.7 pts above bf16 at 5.7&times; lower memory-time and +2.7 pts above controlled static 2-bit QAT-GRPO.</p>
+      <p class="post-desc lang-zh">在统一的解码 memory-time 成本下用 Bit-GRPO 端到端学习逐页 <code>{0, 2, 4}</code>-bit KV 精度，配合两路互不相交的 Exact Disjoint 2-Way Attention 实现零训练&ndash;推理错位。在 R1-Distill-Qwen-1.5B 的 150 题 MATH-500 留出集上达到 68.0% pass@1（14.78M 有效 bit-steps）：比 bf16 高 +8.7 个点且 memory-time 降 5.7&times;，并超过静态 2-bit QAT-GRPO 对照组 +2.7 个点。</p>
       <div class="post-meta">
         <span><span class="lang-en">December 2026</span><span class="lang-zh">2026 年 12 月</span></span>
         <span>&middot;</span>
