@@ -228,6 +228,10 @@ defaults:
       path: "blog/CommonRail.html"
     values:
       sitemap: false
+  - scope:
+      path: "blog/Lockgate.html"
+    values:
+      sitemap: false
 
 sass:
   style: compressed
@@ -238,7 +242,7 @@ sass:
 
 jekyll-minifier:
   compress_javascript: false # set to false since we are using terser as the js minifier
-  exclude: ["robots.txt", "assets/js/search/*.js", "blog/CommonRail.html"]
+  exclude: ["robots.txt", "assets/js/search/*.js", "blog/CommonRail.html", "blog/Lockgate.html"]
 
 # -----------------------------------------------------------------------------
 # Terser
