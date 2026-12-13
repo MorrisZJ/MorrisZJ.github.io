@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="robots" content="noindex, nofollow">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notes &middot; MorrisZJ</title>
+  <script>(function () {
+    var t = null, l = null;
+    try { t = localStorage.getItem('theme'); l = localStorage.getItem('lockgate_lang'); } catch (e) {}
+    if (t !== 'dark' && t !== 'light') { t = (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light'; }
+    if (l !== 'en' && l !== 'zh') { l = 'en'; }
+    document.documentElement.setAttribute('data-theme', t);
+    document.documentElement.setAttribute('data-lang', l);
+    document.documentElement.setAttribute('lang', l === 'zh' ? 'zh-CN' : 'en');
+  })();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #ffffff; --text: #1c1c1e; --text-secondary: #555; --text-light: #888;
+      --accent: #2F63AE; --border: #e2e2e2; --surface: #f6f7f9;
+      --rule: #222; --tag-bg: #eef3fa; --tag-text: #2F63AE;
+      color-scheme: light;
+    }
+    :root[data-theme="dark"] {
+      --bg: #161618; --text: #ececec; --text-secondary: #b4b4b8; --text-light: #8a8a8e;
+      --accent: #6ea0e8; --border: #333336; --surface: #222326;
+      --rule: #c8c8cc; --tag-bg: #1b2b42; --tag-text: #8bb8f5;
+      color-scheme: dark;
+    }
+    :root[data-lang="en"] .lang-zh { display: none !important; }
+    :root[data-lang="zh"] .lang-en { display: none !important; }
+    body {
+      font-family: 'Inter', -apple-system, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+      color: var(--text); background: var(--bg); font-size: 14.5px; line-height: 1.75;
+      min-height: 100vh; display: flex; flex-direction: column;
+    }
+    :root[data-lang="zh"] body { line-height: 1.85; }
+    .container { max-width: 780px; width: 100%; margin: 0 auto; padding: 0 28px; }
+    header { border-bottom: 1px solid var(--border); padding: 12px 0; font-size: 12px; color: var(--text-secondary); }
+    .hdr { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .crumb { display: inline-flex; align-items: center; gap: 8px; }
+    .crumb a { color: var(--text-secondary); text-decoration: none; }
+    .crumb a:hover { color: var(--accent); text-decoration: underline; }
+    .hdr-btns { display: inline-flex; align-items: center; gap: 8px; }
+    .hdr-btn {
+      display: inline-flex; align-items: center; gap: 6px; font: inherit; font-size: 12px; color: var(--text-secondary);
+      background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 4px 12px; cursor: pointer;
+    }
+    .hdr-btn:hover { color: var(--text); border-color: var(--text-light); }
+    .hdr-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    main { flex: 1; }
+    .hero { padding: 68px 0 36px; border-bottom: 1.5px solid var(--rule); }
+    .hero h1 { font-family: 'Source Serif 4', Georgia, 'PingFang SC', 'Noto Serif SC', serif; font-size: 2.4rem; font-weight: 600; letter-spacing: -0.025em; line-height: 1.15; margin-bottom: 10px; }
+    .hero .subtitle { font-size: 15.5px; color: var(--text-secondary); font-style: italic; }
+    :root[data-lang="zh"] .hero .subtitle { font-style: normal; }
+    .post-list { list-style: none; }
+    .post-item { padding: 28px 0; border-bottom: 1px solid var(--border); }
+    .post-item:last-child { border-bottom: 1.5px solid var(--rule); }
+    .post-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 14px; margin-bottom: 6px; }
+    .post-title {
+      font-family: 'Source Serif 4', Georgia, 'PingFang SC', 'Noto Serif SC', serif;
+      font-size: 1.45rem; font-weight: 600; letter-spacing: -0.015em; color: var(--text); text-decoration: none;
+    }
+    .post-title:hover { color: var(--accent); text-decoration: underline; }
+    .tags { display: inline-flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .tag {
+      font-size: 11px; font-weight: 500; padding: 2px 8px; border-radius: 999px;
+      background: var(--surface); border: 1px solid var(--border); color: var(--text-secondary); white-space: nowrap;
+    }
+    .tag.accent { background: var(--tag-bg); border-color: transparent; color: var(--tag-text); }
+    .post-sub { font-size: 14.5px; color: var(--text-secondary); font-style: italic; margin-bottom: 10px; }
+    :root[data-lang="zh"] .post-sub { font-style: normal; }
+    .post-desc { font-size: 14px; color: var(--text); margin-bottom: 10px; }
+    .post-meta { font-size: 12px; color: var(--text-light); display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; }
+    .post-meta a { color: var(--accent); text-decoration: none; font-weight: 500; }
+    .post-meta a:hover { text-decoration: underline; }
+    code { font-family: 'SFMono-Regular', Menlo, monospace; font-size: 12.5px; background: var(--surface); border: 1px solid var(--border); border-radius: 3px; padding: 1px 5px; }
+    footer { border-top: 1px solid var(--border); padding: 24px 0; text-align: center; font-size: 12px; color: var(--text-light); margin-top: 56px; }
+    @media (max-width: 600px) {
+      .container { padding: 0 18px; }
+      .hero { padding: 48px 0 28px; }
+      .hero h1 { font-size: 1.95rem; }
+      .post-title { font-size: 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+<header><div class="container hdr">
+  <span class="crumb">
+    <a href="/">&larr; MorrisZJ</a>
+    <span aria-hidden="true">&middot;</span>
+    <span><span class="lang-en">blog</span><span class="lang-zh">实验日志</span></span>
+  </span>
+  <div class="hdr-btns">
+    <button id="lang-toggle" class="hdr-btn" type="button" aria-label="Switch language between English and Chinese"><span aria-hidden="true">&#25991;</span><span class="l-label">中文</span></button>
+    <button id="theme-toggle" class="hdr-btn" type="button" aria-label="Switch between light and dark mode"><span aria-hidden="true">&#9680;</span><span class="t-label">Dark</span></button>
+  </div>
+</div></header>
+
+<main><div class="container">
+  <div class="hero">
+    <h1><span class="lang-en">Notes &amp; Project Logs</span><span class="lang-zh">研究笔记与项目日志</span></h1>
+    <p class="subtitle lang-en">Occasional working drafts on LLM compression, KV cache systems, and post-training.</p>
+    <p class="subtitle lang-zh">关于大模型压缩、KV Cache 系统与后训练的阶段性实验工作稿。</p>
+  </div>
+
+  <ul class="post-list">
+    <li class="post-item">
+      <div class="post-head">
+        <a class="post-title" href="./Lockgate.html">Lockgate</a>
+        <div class="tags">
+          <span class="tag accent">KV Cache &middot; GRPO</span>
+          <span class="tag">EN / 中文</span>
+        </div>
+      </div>
+      <p class="post-sub lang-en">A learned lock at the KV window exit: evict, coarsen, or keep sharp.</p>
+      <p class="post-sub lang-zh">在 KV 滑窗出口装一道学会决策的闸门：排空、粗化，还是保真。</p>
+      <p class="post-desc lang-en">Per-page <code>{0, 2, 4}</code>-bit KV cache precision trained end to end with GRPO under a decode memory-time bill, using exact disjoint 2-way attention. Reaches 68.0% pass@1 at 14.78M effective bit-steps on held-out MATH-500 (R1-Distill-Qwen-1.5B): +8.7 pts above bf16 at 5.7&times; lower memory-time and +2.7 pts above controlled static 2-bit QAT-GRPO.</p>
+      <p class="post-desc lang-zh">在统一的解码 memory-time 成本下用 GRPO 端到端学习逐页 <code>{0, 2, 4}</code>-bit KV 精度，配合两路互不相交的 Exact 2-Way Attention 实现零训练&ndash;推理错位。在 R1-Distill-Qwen-1.5B 的 150 题 MATH-500 留出集上达到 68.0% pass@1（14.78M 有效 bit-steps）：比 bf16 高 +8.7 个点且 memory-time 降 5.7&times;，并超过静态 2-bit QAT-GRPO 对照组 +2.7 个点。</p>
+      <div class="post-meta">
+        <span><span class="lang-en">December 2026</span><span class="lang-zh">2026 年 12 月</span></span>
+        <span>&middot;</span>
+        <span>DeepSeek-R1-Distill-Qwen-1.5B &middot; MATH-500</span>
+        <span>&middot;</span>
+        <a href="./Lockgate.html"><span class="lang-en">Read &rarr;</span><span class="lang-zh">阅读全文 &rarr;</span></a>
+      </div>
+    </li>
+
+    <li class="post-item">
+      <div class="post-head">
+        <a class="post-title" href="./CommonRail.html">CommonRail</a>
+        <div class="tags">
+          <span class="tag accent"><span class="lang-en">Weights &middot; Quantization</span><span class="lang-zh">权重压缩 &middot; 量化</span></span>
+          <span class="tag">EN</span>
+        </div>
+      </div>
+      <p class="post-sub lang-en">One intake for many layers, bits where they count.</p>
+      <p class="post-sub lang-zh">多层共享同一输入基底，把比特花在刀刃上。</p>
+      <p class="post-desc lang-en">Closed-form cross-layer shared whitened basis for residual-stream readers with water-filled per-group bit allocation and GPTQ-style error feedback. Compresses all seven weight matrices of LLaMA-1 7B to 5.08&times; fewer bytes than fp16 at 6.14 WikiText-2 perplexity (vs. 10.35&ndash;11.78 for DictLLM at the same real packed size).</p>
+      <p class="post-desc lang-zh">针对读取残差流的权重矩阵构造免训练的跨层共享白化基底，结合注水法分组位宽分配与 GPTQ 误差反馈。将 LLaMA-1 7B 全部七组权重矩阵压至 fp16 的 5.08&times; 实占字节，WikiText-2 困惑度仅 6.14（同实占体积下 DictLLM 为 10.35&ndash;11.78）。</p>
+      <div class="post-meta">
+        <span><span class="lang-en">December 2026</span><span class="lang-zh">2026 年 12 月</span></span>
+        <span>&middot;</span>
+        <span>Llama-3.1-8B-Instruct, LLaMA-1 7B, R1-Distill-Qwen 1.5B &amp; 7B</span>
+        <span>&middot;</span>
+        <a href="./CommonRail.html"><span class="lang-en">Read &rarr;</span><span class="lang-zh">阅读全文 &rarr;</span></a>
+      </div>
+    </li>
+  </ul>
+</div></main>
+
+<footer><div class="container"><span class="lang-en">MorrisZJ &middot; blog index</span><span class="lang-zh">MorrisZJ &middot; 实验日志目录</span></div></footer>
+<script>
+(function () {
+  var root = document.documentElement;
+  var themeBtn = document.getElementById('theme-toggle');
+  var langBtn = document.getElementById('lang-toggle');
+  function syncTheme() {
+    var d = root.getAttribute('data-theme') === 'dark';
+    var zh = root.getAttribute('data-lang') === 'zh';
+    themeBtn.querySelector('.t-label').textContent = zh ? (d ? '浅色' : '深色') : (d ? 'Light' : 'Dark');
+    themeBtn.setAttribute('aria-pressed', d ? 'true' : 'false');
+  }
+  function syncLang() {
+    var zh = root.getAttribute('data-lang') === 'zh';
+    langBtn.querySelector('.l-label').textContent = zh ? 'EN' : '中文';
+    langBtn.setAttribute('aria-pressed', zh ? 'true' : 'false');
+    root.setAttribute('lang', zh ? 'zh-CN' : 'en');
+    syncTheme();
+  }
+  themeBtn.addEventListener('click', function () {
+    var t = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', t); try { localStorage.setItem('theme', t); } catch (e) {} syncTheme();
+  });
+  langBtn.addEventListener('click', function () {
+    var l = root.getAttribute('data-lang') === 'zh' ? 'en' : 'zh';
+    root.setAttribute('data-lang', l); try { localStorage.setItem('lockgate_lang', l); } catch (e) {} syncLang();
+  });
+  try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
+    var saved = null; try { saved = localStorage.getItem('theme'); } catch (x) {}
+    if (!saved) { root.setAttribute('data-theme', e.matches ? 'dark' : 'light'); syncTheme(); }
+  }); } catch (e) {}
+  syncLang();
+})();
+</script>
+</body>
+</html>
