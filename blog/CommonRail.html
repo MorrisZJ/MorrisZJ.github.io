@@ -5,9 +5,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>CommonRail</title>
-  <script>(function () { var t = null; try { t = localStorage.getItem('theme'); } catch (e) {}
+  <script>(function () {
+    var t = null, l = null;
+    try { t = localStorage.getItem('theme'); l = localStorage.getItem('lockgate_lang'); } catch (e) {}
     if (t !== 'dark' && t !== 'light') { t = (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light'; }
-    document.documentElement.setAttribute('data-theme', t); })();</script>
+    if (l !== 'en' && l !== 'zh') { l = 'en'; }
+    document.documentElement.setAttribute('data-theme', t);
+    document.documentElement.setAttribute('data-lang', l);
+    document.documentElement.setAttribute('lang', l === 'zh' ? 'zh-CN' : 'en');
+  })();</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
@@ -29,17 +35,22 @@
       --rule: #c8c8cc; --row: #2a2a2d; --band: #4a4a4e;
       color-scheme: dark;
     }
-    body { font-family: 'Inter', -apple-system, sans-serif; color: var(--text); background: var(--bg); font-size: 14.5px; line-height: 1.75; }
+    :root[data-lang="en"] .lang-zh { display: none !important; }
+    :root[data-lang="zh"] .lang-en { display: none !important; }
+    body { font-family: 'Inter', -apple-system, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; color: var(--text); background: var(--bg); font-size: 14.5px; line-height: 1.75; }
+    :root[data-lang="zh"] body { line-height: 1.85; }
     .container { max-width: 780px; margin: 0 auto; padding: 0 28px; }
     header { border-bottom: 1px solid var(--border); padding: 12px 0; font-size: 12px; color: var(--text-secondary); }
     .hdr { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-    #theme-toggle { display: inline-flex; align-items: center; gap: 6px; font: inherit; font-size: 12px; color: var(--text-secondary);
+    .hdr-btns { display: inline-flex; align-items: center; gap: 8px; }
+    .hdr-btn { display: inline-flex; align-items: center; gap: 6px; font: inherit; font-size: 12px; color: var(--text-secondary);
       background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 4px 12px; cursor: pointer; }
-    #theme-toggle:hover { color: var(--text); border-color: var(--text-light); }
-    #theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .hdr-btn:hover { color: var(--text); border-color: var(--text-light); }
+    .hdr-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     .hero { padding: 76px 0 44px; text-align: center; }
     .hero h1 { font-family: 'Source Serif 4', Georgia, serif; font-size: 2.9rem; font-weight: 600; letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 16px; }
     .hero .subtitle { font-size: 16px; color: var(--text-secondary); font-style: italic; max-width: 600px; margin: 0 auto 18px; }
+    :root[data-lang="zh"] .hero .subtitle { font-style: normal; }
     .hero .meta { font-size: 12.5px; color: var(--text-light); }
     .prose { padding: 8px 0 40px; }
     .prose p { margin-bottom: 1.05em; }
@@ -47,8 +58,8 @@
     a { color: var(--accent); text-decoration: none; }
     a:hover { text-decoration: underline; }
     strong { font-weight: 600; }
-    h2 { font-family: 'Source Serif 4', Georgia, serif; font-size: 1.5rem; font-weight: 600; letter-spacing: -0.01em; margin: 56px 0 14px; }
-    h3 { font-family: 'Source Serif 4', Georgia, serif; font-size: 1.1rem; font-weight: 600; margin: 30px 0 10px; }
+    h2 { font-family: 'Source Serif 4', Georgia, 'PingFang SC', 'Noto Serif SC', serif; font-size: 1.5rem; font-weight: 600; letter-spacing: -0.01em; margin: 56px 0 14px; }
+    h3 { font-family: 'Source Serif 4', Georgia, 'PingFang SC', 'Noto Serif SC', serif; font-size: 1.1rem; font-weight: 600; margin: 30px 0 10px; }
     ul { margin: 6px 0 14px 22px; }
     li { margin-bottom: 6px; }
     .short li { margin-bottom: 9px; }
@@ -65,6 +76,7 @@
     tr:last-child td { border-bottom: none; }
     td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
     tr.band td { font-style: italic; color: var(--accent); font-weight: 600; padding-top: 12px; border-bottom: 1px solid var(--band); }
+    :root[data-lang="zh"] tr.band td { font-style: normal; }
     .best { font-weight: 700; }
     .dim { color: var(--text-light); }
     .tabnote { font-size: 12.5px; color: var(--text-secondary); margin-top: -12px; margin-bottom: 20px; }
@@ -73,7 +85,7 @@
     code { font-family: 'SFMono-Regular', Menlo, monospace; font-size: 12.5px; background: var(--surface); border: 1px solid var(--border); border-radius: 3px; padding: 1px 5px; }
     footer { border-top: 1px solid var(--border); padding: 24px 0; text-align: center; font-size: 12px; color: var(--text-light); }
     .legend { display: flex; flex-wrap: wrap; gap: 18px; font-size: 12.5px; color: var(--text-secondary); margin: 0 0 6px 4px; }
-    .legend span { display: inline-flex; align-items: center; gap: 6px; }
+    .legend > span { display: inline-flex; align-items: center; gap: 6px; }
     .legend svg { width: 22px; height: 12px; display: inline-block; flex: none; }
     .tip { position: fixed; pointer-events: none; display: none; background: var(--bg); color: var(--text);
       border: 1px solid var(--border); border-radius: 4px; padding: 3px 7px; font-size: 12px; box-shadow: 0 1px 4px rgba(0,0,0,.12); z-index: 5; }
@@ -121,21 +133,31 @@
   </style>
 </head>
 <body>
-<header><div class="container hdr"><span>CommonRail &middot; project log</span><button id="theme-toggle" type="button" aria-label="Switch between light and dark mode"><span aria-hidden="true">&#9680;</span><span class="t-label">Dark</span></button></div></header>
+<header><div class="container hdr">
+  <span><a href="./" style="color: var(--text-secondary); margin-right: 8px;">&larr; <span class="lang-en">blog</span><span class="lang-zh">目录</span></a><span aria-hidden="true" style="margin-right: 8px;">&middot;</span><span class="lang-en">CommonRail &middot; project log</span><span class="lang-zh">CommonRail &middot; 项目实验日志</span></span>
+  <div class="hdr-btns">
+    <button id="lang-toggle" class="hdr-btn" type="button" aria-label="Switch language between English and Chinese"><span aria-hidden="true">&#25991;</span><span class="l-label">中文</span></button>
+    <button id="theme-toggle" class="hdr-btn" type="button" aria-label="Switch between light and dark mode"><span aria-hidden="true">&#9680;</span><span class="t-label">Dark</span></button>
+  </div>
+</div></header>
 <div class="container">
 <div class="hero">
   <h1>CommonRail</h1>
-  <p class="subtitle">One intake for many layers, bits where they count.</p>
-  <p class="meta">December 2026 &middot; project log &middot; Llama-3.1-8B-Instruct, LLaMA-1 7B, R1-Distill-Qwen 1.5B and 7B</p>
+  <p class="subtitle lang-en">One intake for many layers, bits where they count.</p>
+  <p class="subtitle lang-zh">多层共享同一输入基底，把比特花在刀刃上。</p>
+  <p class="meta lang-en">December 2026 &middot; project log &middot; Llama-3.1-8B-Instruct, LLaMA-1 7B, R1-Distill-Qwen 1.5B and 7B</p>
+  <p class="meta lang-zh">2026 年 12 月 &middot; 项目实验日志 &middot; Llama-3.1-8B-Instruct、LLaMA-1 7B、R1-Distill-Qwen 1.5B 与 7B</p>
 </div>
 <div class="prose">
 
-<p class="lead">We compressed all seven weight matrices of every LLaMA-7B layer to 5.08&times; fewer bytes than fp16, and WikiText-2 perplexity went from 5.67 to 6.14. DictLLM, the closest published method, is at 10.35&ndash;11.78 at the same size: its &ldquo;6&times;&rdquo; and &ldquo;7&times;&rdquo; models take 5.03&times; fewer bytes on disk. There is no training. The whole model comes from one closed-form construction on 0.5M calibration tokens.</p>
+<p class="lead lang-en">We compressed all seven weight matrices of every LLaMA-7B layer to 5.08&times; fewer bytes than fp16, and WikiText-2 perplexity went from 5.67 to 6.14. DictLLM, the closest published method, is at 10.35&ndash;11.78 at the same size: its &ldquo;6&times;&rdquo; and &ldquo;7&times;&rdquo; models take 5.03&times; fewer bytes on disk. There is no training. The whole model comes from one closed-form construction on 0.5M calibration tokens.</p>
+<p class="lead lang-zh">我们将 LLaMA-7B 每一层的全部七个权重矩阵压缩至 fp16 字节数的 1/5.08（即 5.08&times; 压缩），WikiText-2 困惑度仅从 5.67 升至 6.14。最接近的已发表方法 DictLLM 在同等真实体积下困惑度为 10.35&ndash;11.78：它标称的“6&times;”与“7&times;”模型在磁盘上实际仅比 fp16 小 5.03&times;。整个过程无需训练，整套模型仅靠 0.5M 校准 token 上的一次闭式构造即可得到。</p>
 
-<p>This page is the working draft behind that result, laid out like the paper: the observation the method rests on (section 1), the method (section 2), the experiments (section 3) and the plan (section 4). Ablations, reproductions and every secondary table are in the appendix. Accuracy is measured with simulated quantization; nothing runs on a low-bit kernel yet.</p>
+<p class="lang-en">This page is the working draft behind that result, laid out like the paper: the observation the method rests on (section 1), the method (section 2), the experiments (section 3) and the plan (section 4). Ablations, reproductions and every secondary table are in the appendix. Accuracy is measured with simulated quantization; nothing runs on a low-bit kernel yet.</p>
+<p class="lang-zh">本页是上述结果背后的工作稿，按论文结构编排：方法所基于的观察（第 1 节）、方法本身（第 2 节）、实验结果（第 3 节）以及后续计划（第 4 节）。消融实验、基线复现与所有次级表格放在附录。精度均通过模拟量化测得，尚未接入低 bit kernel 运行。</p>
 
-<h2 id="short">The short version</h2>
-<ul class="short">
+<h2 id="short"><span class="lang-en">The short version</span><span class="lang-zh">核心摘要</span></h2>
+<ul class="short lang-en">
   <li><strong>Layers have different weights but read the same inputs.</strong> Elementwise, the same projection in two adjacent layers is unrelated (cosine below 0.006). Measured on the outputs it produces from real inputs, one layer&rsquo;s best subspace serves its neighbour 0.74&ndash;0.81 of the way from chance to perfect (q, k, gate, up).</li>
   <li><strong>So we share a basis, not weights, and move the bits instead of cutting the rank.</strong> One whitened, full-rank basis serves every projection that reads the residual stream (q, k, v, gate, up) in all layers, and each layer keeps its own coefficients. Water-filling gives each group of 128 basis directions 0&ndash;8 bits, and GPTQ-style error feedback rounds them.</li>
   <li><strong>Against DictLLM, the closest published method, at the same real size:</strong> 5.91 against 8.48 at &asymp;4.4&times;, and 6.14 against 10.35&ndash;11.78 at &asymp;5.0&times; (LLaMA-1 7B, WikiText-2). DictLLM&rsquo;s &ldquo;5&times;, 6&times;, 7&times;&rdquo; count pruned zeros as free; its own packed files are 4.36&times;, 5.03&times; and 5.03&times; smaller than fp16.</li>
@@ -143,9 +165,18 @@
   <li><strong>Reasoning, three samples per question: on par with dense at 3.85&times;, a clear drop at 5&times;, and ahead of AWQ and GPTQ in most cells, but within noise of GPTQ.</strong> On R1-1.5B at 5&times;, AIME and MATH fall by 14&ndash;15 points. Over the two R1 models, both sizes and three tasks, CommonRail is at or above AWQ in all 12 cells and above GPTQ in 8; no difference from GPTQ is significant.</li>
   <li><strong>Next:</strong> stronger baselines (vector quantization, mixed precision, other sharing methods), a better quantizer for the coefficients, and speed. The shared basis costs 36% extra decode time at batch 1 in a first measurement (section 4).</li>
 </ul>
+<ul class="short lang-zh">
+  <li><strong>各层权重不同，但读取的是相同的输入。</strong>按元素比较，相邻两层的同一投影毫无关联（余弦相似度低于 0.006）。但在真实输入产生的输出上度量，一层最优子空间服务相邻层时，能够跨过随机到完美的 0.74&ndash;0.81（q、k、gate、up）。</li>
+  <li><strong>因此我们共享基底而非权重，并挪动比特而非砍秩。</strong>一套经过白化的满秩基底服务所有层中全部读取残差流的投影（q、k、v、gate、up），每层保留各自的系数矩阵。注水法为每 128 个基底方向分配 0&ndash;8 bit，再以 GPTQ 风格的误差反馈完成舍入。</li>
+  <li><strong>在相同真实体积下对比最接近的已发表方法 DictLLM：</strong>在 &asymp;4.4&times; 下 5.91 对 8.48，在 &asymp;5.0&times; 下 6.14 对 10.35&ndash;11.78（LLaMA-1 7B，WikiText-2）。DictLLM 标称的“5&times;、6&times;、7&times;”把剪枝掉的零当作零存储开销；其自身打包文件实际比 fp16 小 4.36&times;、5.03&times; 和 5.03&times;。</li>
+  <li><strong>在推理模型上对比 AWQ 与 GPTQ，在两者支持的两个压缩挡位上困惑度均更低。</strong>在 5&times; 下，CommonRail 在 R1-Distill-Qwen 1.5B、7B 与 Llama-3.1-8B 上分别达到 47.7、29.1 和 8.67，优于 GPTQ W3 的 61.2、32.7 和 8.88。在 3.85&times; 下，它在两个 R1 模型上领先 GPTQ W4，在 Llama 上落后 0.02。</li>
+  <li><strong>推理任务（每题采样 3 次）：3.85&times; 与稠密原模型持平，5&times; 明显下降；在多数格子上领先 AWQ 与 GPTQ，但与 GPTQ 的差距仍在噪声范围内。</strong>在 R1-1.5B 的 5&times; 下，AIME 与 MATH 下降 14&ndash;15 个百分点。横跨两个 R1 模型、两种压缩比与三项任务，CommonRail 在全部 12 格上不低于 AWQ，在 8 格上高于 GPTQ；但与 GPTQ 之间没有统计学显著差异。</li>
+  <li><strong>下一步：</strong>补齐更强基线（向量量化、混合精度、其他共享方法）、改进系数量化器以及优化速度。初步实测显示，batch 1 下共享基底带来 36% 的额外解码耗时（第 4 节）。</li>
+</ul>
 
-<h2 id="inputs">1. Observation: layers read the same inputs</h2>
-<p>We first asked where two layers are alike (Llama-3.1-8B). For every pair of layers and every projection, we fitted layer $j$ with layer $i$&rsquo;s best rank-256 subspace and recorded how much of layer $j$&rsquo;s own best rank-256 energy it keeps. The maps report this relative to chance: 0 means a random subspace does as well, and 1 means as good as layer $j$&rsquo;s own. &ldquo;Weights&rdquo; measures energy in the weights themselves. &ldquo;Outputs&rdquo; measures it in the outputs, under each layer&rsquo;s own inputs.</p>
+<h2 id="inputs"><span class="lang-en">1. Observation: layers read the same inputs</span><span class="lang-zh">1. 观察：各层读取相同的输入</span></h2>
+<p class="lang-en">We first asked where two layers are alike (Llama-3.1-8B). For every pair of layers and every projection, we fitted layer $j$ with layer $i$&rsquo;s best rank-256 subspace and recorded how much of layer $j$&rsquo;s own best rank-256 energy it keeps. The maps report this relative to chance: 0 means a random subspace does as well, and 1 means as good as layer $j$&rsquo;s own. &ldquo;Weights&rdquo; measures energy in the weights themselves. &ldquo;Outputs&rdquo; measures it in the outputs, under each layer&rsquo;s own inputs.</p>
+<p class="lang-zh">我们首先考察两层之间究竟在哪里相似（基于 Llama-3.1-8B）。对任意一对层 $(i, j)$ 及每个投影，我们用第 $i$ 层的最优 256 秩子空间去拟合第 $j$ 层，记录它保留了第 $j$ 层自身最优 256 秩能量的多少。热力图报告的是相对随机基线的超额比例：0 表示不比随机子空间更好，1 表示与第 $j$ 层自身最优子空间一样好。“Weights”直接度量权重本身的能量；“Outputs”则在各层各自的真实输入下度量输出能量。</p>
 <figure>
 <svg id="heat" viewBox="0 0 700 300" role="img" aria-label="Layer-by-layer input-side similarity of each module: readers, which read the residual stream, are alike across many layers; writers are at chance off the diagonal.">
 <defs><linearGradient id="heatramp" x1="0" x2="1" y1="0" y2="0"><stop offset="0.0" stop-color="#ffffff"/><stop offset="0.15" stop-color="#cde2fb"/><stop offset="0.35" stop-color="#86b6ef"/><stop offset="0.6" stop-color="#2a78d6"/><stop offset="0.8" stop-color="#184f95"/><stop offset="1.0" stop-color="#0d366b"/></linearGradient><linearGradient id="heatramp-d" x1="0" x2="1" y1="0" y2="0"><stop offset="0.0" stop-color="#1c1c1f"/><stop offset="0.15" stop-color="#1c3557"/><stop offset="0.35" stop-color="#1f5aa0"/><stop offset="0.6" stop-color="#3987e5"/><stop offset="0.8" stop-color="#86b6ef"/><stop offset="1.0" stop-color="#cde2fb"/></linearGradient></defs>
@@ -228,33 +259,43 @@
       var j = Math.min(31, Math.floor((e.clientX - r.left) / r.width * 32));
       var i = Math.min(31, Math.floor((e.clientY - r.top) / r.height * 32));
       var v = data[im.dataset.m][im.dataset.k][i][j];
-      tip.textContent = im.dataset.m + " \u00b7 " + im.dataset.k + " \u00b7 layers " + i + " and " + j + ": " + v.toFixed(2);
+      var zh = document.documentElement.getAttribute("data-lang") === "zh";
+      var kLabel = zh ? (im.dataset.k === "weights" ? "权重" : "输出") : im.dataset.k;
+      tip.textContent = zh
+        ? (im.dataset.m + " \u00b7 " + kLabel + " \u00b7 第 " + i + " 与第 " + j + " 层：" + v.toFixed(2))
+        : (im.dataset.m + " \u00b7 " + im.dataset.k + " \u00b7 layers " + i + " and " + j + ": " + v.toFixed(2));
       tip.style.left = (e.clientX + 12) + "px"; tip.style.top = (e.clientY + 12) + "px"; tip.style.display = "block";
     });
     im.addEventListener("mouseleave", function () { tip.style.display = "none"; });
   });
 })();
 </script>
-<figcaption>Each square is one module, measured on its input side, which is where CommonRail shares a basis. Entry $(i, j)$ compares the module in layer $i$ with the same module in layer $j$; the top-left corner is layer 0, and the matrix is averaged over the two directions. Top row: weights only. Bottom row: measured on the outputs under each layer&rsquo;s own inputs, which is the similarity the shared basis uses. Values at or below chance take the lowest colour of the scale. Elementwise, the weights are unrelated everywhere: off the diagonal every cosine is below 0.006. Hover a cell for its value.</figcaption>
+<figcaption class="lang-en">Each square is one module, measured on its input side, which is where CommonRail shares a basis. Entry $(i, j)$ compares the module in layer $i$ with the same module in layer $j$; the top-left corner is layer 0, and the matrix is averaged over the two directions. Top row: weights only. Bottom row: measured on the outputs under each layer&rsquo;s own inputs, which is the similarity the shared basis uses. Values at or below chance take the lowest colour of the scale. Elementwise, the weights are unrelated everywhere: off the diagonal every cosine is below 0.006. Hover a cell for its value.</figcaption>
+<figcaption class="lang-zh">每个方阵对应一个模块，在其输入侧度量——这正是 CommonRail 共享基底的一侧。位置 $(i, j)$ 比较第 $i$ 层与第 $j$ 层的同一模块；左上角为第 0 层，矩阵已对两个方向取平均。上行仅看权重本身；下行在各层自身输入下的输出空间中度量，这正是共享基底所利用的相似性。等于或低于随机基线的数值取色阶最浅色。按元素看，权重处处无关：非对角元素的余弦相似度均低于 0.006。将鼠标悬停在单元格上可查看数值。</figcaption>
 </figure>
 
-<p>The maps separate the two kinds of module. Measured the way CommonRail shares, on the input side, readers are alike across many layers and writers are alike with none. Readers read the residual stream. They are most alike on the outputs and in the second half of the network: among layers 16&ndash;31, q, k, gate and up keep 0.69&ndash;0.75 on average, against 0.27&ndash;0.43 among layers 0&ndash;15. Writers read attention outputs and MLP hidden states, whose coordinates each layer arranges its own way. Off the diagonal their maps sit at chance in both rows (next layer: &minus;0.09 to 0.02). Even on their output side, which does touch the residual stream, writers share only a little with nearby layers (0.22&ndash;0.41 next door, nothing beyond nine layers; chart below).</p>
+<p class="lang-en">The maps separate the two kinds of module. Measured the way CommonRail shares, on the input side, readers are alike across many layers and writers are alike with none. Readers read the residual stream. They are most alike on the outputs and in the second half of the network: among layers 16&ndash;31, q, k, gate and up keep 0.69&ndash;0.75 on average, against 0.27&ndash;0.43 among layers 0&ndash;15. Writers read attention outputs and MLP hidden states, whose coordinates each layer arranges its own way. Off the diagonal their maps sit at chance in both rows (next layer: &minus;0.09 to 0.02). Even on their output side, which does touch the residual stream, writers share only a little with nearby layers (0.22&ndash;0.41 next door, nothing beyond nine layers; chart below).</p>
+<p class="lang-zh">热力图把两类模块截然分开。按 CommonRail 共享的方式在输入侧度量，读取端（readers）跨越多层高度相似，而写入端（writers）与任何其他层都不相似。读取端读取残差流，在输出度量下及网络后半段相似度最高：在第 16&ndash;31 层之间，q、k、gate、up 平均保留 0.69&ndash;0.75，而第 0&ndash;15 层之间为 0.27&ndash;0.43。写入端读取注意力输出和 MLP 隐状态，其坐标顺序由各层自行排列，因此两行热力图的非对角区域都停留在随机水平（相邻层为 &minus;0.09 到 0.02）。即便在触及残差流的输出侧，写入端也只与邻近层略有共享（相邻层 0.22&ndash;0.41，相距超过 9 层即归零；见后文图表）。</p>
 
-<p>For readers, weighting by the inputs is what makes layers alike. In the weights themselves, adjacent layers share 0.16&ndash;0.44 and layers far apart share nothing. In the outputs, adjacent layers share 0.49&ndash;0.81, and q and k still share 0.37 across 17 or more layers. This is the same reason BellowsKV can share a basis for the KV cache: the residual stream gives every layer the same coordinates and similar statistics.</p>
-<p>So CommonRail shares one basis among the readers, on their input side, built from input-weighted statistics; the writers get none. Appendix A has the numbers per projection, how similarity falls with distance, and two details (the first layers, and a bias-like direction in gate).</p>
+<p class="lang-en">For readers, weighting by the inputs is what makes layers alike. In the weights themselves, adjacent layers share 0.16&ndash;0.44 and layers far apart share nothing. In the outputs, adjacent layers share 0.49&ndash;0.81, and q and k still share 0.37 across 17 or more layers. This is the same reason BellowsKV can share a basis for the KV cache: the residual stream gives every layer the same coordinates and similar statistics.</p>
+<p class="lang-zh">对读取端而言，按输入加权才是让不同层变得相似的关键。仅看权重本身时，相邻层相似度只有 0.16&ndash;0.44，相隔较远的层则毫无共享；改在输出上度量后，相邻层跃升至 0.49&ndash;0.81，且 q 与 k 跨越 17 层以上仍保持 0.37。这与 BellowsKV 能为 KV cache 共享基底的原因一致：残差流赋予每一层统一的坐标系与相近的统计分布。</p>
+<p class="lang-en">So CommonRail shares one basis among the readers, on their input side, built from input-weighted statistics; the writers get none. Appendix A has the numbers per projection, how similarity falls with distance, and two details (the first layers, and a bias-like direction in gate).</p>
+<p class="lang-zh">因此，CommonRail 仅在读取端的输入侧基于输入加权统计共享同一套基底，写入端不使用共享基底。附录 A 给出了各投影的分项数值、相似度随层距的衰减曲线，以及两个细节（最前几层，以及 gate 中类似偏置的方向）。</p>
 
-<h2 id="method">2. Method</h2>
-<p>A reader computes $y = u\,W$. Here $u = h/\mathrm{rms}(h)$ is the normalised residual, and $W$ already includes the RMSNorm gain ($W = \mathrm{diag}(\gamma)\,W_\text{hf}^\top$, an exact rewrite). Each layer has two read sites: one before attention (q, k, v) and one before the MLP (gate, up). Write $G_s = \mathbb{E}[u\,u^\top]$ for the input second moment at site $s$. CommonRail replaces every reader with</p>
+<h2 id="method"><span class="lang-en">2. Method</span><span class="lang-zh">2. 方法</span></h2>
+<p class="lang-en">A reader computes $y = u\,W$. Here $u = h/\mathrm{rms}(h)$ is the normalised residual, and $W$ already includes the RMSNorm gain ($W = \mathrm{diag}(\gamma)\,W_\text{hf}^\top$, an exact rewrite). Each layer has two read sites: one before attention (q, k, v) and one before the MLP (gate, up). Write $G_s = \mathbb{E}[u\,u^\top]$ for the input second moment at site $s$. CommonRail replaces every reader with</p>
+<p class="lang-zh">读取端计算 $y = u\,W$。其中 $u = h/\mathrm{rms}(h)$ 是归一化后的残差流，$W$ 已将 RMSNorm 增益吸收进来（$W = \mathrm{diag}(\gamma)\,W_\text{hf}^\top$，为等价精确重写）。每一层有两个读取位点（read sites）：注意力之前（q、k、v）和 MLP 之前（gate、up）。记位点 $s$ 处的输入二阶矩为 $G_s = \mathbb{E}[u\,u^\top]$。CommonRail 将每个读取端替换为：</p>
 <div class="eqn">$$\hat y \;=\; u_M\,\hat W_M \;+\; \big(u_R\, D\big)\,\hat C .$$</div>
-<p class="where">$u_M$: the $k=128$ input channels with the largest average energy, kept in their original coordinates with their own quantized rows $\hat W_M$. &nbsp;$u_R$: the other 3968 channels. &nbsp;$D$: one basis shared by every reader in a block of $n$ consecutive layers; we use $n = L$, so one basis for the whole model (appendix B.3). &nbsp;$\hat C$: this reader&rsquo;s quantized coefficients.</p>
+<p class="where lang-en">$u_M$: the $k=128$ input channels with the largest average energy, kept in their original coordinates with their own quantized rows $\hat W_M$. &nbsp;$u_R$: the other 3968 channels. &nbsp;$D$: one basis shared by every reader in a block of $n$ consecutive layers; we use $n = L$, so one basis for the whole model (appendix B.3). &nbsp;$\hat C$: this reader&rsquo;s quantized coefficients.</p>
+<p class="where lang-zh">$u_M$：平均能量最大的 $k=128$ 个输入通道，保留在原始坐标系中，使用各自的量化权重行 $\hat W_M$。&nbsp;$u_R$：其余 3968 个通道。&nbsp;$D$：由连续 $n$ 层组成的块内所有读取端共享的一套基底；实际采用 $n = L$，即整个模型共享一套基底（附录 B.3）。&nbsp;$\hat C$：当前读取端对应的量化系数矩阵。</p>
 
 <figure>
 <div class="legend">
-  <span><svg width="22" height="12" aria-hidden="true"><rect x="1" y="1" width="20" height="10" rx="2" fill="#e4e4e4" stroke="#9a9a9a"/></svg>weights, one copy per layer (bf16)</span>
-  <span><svg width="22" height="12" aria-hidden="true"><rect x="8" y="0" width="7" height="12" rx="1.5" fill="#2F63AE"/></svg>D, one basis per block of layers</span>
-  <span><svg width="22" height="12" aria-hidden="true"><rect x="1" y="1" width="20" height="10" rx="2" fill="#eef3fa" stroke="#2F63AE"/></svg>per-layer coefficients, 0&ndash;8 bits</span>
-  <span><svg width="22" height="12" aria-hidden="true"><rect x="1" y="1" width="20" height="10" rx="2" fill="#fff" stroke="#8a8a8a"/></svg>per-layer writer, water-filled bits, no basis</span>
-  <span><svg width="22" height="12" aria-hidden="true"><rect x="1" y="1" width="20" height="10" rx="2" fill="#fff" stroke="#bdbdbd" stroke-dasharray="3 2"/></svg>operation, no weights</span>
+  <span><svg width="22" height="12" aria-hidden="true"><rect x="1" y="1" width="20" height="10" rx="2" fill="#e4e4e4" stroke="#9a9a9a"/></svg><span class="lang-en">weights, one copy per layer (bf16)</span><span class="lang-zh">每层独立的原始权重（bf16）</span></span>
+  <span><svg width="22" height="12" aria-hidden="true"><rect x="8" y="0" width="7" height="12" rx="1.5" fill="#2F63AE"/></svg><span class="lang-en">D, one basis per block of layers</span><span class="lang-zh">D，每个层块共享一套基底</span></span>
+  <span><svg width="22" height="12" aria-hidden="true"><rect x="1" y="1" width="20" height="10" rx="2" fill="#eef3fa" stroke="#2F63AE"/></svg><span class="lang-en">per-layer coefficients, 0&ndash;8 bits</span><span class="lang-zh">逐层系数，0&ndash;8 bit</span></span>
+  <span><svg width="22" height="12" aria-hidden="true"><rect x="1" y="1" width="20" height="10" rx="2" fill="#fff" stroke="#8a8a8a"/></svg><span class="lang-en">per-layer writer, water-filled bits, no basis</span><span class="lang-zh">逐层写入端，注水分配位宽，无基底</span></span>
+  <span><svg width="22" height="12" aria-hidden="true"><rect x="1" y="1" width="20" height="10" rx="2" fill="#fff" stroke="#bdbdbd" stroke-dasharray="3 2"/></svg><span class="lang-en">operation, no weights</span><span class="lang-zh">无权重运算</span></span>
 </div>
 <svg viewBox="0 0 720 500" role="img" aria-label="Left: a standard decoder where every layer stores its own seven weight matrices. Right: CommonRail, where each block of n consecutive layers shares one basis; drawn with n = 2, so layers l and l+1 share D1 and layers l+2 and l+3 share D2.">
 <defs><marker id="ahA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#999"/></marker></defs>
@@ -467,7 +508,8 @@
 <text x="169" y="488" text-anchor="middle" fill="#1c1c1e" font-size="12" font-weight="600">LLaMA-7B, seven projections: 12.95 GB (bf16)</text>
 <text x="544" y="488" text-anchor="middle" fill="#555" font-size="11.5">drawn with n = 2 · the last block takes the leftover layers</text>
 </g></svg>
-<figcaption>Left: a standard decoder, where every layer stores its own q, k, v, o, gate, up and down. Right: CommonRail. The layers are cut into blocks of $n$ consecutive layers, drawn here with $n = 2$. Every read site in a block normalises its input and sends it through the block&rsquo;s basis (one blue bar per block: $D_1$ for layers $\ell$ and $\ell+1$, $D_2$ for the next two), then through that layer&rsquo;s small coefficients $\hat C$. RMSNorm&rsquo;s gain $\gamma$ is folded into each layer&rsquo;s weights (an exact rewrite), so only the division by $\mathrm{rms}$ is left in front of the shared basis, and every layer reads the same normalised residual. The writers o and down stay per layer with water-filled bits. Not drawn: the 128 kept-out channels, which skip $D$ and use their own low-bit rows.</figcaption>
+<figcaption class="lang-en">Left: a standard decoder, where every layer stores its own q, k, v, o, gate, up and down. Right: CommonRail. The layers are cut into blocks of $n$ consecutive layers, drawn here with $n = 2$. Every read site in a block normalises its input and sends it through the block&rsquo;s basis (one blue bar per block: $D_1$ for layers $\ell$ and $\ell+1$, $D_2$ for the next two), then through that layer&rsquo;s small coefficients $\hat C$. RMSNorm&rsquo;s gain $\gamma$ is folded into each layer&rsquo;s weights (an exact rewrite), so only the division by $\mathrm{rms}$ is left in front of the shared basis, and every layer reads the same normalised residual. The writers o and down stay per layer with water-filled bits. Not drawn: the 128 kept-out channels, which skip $D$ and use their own low-bit rows.</figcaption>
+<figcaption class="lang-zh">左：标准解码器，每层各自保存 q、k、v、o、gate、up 与 down。右：CommonRail。各层被划分为每 $n$ 个连续层组成的块（图中以 $n = 2$ 示意）。块内每个读取位点先归一化输入，送入该块共享的基底（每块一根蓝色竖条：第 $\ell$ 与 $\ell+1$ 层共用 $D_1$，随后两层共用 $D_2$），再乘以各自的小型量化系数 $\hat C$。RMSNorm 的增益 $\gamma$ 已折进各层权重中（等价精确重写），共享基底之前仅保留除以 $\mathrm{rms}$ 这一步，从而让各层读取同一归一化残差流。写入端 o 和 down 保留逐层存储并采用注水位宽。图中省略了跳过 $D$、直接保留低 bit 权重行的 128 个单独保留通道。</figcaption>
 </figure>
 
 <figure>
@@ -595,35 +637,51 @@
 <text x="398" y="286" fill="#1c1c1e" font-size="12.5" font-weight="600">LLaMA-7B at 5.08×: 2.55 GB</text>
 <text x="398" y="306" fill="#555" font-size="11.5">against 12.95 GB in bf16, everything included</text>
 </g></svg>
-<figcaption>The setting we use: $n = L$, a single basis for the whole model. Appendix B.3 shows that sharing across more layers is better at every size, and that one basis for all 32 layers is best. Sizes are for LLaMA-7B.</figcaption>
+<figcaption class="lang-en">The setting we use: $n = L$, a single basis for the whole model. Appendix B.3 shows that sharing across more layers is better at every size, and that one basis for all 32 layers is best. Sizes are for LLaMA-7B.</figcaption>
+<figcaption class="lang-zh">我们实际采用的设置：$n = L$，整个模型共用一套基底。附录 B.3 表明在所有压缩比下，跨越多层共享效果更好，全模型 32 层共享一套基底表现最佳。图中标注的体量以 LLaMA-7B 为例。</figcaption>
 </figure>
 
-<p><strong>Building the basis.</strong> Stack all readers and weight each one by the inverse of its own output energy, so the objective is the sum of relative errors. Then whiten with the input statistics pooled over the read sites of the block. For a block of $n$ layers, restricted to the channels $R$:</p>
+<p class="lang-en"><strong>Building the basis.</strong> Stack all readers and weight each one by the inverse of its own output energy, so the objective is the sum of relative errors. Then whiten with the input statistics pooled over the read sites of the block. For a block of $n$ layers, restricted to the channels $R$:</p>
+<p class="lang-zh"><strong>构造基底。</strong>将所有读取端堆叠起来，并以各自输出能量的倒数加权，使优化目标成为相对误差之和；随后用块内各读取位点汇总的输入统计量进行白化。对由 $n$ 层组成的块（限制在通道子集 $R$ 上）：</p>
 <div class="eqn">$$\bar G = \frac{1}{2n}\sum_{s \in \text{block}} G_s,\qquad S = \sum_{k \in \text{block}} \frac{W_k W_k^\top}{\operatorname{tr}\!\big(W_k^\top G_{s(k)} W_k\big)},\qquad \bar G^{1/2} S\, \bar G^{1/2} = U\Sigma^2 U^\top,$$</div>
 <div class="eqn">$$D = \bar G^{-1/2}\, U\,\Sigma,\qquad C_k = \Sigma^{-1} U^\top \bar G^{1/2}\, W_k .$$</div>
-<p>At full rank $D\,C_k = W_k$ exactly. $\sigma_i^2$ is how much direction $i$ contributes to the weighted output energy, and the directions come out sorted by it. This is the closed form that BellowsKV uses for the KV cache, applied to weights.</p>
+<p class="lang-en">At full rank $D\,C_k = W_k$ exactly. $\sigma_i^2$ is how much direction $i$ contributes to the weighted output energy, and the directions come out sorted by it. This is the closed form that BellowsKV uses for the KV cache, applied to weights.</p>
+<p class="lang-zh">在满秩时 $D\,C_k = W_k$ 精确成立。$\sigma_i^2$ 衡量第 $i$ 个方向对加权输出能量的贡献，各基底方向天然按此从大到小排序。这正是 BellowsKV 用于 KV cache 的闭式解，被迁移应用到了权重上。</p>
 
-<p><strong>Spending the bits.</strong> The directions are cut into segments of 128. Each segment, and each kept-out channel, gets $b \in \{0,1,2,3,4,5,6,8\}$ bits; $b=0$ drops it from $D$ and from every $C$. We measure the error of every option by actually quantizing. Then we minimise the total error under the budget $T\cdot P$ with a Lagrangian bisection followed by a greedy fill (reverse water-filling). One bit layout serves all layers of a block, because the layers rank the directions almost identically (Spearman &ge; 0.995 within groups of four layers).</p>
+<p class="lang-en"><strong>Spending the bits.</strong> The directions are cut into segments of 128. Each segment, and each kept-out channel, gets $b \in \{0,1,2,3,4,5,6,8\}$ bits; $b=0$ drops it from $D$ and from every $C$. We measure the error of every option by actually quantizing. Then we minimise the total error under the budget $T\cdot P$ with a Lagrangian bisection followed by a greedy fill (reverse water-filling). One bit layout serves all layers of a block, because the layers rank the directions almost identically (Spearman &ge; 0.995 within groups of four layers).</p>
+<p class="lang-zh"><strong>分配比特。</strong>将基底方向按每 128 个切分为一段。每一段以及每一个单独保留通道均可获配 $b \in \{0,1,2,3,4,5,6,8\}$ bit；$b=0$ 表示将其从 $D$ 以及所有 $C$ 中直接丢弃。我们通过实际量化逐一测得每种位宽选项的误差，然后在总预算 $T\cdot P$ 下用拉格朗日二分搜索加贪心补齐（反向注水法）最小化总误差。一个层块内所有层共享同一套位宽方案，因为各层对方向重要性的排序几乎完全一致（每 4 层组内 Spearman 相关系数 &ge; 0.995）。</p>
 
-<p><strong>Storage.</strong> $D$ is stored in FP8 (E4M3) with one scale per column; its effect on the output is about $10^{-4}$ and can be ignored. Coefficients are grouped along the basis axis, 128 directions per group for each output channel, as in BellowsKV.</p>
+<p class="lang-en"><strong>Storage.</strong> $D$ is stored in FP8 (E4M3) with one scale per column; its effect on the output is about $10^{-4}$ and can be ignored. Coefficients are grouped along the basis axis, 128 directions per group for each output channel, as in BellowsKV.</p>
+<p class="lang-zh"><strong>存储方式。</strong>$D$ 以 FP8（E4M3）按列各存一个缩放因子；其对输出的影响约为 $10^{-4}$，可忽略不计。系数沿基底轴分组，对每个输出通道以每 128 个方向为一组，与 BellowsKV 相同。</p>
 
-<p><strong>Rounding with error feedback.</strong> The coefficients, the kept-out rows and the writers are not rounded to nearest. Each row of a weight is rounded in turn, and its error is pushed onto the rows not yet rounded, in proportion to how well their inputs predict its input (GPTQ&rsquo;s update, with each row keeping the bits water-filling gave it). For a writer $y = x\,W$ with rows $w_i$, $H = \mathbb{E}[x\,x^\top] + \lambda I$ and $H^{-1} = U^\top U$:</p>
+<p class="lang-en"><strong>Rounding with error feedback.</strong> The coefficients, the kept-out rows and the writers are not rounded to nearest. Each row of a weight is rounded in turn, and its error is pushed onto the rows not yet rounded, in proportion to how well their inputs predict its input (GPTQ&rsquo;s update, with each row keeping the bits water-filling gave it). For a writer $y = x\,W$ with rows $w_i$, $H = \mathbb{E}[x\,x^\top] + \lambda I$ and $H^{-1} = U^\top U$:</p>
+<p class="lang-zh"><strong>带误差反馈的舍入。</strong>系数、单独保留行与写入端并不简单做最近舍入。权重按行依次舍入，并将每行的量化误差推给尚未舍入的其余行，分摊比例取决于后者输入对当前输入的线性预测能力（即 GPTQ 更新公式，同时每行保持注水法分配给它的位宽）。对于行向量为 $w_i$ 的写入端 $y = x\,W$，设 $H = \mathbb{E}[x\,x^\top] + \lambda I$ 且 $H^{-1} = U^\top U$：</p>
 <div class="eqn">$$e_i = \frac{w_i - q(w_i)}{U_{ii}},\qquad w_j \;\leftarrow\; w_j - U_{ij}\, e_i \quad \text{for every row } j \text{ not yet rounded.}$$</div>
-<p class="where">$q(w_i)$: row $i$ rounded to the bits that water-filling gave it. A row with 0 bits is dropped, so its whole weight becomes error and moves to the other rows. &nbsp;$\lambda$: 0.01 times the mean of the diagonal of $\mathbb{E}[x\,x^\top]$, the damping default of the GPTQ reference code. &nbsp;$-U_{ij}/U_{ii}$: the weight of input $j$ when input $i$ is predicted from the inputs not yet rounded, so the error moves to the inputs that can reproduce it.</p>
-<p>For readers the same update runs in CommonRail&rsquo;s own coordinates. A reader&rsquo;s inputs are the kept-out channels $u_M$ and the basis outputs $u_R D$, so its $H$ is the layer&rsquo;s own input second moment rewritten in those coordinates. The target is the exact solution $[\,W_M;\ D^{-1}W_R\,]$ for the stored FP8 basis, so the feedback also absorbs the basis&rsquo;s FP8 error. A unit is one kept-out row or one segment of 128 basis directions, which share one scale per output channel. A segment&rsquo;s scale is chosen when its turn comes, from the already-corrected weights. The basis itself stays shared and unchanged: only each layer&rsquo;s coefficients move, so each layer uses its own statistics.</p>
-<p>The final version uses feedback on the writers (natural order) and on the MLP readers, and rounds the attention readers to nearest. Appendix D has every variant.</p>
+<p class="where lang-en">$q(w_i)$: row $i$ rounded to the bits that water-filling gave it. A row with 0 bits is dropped, so its whole weight becomes error and moves to the other rows. &nbsp;$\lambda$: 0.01 times the mean of the diagonal of $\mathbb{E}[x\,x^\top]$, the damping default of the GPTQ reference code. &nbsp;$-U_{ij}/U_{ii}$: the weight of input $j$ when input $i$ is predicted from the inputs not yet rounded, so the error moves to the inputs that can reproduce it.</p>
+<p class="where lang-zh">$q(w_i)$：将第 $i$ 行按注水法分配的位宽量化后的结果。分配 0 bit 的行会被丢弃，因此其全部权重成为误差并转移到其余行。&nbsp;$\lambda$：$\mathbb{E}[x\,x^\top]$ 对角线均值的 0.01 倍，即 GPTQ 参考代码的默认阻尼系数。&nbsp;$-U_{ij}/U_{ii}$：用尚未舍入的输入去线性预测输入 $i$ 时输入 $j$ 的回归权重，因此误差会被转移到能够复现它的输入上。</p>
+<p class="lang-en">For readers the same update runs in CommonRail&rsquo;s own coordinates. A reader&rsquo;s inputs are the kept-out channels $u_M$ and the basis outputs $u_R D$, so its $H$ is the layer&rsquo;s own input second moment rewritten in those coordinates. The target is the exact solution $[\,W_M;\ D^{-1}W_R\,]$ for the stored FP8 basis, so the feedback also absorbs the basis&rsquo;s FP8 error. A unit is one kept-out row or one segment of 128 basis directions, which share one scale per output channel. A segment&rsquo;s scale is chosen when its turn comes, from the already-corrected weights. The basis itself stays shared and unchanged: only each layer&rsquo;s coefficients move, so each layer uses its own statistics.</p>
+<p class="lang-zh">对读取端而言，同样的更新运行在 CommonRail 自身的坐标系中。读取端的输入由单独保留通道 $u_M$ 与基底输出 $u_R D$ 构成，因此它的 $H$ 就是该层自身的输入二阶矩改写到该坐标系下的矩阵。目标权重取已存储 FP8 基底对应的精确解 $[\,W_M;\ D^{-1}W_R\,]$，从而让误差反馈同时吸收基底自身的 FP8 量化误差。每个处理单元是一行单独保留权重或一段 128 个基底方向（对每个输出通道共享一个缩放因子），某一段的缩放因子在轮到它时基于已修正的权重现算。基底本身保持共享不变，仅调整各层各自的系数，因此每一层都能使用自己的输入统计。</p>
+<p class="lang-en">The final version uses feedback on the writers (natural order) and on the MLP readers, and rounds the attention readers to nearest. Appendix D has every variant.</p>
+<p class="lang-zh">最终版本对写入端（自然序）和 MLP 读取端启用误差反馈，对注意力读取端保持最近舍入。附录 D 给出了所有变体。</p>
 
-<p><strong>Design choices.</strong> Each was fixed by an ablation on Llama-3.1-8B-Instruct (appendix B) or on the reasoning models (appendix D):</p>
-<ul>
+<p class="lang-en"><strong>Design choices.</strong> Each was fixed by an ablation on Llama-3.1-8B-Instruct (appendix B) or on the reasoning models (appendix D):</p>
+<p class="lang-zh"><strong>设计抉择。</strong>每一项均由 Llama-3.1-8B-Instruct（附录 B）或推理模型（附录 D）上的消融实验确定：</p>
+<ul class="lang-en">
   <li><strong>Keep the rank, move the bits.</strong> At the same size, full rank with water-filled bits gives a perplexity of 27.4, half the rank at 4 bits gives 287, and uniform bits collapse (291 at 4.8&times;). Appendix B.1.</li>
   <li><strong>128 input channels stay out of the basis.</strong> They carry the massive activations; inside a shared basis their weights come back 2.2&ndash;3.9&times; less accurately. Appendix B.2.</li>
   <li><strong>One basis for the whole model.</strong> Sharing across all 32 layers beats every smaller group at every size: at 8&times;, 16.8 against 31.4 with pairs of layers. Appendix B.3.</li>
   <li><strong>Error feedback on writers and MLP readers, equal bits for readers and writers.</strong> Act-order, more damping, bits chosen by conditional energy and moving bits between readers and writers all lost. Appendix D.</li>
 </ul>
+<ul class="lang-zh">
+  <li><strong>保留满秩，挪动比特。</strong>同等体积下，满秩配注水位宽的困惑度为 27.4，砍半秩配 4 bit 为 287，而均匀位宽直接崩塌（4.8&times; 时即达 291）。见附录 B.1。</li>
+  <li><strong>128 个输入通道不进共享基底。</strong>它们承载着巨大激活值（massive activations）；放进共享基底后，其权重重建误差放大 2.2&ndash;3.9&times;。见附录 B.2。</li>
+  <li><strong>全模型共用一套基底。</strong>全 32 层共享在每个压缩比下都优于更小的分组：在 8&times; 下困惑度为 16.8，而每两层一组为 31.4。见附录 B.3。</li>
+  <li><strong>对写入端与 MLP 读取端做误差反馈，读写两端分配相同位宽。</strong>激活序（act-order）、更大阻尼、按条件能量选位宽，以及在读写两端之间挪移比特均表现更差。见附录 D。</li>
+</ul>
 
-<h2 id="experiments">3. Experiments</h2>
-<h3>Setup</h3>
-<ul>
+<h2 id="experiments"><span class="lang-en">3. Experiments</span><span class="lang-zh">3. 实验</span></h2>
+<h3><span class="lang-en">Setup</span><span class="lang-zh">实验设置</span></h3>
+<ul class="lang-en">
   <li><strong>Models.</strong> LLaMA-1 7B, the model DictLLM&rsquo;s recipes use; and three reasoning models: R1-Distill-Qwen 1.5B and 7B and Llama-3.1-8B-Instruct. R1-Distill-Qwen-32B is planned. The method was developed on Llama-3.1-8B-Instruct (appendix B).</li>
   <li><strong>What is compressed.</strong> All seven projections of every layer (q, k, v, o, gate, up, down). Embeddings, the LM head, norms and biases stay in bf16.</li>
   <li><strong>Calibration.</strong> On LLaMA-7B, DictLLM&rsquo;s own 256 WikiText-2 sequences, exported with their code, so both methods see the same tokens. On the reasoning models, one set for every method: 128 sequences of 2048 tokens from the Pile validation split.</li>
@@ -632,24 +690,42 @@
   <li><strong>Baselines.</strong> AWQ and GPTQ from the Quantized-Reasoning-Models code at the two weight-only settings it supports (W4 and W3, group size 128, asymmetric). DictLLM with its four official recipes, ported to Qwen2.</li>
   <li><strong>Quantizer.</strong> Symmetric uniform, 1&ndash;6 or 8 bits, groups of 128, fp16 scales, clip searched per group. Quantization is simulated: weights are dequantized to bf16 for evaluation.</li>
 </ul>
+<ul class="lang-zh">
+  <li><strong>模型。</strong>DictLLM 官方配置所用的 LLaMA-1 7B，以及三个推理模型：R1-Distill-Qwen 1.5B、7B 与 Llama-3.1-8B-Instruct；R1-Distill-Qwen-32B 在计划中。方法本身在 Llama-3.1-8B-Instruct 上开发定型（附录 B）。</li>
+  <li><strong>压缩范围。</strong>每一层的全部七个线性投影（q、k、v、o、gate、up、down）。词嵌入、LM head、归一化层与偏置项保留 bf16。</li>
+  <li><strong>校准数据。</strong>在 LLaMA-7B 上，使用 DictLLM 代码导出的同一批 256 条 WikiText-2 序列，确保两种方法看到完全相同的 token。在推理模型上，所有方法统一使用来自 Pile 验证集的 128 条、每条 2048 token 的序列。</li>
+  <li><strong>评测方式。</strong>2048 长度的 WikiText-2 测试集困惑度；LLaMA-7B 上直接调用 DictLLM 自带的困惑度函数，能复现其稠密基线（此处 5.67，原论文 5.68）。推理评测：各方法统一导出为反量化后的 bf16 权重，通过同一套 lighteval + vLLM 框架评测 AIME-120、MATH-500 与 GPQA-Diamond。R1-Distill 模型按 DeepSeek-R1 README 以温度 0.6、top-p 0.95 采样，最长生成 32,768 新 token，每题采样 3 次（随机种子 42、43、44，同 Quantized-Reasoning-Models），报告平均 pass@1。Llama 采用贪心解码（最长 4096 token），结果确定，因此运行一次即完整。</li>
+  <li><strong>体积口径。</strong>$T$ 为每个被压缩权重平均占用的比特数，计入所有实际存储内容：量化码字、每 128 个元素一个 fp16 缩放因子、FP8 基底及其缩放因子，以及单独保留通道。压缩比定义为 $16/T$。基线按完全相同的口径统计：W4g128 为 3.85&times;，W3g128 为 5.08&times;。</li>
+  <li><strong>基线方法。</strong>来自 Quantized-Reasoning-Models 代码库的 AWQ 与 GPTQ，采用其支持的两种纯权重量化配置（W4 与 W3，分组大小 128，非对称）；以及移植到 Qwen2 的 DictLLM 四个官方配置。</li>
+  <li><strong>量化器。</strong>对称均匀量化，1&ndash;6 或 8 bit，每组 128 个元素，fp16 缩放因子，按组搜索截断阈值。采用模拟量化：评测时将权重反量化回 bf16。</li>
+</ul>
 
-<h3>Against DictLLM in its own setting</h3>
-<p><a href="https://arxiv.org/abs/2611.08082">DictLLM</a> (NeurIPS 2026) is the closest published method. It also shares a basis (a &ldquo;dictionary&rdquo;) across layers, with coefficients per layer. Its pipeline has four steps:</p>
-<ol style="margin: 6px 0 14px 22px;">
+<h3><span class="lang-en">Against DictLLM in its own setting</span><span class="lang-zh">在 DictLLM 自身设定下的对比</span></h3>
+<p class="lang-en"><a href="https://arxiv.org/abs/2611.08082">DictLLM</a> (NeurIPS 2026) is the closest published method. It also shares a basis (a &ldquo;dictionary&rdquo;) across layers, with coefficients per layer. Its pipeline has four steps:</p>
+<p class="lang-zh"><a href="https://arxiv.org/abs/2611.08082">DictLLM</a>（NeurIPS 2026）是最接近的已发表方法。它同样跨层共享一套基底（称为“字典”），每层保留各自系数。其流程包含四个步骤：</p>
+<ol class="lang-en" style="margin: 6px 0 14px 22px;">
   <li>Basis Sharing factorization of pairs of layers at reduced rank.</li>
   <li>Hessian-guided pruning of the coefficients.</li>
   <li>A refit of the dictionary.</li>
   <li>NVFP4 quantization with GPTQ.</li>
 </ol>
-<p>We ran DictLLM&rsquo;s released code and reproduced its numbers exactly (appendix C.1). Its nominal ratios count pruned coefficients as free; packed with its own converter, its &ldquo;5&times;, 6&times;, 7&times;&rdquo; models are 4.36&times;, 5.03&times; and 5.03&times; smaller than fp16 (appendix C.2).</p>
-<p>Both methods compress all seven weights of every layer. They are calibrated on the same 256 sequences and scored with DictLLM&rsquo;s perplexity code. We placed our points at or above DictLLM&rsquo;s real sizes, so any rounding favours DictLLM.</p>
+<ol class="lang-zh" style="margin: 6px 0 14px 22px;">
+  <li>对成对层执行降秩的 Basis Sharing 分解。</li>
+  <li>基于 Hessian 的系数剪枝。</li>
+  <li>重新拟合字典。</li>
+  <li>结合 GPTQ 的 NVFP4 量化。</li>
+</ol>
+<p class="lang-en">We ran DictLLM&rsquo;s released code and reproduced its numbers exactly (appendix C.1). Its nominal ratios count pruned coefficients as free; packed with its own converter, its &ldquo;5&times;, 6&times;, 7&times;&rdquo; models are 4.36&times;, 5.03&times; and 5.03&times; smaller than fp16 (appendix C.2).</p>
+<p class="lang-zh">我们运行了 DictLLM 开源代码并精确复现了其结果（附录 C.1）。它的名义压缩比把被剪枝的系数算作零开销；用其自带转换器打包后，标称“5&times;、6&times;、7&times;”的模型实际仅比 fp16 小 4.36&times;、5.03&times; 与 5.03&times;（附录 C.2）。</p>
+<p class="lang-en">Both methods compress all seven weights of every layer. They are calibrated on the same 256 sequences and scored with DictLLM&rsquo;s perplexity code. We placed our points at or above DictLLM&rsquo;s real sizes, so any rounding favours DictLLM.</p>
+<p class="lang-zh">两种方法均压缩每层全部七个权重矩阵，使用完全相同的 256 条校准序列，并用 DictLLM 的困惑度脚本打分。我们将 CommonRail 的测试点放在不低于 DictLLM 真实压缩比的位置，因此任何取整偏差都偏向 DictLLM。</p>
 
 <figure>
 <div class="legend">
   <span><svg width="22" height="10" aria-hidden="true"><line x1="1" y1="5" x2="21" y2="5" stroke="#2a78d6" stroke-width="2"/><circle cx="11" cy="5" r="4" fill="#2a78d6" stroke="#fff" stroke-width="1.5"/></svg>CommonRail</span>
-  <span><svg width="22" height="10" aria-hidden="true"><line x1="1" y1="5" x2="21" y2="5" stroke="#eb6834" stroke-width="2"/><rect x="7" y="1" width="8" height="8" fill="#eb6834" stroke="#fff" stroke-width="1.5"/></svg>no basis (water-filled bits only)</span>
-  <span><svg width="22" height="12" aria-hidden="true"><path d="M11,1 L16,6 L11,11 L6,6 z" fill="#1baf7a" stroke="#fff" stroke-width="1.5"/></svg>DictLLM, NVFP4, at its real size</span>
-  <span><svg width="22" height="10" aria-hidden="true"><line x1="1" y1="5" x2="21" y2="5" stroke="#aaa" stroke-width="1.5" stroke-dasharray="4 3"/></svg>dense</span>
+  <span><svg width="22" height="10" aria-hidden="true"><line x1="1" y1="5" x2="21" y2="5" stroke="#eb6834" stroke-width="2"/><rect x="7" y="1" width="8" height="8" fill="#eb6834" stroke="#fff" stroke-width="1.5"/></svg><span class="lang-en">no basis (water-filled bits only)</span><span class="lang-zh">无基底（仅注水位宽）</span></span>
+  <span><svg width="22" height="12" aria-hidden="true"><path d="M11,1 L16,6 L11,11 L6,6 z" fill="#1baf7a" stroke="#fff" stroke-width="1.5"/></svg><span class="lang-en">DictLLM, NVFP4, at its real size</span><span class="lang-zh">DictLLM（NVFP4，按真实体积计）</span></span>
+  <span><svg width="22" height="10" aria-hidden="true"><line x1="1" y1="5" x2="21" y2="5" stroke="#aaa" stroke-width="1.5" stroke-dasharray="4 3"/></svg><span class="lang-en">dense</span><span class="lang-zh">稠密原模型</span></span>
 </div>
 <svg viewBox="0 0 700 330" role="img" aria-label="WikiText-2 perplexity against real compression ratio for CommonRail, no-basis water-filling and DictLLM NVFP4 on LLaMA-1 7B">
 <g font-family="Inter, sans-serif" font-size="12">
@@ -706,11 +782,12 @@
 <text x="573.7" y="30.0" fill="#555">no basis 17.91</text>
 <text x="213.3" y="133.7" fill="#555">DictLLM (NVFP4)</text>
 </g></svg>
-<figcaption>LLaMA-1 7B, WikiText-2 perplexity against the real compression ratio of the seven projections. DictLLM&rsquo;s labels are the nominal ratios in its paper. Hover a point for its value.</figcaption>
+<figcaption class="lang-en">LLaMA-1 7B, WikiText-2 perplexity against the real compression ratio of the seven projections. DictLLM&rsquo;s labels are the nominal ratios in its paper. Hover a point for its value.</figcaption>
+<figcaption class="lang-zh">LLaMA-1 7B 上 WikiText-2 困惑度随七组投影真实压缩比的变化。DictLLM 旁标注的是原论文的名义压缩比。悬停数据点可查看具体数值。</figcaption>
 </figure>
 
 <div class="table-wrap"><table>
-<tr><th>real size</th><th class="num">DictLLM</th><th class="num">no basis</th><th class="num">CommonRail</th></tr>
+<tr><th><span class="lang-en">real size</span><span class="lang-zh">真实压缩比</span></th><th class="num">DictLLM</th><th class="num"><span class="lang-en">no basis</span><span class="lang-zh">无基底</span></th><th class="num">CommonRail</th></tr>
 <tr><td>&asymp;4&times;</td><td class="num">7.45 <span class="dim">(4.4&times;)</span></td><td class="num dim">&ndash;</td><td class="num best">5.81</td></tr>
 <tr><td>&asymp;4.4&times;</td><td class="num">8.48 <span class="dim">(5&times;)</span></td><td class="num">6.02</td><td class="num best">5.91</td></tr>
 <tr><td>&asymp;5.0&times;</td><td class="num">10.35 <span class="dim">(6&times;)</span><br>11.78 <span class="dim">(7&times;)</span></td><td class="num">6.32</td><td class="num best">6.14</td></tr>
@@ -718,59 +795,63 @@
 <tr><td>7&times;</td><td class="num dim">&ndash;</td><td class="num">9.10</td><td class="num best">7.60</td></tr>
 <tr><td>8&times;</td><td class="num dim">&ndash;</td><td class="num">17.91</td><td class="num best">9.43</td></tr>
 </table></div>
-<p class="tabnote">LLaMA-1 7B, WikiText-2 perplexity; dense is 5.67. DictLLM&rsquo;s nominal ratio is in parentheses. Its real sizes are 4.36&times; and 5.03&times; (packed), and about 3.9&times; for the first row (from the tensor shapes; not packed). Our points are at 4.00&times;, 4.44&times; and 5.08&times;.</p>
+<p class="tabnote lang-en">LLaMA-1 7B, WikiText-2 perplexity; dense is 5.67. DictLLM&rsquo;s nominal ratio is in parentheses. Its real sizes are 4.36&times; and 5.03&times; (packed), and about 3.9&times; for the first row (from the tensor shapes; not packed). Our points are at 4.00&times;, 4.44&times; and 5.08&times;.</p>
+<p class="tabnote lang-zh">LLaMA-1 7B 的 WikiText-2 困惑度；稠密原模型为 5.67。括号内为 DictLLM 的名义压缩比；其真实压缩比经打包测得分别为 4.36&times; 与 5.03&times;，第一行由张量形状估算约为 3.9&times;（未打包）。CommonRail 对应点位为 4.00&times;、4.44&times; 与 5.08&times;。</p>
 
-<p>Most of the distance to DictLLM comes from quantizing every weight with water-filled bits instead of factorizing and pruning; the shared basis adds to it, more the harder we compress (appendix C.3). These LLaMA-7B runs predate error feedback.</p>
+<p class="lang-en">Most of the distance to DictLLM comes from quantizing every weight with water-filled bits instead of factorizing and pruning; the shared basis adds to it, more the harder we compress (appendix C.3). These LLaMA-7B runs predate error feedback.</p>
+<p class="lang-zh">领先 DictLLM 的大部分差距来自用注水位宽量化全部权重，而非低秩分解加剪枝；共享基底在此基础上进一步带来增益，且压缩越狠增益越大（附录 C.3）。这批 LLaMA-7B 实验早于引入误差反馈。</p>
 
-<h3>Reasoning models: perplexity</h3>
+<h3><span class="lang-en">Reasoning models: perplexity</span><span class="lang-zh">推理模型：困惑度</span></h3>
 <div class="table-wrap"><table>
-<tr><th>method</th><th class="num">real ratio</th><th class="num">R1-1.5B</th><th class="num">R1-7B</th><th class="num">Llama-8B</th><th class="num">R1-32B</th></tr>
-<tr><td>dense</td><td class="num">1.00&times;</td><td class="num">41.34</td><td class="num">25.47</td><td class="num">7.23</td><td class="num dim">not run</td></tr>
-<tr class="band"><td colspan="6">about 4&times;</td></tr>
-<tr><td>AWQ W4g128</td><td class="num">3.85&times;</td><td class="num">48.31</td><td class="num">27.50</td><td class="num best">7.56</td><td class="num dim">not run</td></tr>
-<tr><td>GPTQ W4g128</td><td class="num">3.85&times;</td><td class="num">46.43</td><td class="num">27.05</td><td class="num best">7.56</td><td class="num dim">not run</td></tr>
-<tr><td><strong>CommonRail</strong></td><td class="num">3.85&times;</td><td class="num best">43.00</td><td class="num best">26.17</td><td class="num">7.58</td><td class="num dim">not run</td></tr>
-<tr><td>DictLLM, NVFP4</td><td class="num">3.95&times;</td><td class="num">110.41</td><td class="num dim">not run</td><td class="num">24.97</td><td class="num dim">not run</td></tr>
-<tr class="band"><td colspan="6">about 5&times;</td></tr>
-<tr><td><strong>CommonRail</strong></td><td class="num">5.00&times;</td><td class="num best">47.71</td><td class="num best">29.09</td><td class="num best">8.67</td><td class="num dim">not run</td></tr>
-<tr><td>AWQ W3g128</td><td class="num">5.08&times;</td><td class="num">78.37</td><td class="num">35.70</td><td class="num">9.14</td><td class="num dim">not run</td></tr>
-<tr><td>GPTQ W3g128</td><td class="num">5.08&times;</td><td class="num">61.19</td><td class="num">32.72</td><td class="num">8.88</td><td class="num dim">not run</td></tr>
-<tr><td>DictLLM, NVFP4</td><td class="num">5.08&times;</td><td class="num">438.47</td><td class="num dim">not run</td><td class="num">187.96</td><td class="num dim">not run</td></tr>
-<tr class="band"><td colspan="6">6&times; (no AWQ, GPTQ or DictLLM setting)</td></tr>
-<tr><td><strong>CommonRail</strong></td><td class="num">6.00&times;</td><td class="num">71.76</td><td class="num">35.59</td><td class="num">11.43</td><td class="num dim">not run</td></tr>
+<tr><th><span class="lang-en">method</span><span class="lang-zh">方法</span></th><th class="num"><span class="lang-en">real ratio</span><span class="lang-zh">真实压缩比</span></th><th class="num">R1-1.5B</th><th class="num">R1-7B</th><th class="num">Llama-8B</th><th class="num">R1-32B</th></tr>
+<tr><td><span class="lang-en">dense</span><span class="lang-zh">稠密</span></td><td class="num">1.00&times;</td><td class="num">41.34</td><td class="num">25.47</td><td class="num">7.23</td><td class="num dim"><span class="lang-en">not run</span><span class="lang-zh">未运行</span></td></tr>
+<tr class="band"><td colspan="6"><span class="lang-en">about 4&times;</span><span class="lang-zh">约 4&times;</span></td></tr>
+<tr><td>AWQ W4g128</td><td class="num">3.85&times;</td><td class="num">48.31</td><td class="num">27.50</td><td class="num best">7.56</td><td class="num dim"><span class="lang-en">not run</span><span class="lang-zh">未运行</span></td></tr>
+<tr><td>GPTQ W4g128</td><td class="num">3.85&times;</td><td class="num">46.43</td><td class="num">27.05</td><td class="num best">7.56</td><td class="num dim"><span class="lang-en">not run</span><span class="lang-zh">未运行</span></td></tr>
+<tr><td><strong>CommonRail</strong></td><td class="num">3.85&times;</td><td class="num best">43.00</td><td class="num best">26.17</td><td class="num">7.58</td><td class="num dim"><span class="lang-en">not run</span><span class="lang-zh">未运行</span></td></tr>
+<tr><td>DictLLM, NVFP4</td><td class="num">3.95&times;</td><td class="num">110.41</td><td class="num dim"><span class="lang-en">not run</span><span class="lang-zh">未运行</span></td><td class="num">24.97</td><td class="num dim"><span class="lang-en">not run</span><span class="lang-zh">未运行</span></td></tr>
+<tr class="band"><td colspan="6"><span class="lang-en">about 5&times;</span><span class="lang-zh">约 5&times;</span></td></tr>
+<tr><td><strong>CommonRail</strong></td><td class="num">5.00&times;</td><td class="num best">47.71</td><td class="num best">29.09</td><td class="num best">8.67</td><td class="num dim"><span class="lang-en">not run</span><span class="lang-zh">未运行</span></td></tr>
+<tr><td>AWQ W3g128</td><td class="num">5.08&times;</td><td class="num">78.37</td><td class="num">35.70</td><td class="num">9.14</td><td class="num dim"><span class="lang-en">not run</span><span class="lang-zh">未运行</span></td></tr>
+<tr><td>GPTQ W3g128</td><td class="num">5.08&times;</td><td class="num">61.19</td><td class="num">32.72</td><td class="num">8.88</td><td class="num dim"><span class="lang-en">not run</span><span class="lang-zh">未运行</span></td></tr>
+<tr><td>DictLLM, NVFP4</td><td class="num">5.08&times;</td><td class="num">438.47</td><td class="num dim"><span class="lang-en">not run</span><span class="lang-zh">未运行</span></td><td class="num">187.96</td><td class="num dim"><span class="lang-en">not run</span><span class="lang-zh">未运行</span></td></tr>
+<tr class="band"><td colspan="6"><span class="lang-en">6&times; (no AWQ, GPTQ or DictLLM setting)</span><span class="lang-zh">6&times;（AWQ、GPTQ 与 DictLLM 均无此挡位）</span></td></tr>
+<tr><td><strong>CommonRail</strong></td><td class="num">6.00&times;</td><td class="num">71.76</td><td class="num">35.59</td><td class="num">11.43</td><td class="num dim"><span class="lang-en">not run</span><span class="lang-zh">未运行</span></td></tr>
 </table></div>
-<p class="tabnote">WikiText-2 perplexity at 2048 tokens. CommonRail is the final version, with error feedback; the version that rounds to nearest is in appendix E.2, every feedback variant in appendix D.2, and the sweep to 10&times; in appendix D.5. DictLLM rows are its 1.25&times; and 1.67&times; recipes after NVFP4, sized at 4.5 bits per stored element, about 2% smaller than its packed files, which favours DictLLM. GPTQ W3 stores 1.6% fewer bytes than CommonRail&rsquo;s 5&times; point; by the slope of CommonRail&rsquo;s own curve that is worth 0.15&ndash;1.2 perplexity, less than the gap on every model (appendix D.2).</p>
-<p>CommonRail has the lowest perplexity at every matched size on both R1 models, and at 5&times; on Llama; at 3.85&times; on Llama it is 0.02 behind AWQ and GPTQ. DictLLM breaks on these models even with its own calibration (appendix E.3).</p>
+<p class="tabnote lang-en">WikiText-2 perplexity at 2048 tokens. CommonRail is the final version, with error feedback; the version that rounds to nearest is in appendix E.2, every feedback variant in appendix D.2, and the sweep to 10&times; in appendix D.5. DictLLM rows are its 1.25&times; and 1.67&times; recipes after NVFP4, sized at 4.5 bits per stored element, about 2% smaller than its packed files, which favours DictLLM. GPTQ W3 stores 1.6% fewer bytes than CommonRail&rsquo;s 5&times; point; by the slope of CommonRail&rsquo;s own curve that is worth 0.15&ndash;1.2 perplexity, less than the gap on every model (appendix D.2).</p>
+<p class="tabnote lang-zh">2048 长度的 WikiText-2 困惑度。此处 CommonRail 为带误差反馈的最终版本；最近舍入版本见附录 E.2，全部误差反馈变体见附录 D.2，扫至 10&times; 的曲线见附录 D.5。DictLLM 对应其 1.25&times; 与 1.67&times; 配置经 NVFP4 量化后的结果，按每存储元素 4.5 bit 计，比其真实打包文件约小 2%，口径偏向 DictLLM。GPTQ W3 比 CommonRail 的 5&times; 挡位少存 1.6% 字节；按 CommonRail 自身曲线斜率折算仅值 0.15&ndash;1.2 困惑度，小于每个模型上的领先幅度（附录 D.2）。</p>
+<p class="lang-en">CommonRail has the lowest perplexity at every matched size on both R1 models, and at 5&times; on Llama; at 3.85&times; on Llama it is 0.02 behind AWQ and GPTQ. DictLLM breaks on these models even with its own calibration (appendix E.3).</p>
+<p class="lang-zh">在两个 R1 模型的所有同体积挡位以及 Llama 的 5&times; 挡位上，CommonRail 均取得最低困惑度；在 Llama 的 3.85&times; 挡位上仅落后 AWQ 与 GPTQ 0.02。DictLLM 即使换回自身默认校准集在这些模型上依然崩坏（附录 E.3）。</p>
 
-<h3>Reasoning models: reasoning</h3>
+<h3><span class="lang-en">Reasoning models: reasoning</span><span class="lang-zh">推理模型：推理评测</span></h3>
 <div class="table-wrap"><table>
-<tr><th>method</th><th class="num">real ratio</th><th class="num">AIME-120</th><th class="num">MATH-500</th><th class="num">GPQA-Diamond</th></tr>
-<tr class="band"><td colspan="5">R1-Distill-Qwen-1.5B &middot; sampled at temperature 0.6, three samples per question</td></tr>
-<tr><td>dense</td><td class="num">1.00&times;</td><td class="num">23.9</td><td class="num">80.7</td><td class="num">35.9</td></tr>
+<tr><th><span class="lang-en">method</span><span class="lang-zh">方法</span></th><th class="num"><span class="lang-en">real ratio</span><span class="lang-zh">真实压缩比</span></th><th class="num">AIME-120</th><th class="num">MATH-500</th><th class="num">GPQA-Diamond</th></tr>
+<tr class="band"><td colspan="5">R1-Distill-Qwen-1.5B &middot; <span class="lang-en">sampled at temperature 0.6, three samples per question</span><span class="lang-zh">温度 0.6 采样，每题 3 次</span></td></tr>
+<tr><td><span class="lang-en">dense</span><span class="lang-zh">稠密</span></td><td class="num">1.00&times;</td><td class="num">23.9</td><td class="num">80.7</td><td class="num">35.9</td></tr>
 <tr><td>AWQ W4g128</td><td class="num">3.85&times;</td><td class="num best">20.6</td><td class="num">77.5</td><td class="num">32.2</td></tr>
 <tr><td>GPTQ W4g128</td><td class="num">3.85&times;</td><td class="num">18.1</td><td class="num">78.7</td><td class="num">33.3</td></tr>
 <tr><td>CommonRail</td><td class="num">3.85&times;</td><td class="num best">20.6</td><td class="num best">80.4</td><td class="num best">35.2</td></tr>
 <tr><td>CommonRail</td><td class="num">5.00&times;</td><td class="num best">10.3</td><td class="num best">65.6</td><td class="num">29.8</td></tr>
 <tr><td>AWQ W3g128</td><td class="num">5.08&times;</td><td class="num">3.3</td><td class="num">53.1</td><td class="num">27.4</td></tr>
 <tr><td>GPTQ W3g128</td><td class="num">5.08&times;</td><td class="num">6.1</td><td class="num">63.5</td><td class="num best">31.3</td></tr>
-<tr class="band"><td colspan="5">R1-Distill-Qwen-7B &middot; sampled at temperature 0.6, three samples per question</td></tr>
-<tr><td>dense</td><td class="num">1.00&times;</td><td class="num">44.7</td><td class="num">86.5</td><td class="num">51.0</td></tr>
+<tr class="band"><td colspan="5">R1-Distill-Qwen-7B &middot; <span class="lang-en">sampled at temperature 0.6, three samples per question</span><span class="lang-zh">温度 0.6 采样，每题 3 次</span></td></tr>
+<tr><td><span class="lang-en">dense</span><span class="lang-zh">稠密</span></td><td class="num">1.00&times;</td><td class="num">44.7</td><td class="num">86.5</td><td class="num">51.0</td></tr>
 <tr><td>AWQ W4g128</td><td class="num">3.85&times;</td><td class="num">40.3</td><td class="num">85.1</td><td class="num">49.7</td></tr>
 <tr><td>GPTQ W4g128</td><td class="num">3.85&times;</td><td class="num best">45.3</td><td class="num">85.5</td><td class="num">49.8</td></tr>
 <tr><td>CommonRail</td><td class="num">3.85&times;</td><td class="num">42.2</td><td class="num best">87.3</td><td class="num best">51.3</td></tr>
 <tr><td>CommonRail</td><td class="num">5.00&times;</td><td class="num best">35.6</td><td class="num">82.3</td><td class="num best">44.9</td></tr>
 <tr><td>AWQ W3g128</td><td class="num">5.08&times;</td><td class="num">27.5</td><td class="num">82.0</td><td class="num best">44.9</td></tr>
 <tr><td>GPTQ W3g128</td><td class="num">5.08&times;</td><td class="num">31.1</td><td class="num best">83.5</td><td class="num best">44.9</td></tr>
-<tr class="band"><td colspan="5">Llama-3.1-8B-Instruct &middot; greedy, one run (deterministic)</td></tr>
-<tr><td>dense</td><td class="num">1.00&times;</td><td class="num dim">&ndash;</td><td class="num">45.2</td><td class="num">33.8</td></tr>
+<tr class="band"><td colspan="5">Llama-3.1-8B-Instruct &middot; <span class="lang-en">greedy, one run (deterministic)</span><span class="lang-zh">贪心解码，单次运行（确定性）</span></td></tr>
+<tr><td><span class="lang-en">dense</span><span class="lang-zh">稠密</span></td><td class="num">1.00&times;</td><td class="num dim">&ndash;</td><td class="num">45.2</td><td class="num">33.8</td></tr>
 <tr><td>AWQ W4g128</td><td class="num">3.85&times;</td><td class="num dim">&ndash;</td><td class="num">41.8</td><td class="num">30.8</td></tr>
 <tr><td>GPTQ W4g128</td><td class="num">3.85&times;</td><td class="num dim">&ndash;</td><td class="num">42.8</td><td class="num">26.3</td></tr>
 <tr><td>CommonRail</td><td class="num">3.85&times;</td><td class="num dim">&ndash;</td><td class="num best">43.8</td><td class="num best">33.3</td></tr>
 <tr><td>CommonRail</td><td class="num">5.00&times;</td><td class="num dim">&ndash;</td><td class="num">30.0</td><td class="num">22.2</td></tr>
 <tr><td>AWQ W3g128</td><td class="num">5.08&times;</td><td class="num dim">&ndash;</td><td class="num">26.0</td><td class="num best">24.7</td></tr>
 <tr><td>GPTQ W3g128</td><td class="num">5.08&times;</td><td class="num dim">&ndash;</td><td class="num best">32.4</td><td class="num">21.7</td></tr>
-<tr class="band"><td colspan="5">R1-Distill-Qwen-32B &middot; sampled at temperature 0.6, three samples per question</td></tr>
-<tr><td>dense</td><td class="num">1.00&times;</td><td class="num"></td><td class="num"></td><td class="num"></td></tr>
+<tr class="band"><td colspan="5">R1-Distill-Qwen-32B &middot; <span class="lang-en">sampled at temperature 0.6, three samples per question</span><span class="lang-zh">温度 0.6 采样，每题 3 次</span></td></tr>
+<tr><td><span class="lang-en">dense</span><span class="lang-zh">稠密</span></td><td class="num">1.00&times;</td><td class="num"></td><td class="num"></td><td class="num"></td></tr>
 <tr><td>AWQ W4g128</td><td class="num">3.85&times;</td><td class="num"></td><td class="num"></td><td class="num"></td></tr>
 <tr><td>GPTQ W4g128</td><td class="num">3.85&times;</td><td class="num"></td><td class="num"></td><td class="num"></td></tr>
 <tr><td>CommonRail</td><td class="num">3.85&times;</td><td class="num"></td><td class="num"></td><td class="num"></td></tr>
@@ -778,49 +859,68 @@
 <tr><td>AWQ W3g128</td><td class="num">5.08&times;</td><td class="num"></td><td class="num"></td><td class="num"></td></tr>
 <tr><td>GPTQ W3g128</td><td class="num">5.08&times;</td><td class="num"></td><td class="num"></td><td class="num"></td></tr>
 </table></div>
-<p class="tabnote">pass@1 (%). R1-Distill: averaged over three samples per question; Llama: greedy, one run. Empty cells wait for runs with three samples per question. Bold is the best in each size group; &dagger; marks a CommonRail score significantly above both baselines of its size (95%, unpaired). Appendix D.6 compares the version that rounds to nearest with the final one.</p>
-<p>At 3.85&times; CommonRail is on par with dense on both R1 models: no task differs significantly. At 5&times; it loses ground: on R1-1.5B, AIME falls from 23.9 to 10.3 and MATH-500 from 80.7 to 65.6; on R1-7B the drops are 4&ndash;9 points.</p>
-<p>Against the baselines on the R1 models, CommonRail is at or above AWQ in all 12 cells and above GPTQ in 8 (equal in one), but the margins are small next to the noise of three samples per question. No difference from GPTQ is significant, and only two from AWQ are (W3 on R1-1.5B, on AIME and MATH-500). The largest gaps are on AIME at 5&times;: 10.3 against 6.1 for GPTQ W3 on R1-1.5B, and 35.6 against 31.1 on R1-7B. GPTQ is ahead in three cells: AIME at 3.85&times; on R1-7B (45.3 against 42.2), GPQA-Diamond at 5&times; on R1-1.5B, and MATH-500 at 5&times; on R1-7B. On Llama (greedy), CommonRail is at 43.8 and 33.3 on MATH-500 and GPQA-Diamond at 3.85&times;, against 42.8 and 26.3 for GPTQ W4; at 5&times; it lies between AWQ and GPTQ on both tasks.</p>
+<p class="tabnote lang-en">pass@1 (%). R1-Distill: averaged over three samples per question; Llama: greedy, one run. Empty cells wait for runs with three samples per question. Bold is the best in each size group; &dagger; marks a CommonRail score significantly above both baselines of its size (95%, unpaired). Appendix D.6 compares the version that rounds to nearest with the final one.</p>
+<p class="tabnote lang-zh">pass@1（%）。R1-Distill 为每题 3 次采样均值；Llama 为贪心单次运行。空白格等待每题 3 次采样的实验补齐。加粗表示同压缩挡位最优；&dagger; 表示 CommonRail 显著高于同挡位两个基线（95% 置信度，非配对检验）。附录 D.6 对比了最近舍入版与最终版。</p>
+<p class="lang-en">At 3.85&times; CommonRail is on par with dense on both R1 models: no task differs significantly. At 5&times; it loses ground: on R1-1.5B, AIME falls from 23.9 to 10.3 and MATH-500 from 80.7 to 65.6; on R1-7B the drops are 4&ndash;9 points.</p>
+<p class="lang-zh">在 3.85&times; 下，CommonRail 在两个 R1 模型上都与稠密原模型持平：没有任何任务出现显著差异。在 5&times; 下精度明显回落：R1-1.5B 上 AIME 从 23.9 降至 10.3，MATH-500 从 80.7 降至 65.6；R1-7B 上降幅为 4&ndash;9 个百分点。</p>
+<p class="lang-en">Against the baselines on the R1 models, CommonRail is at or above AWQ in all 12 cells and above GPTQ in 8 (equal in one), but the margins are small next to the noise of three samples per question. No difference from GPTQ is significant, and only two from AWQ are (W3 on R1-1.5B, on AIME and MATH-500). The largest gaps are on AIME at 5&times;: 10.3 against 6.1 for GPTQ W3 on R1-1.5B, and 35.6 against 31.1 on R1-7B. GPTQ is ahead in three cells: AIME at 3.85&times; on R1-7B (45.3 against 42.2), GPQA-Diamond at 5&times; on R1-1.5B, and MATH-500 at 5&times; on R1-7B. On Llama (greedy), CommonRail is at 43.8 and 33.3 on MATH-500 and GPQA-Diamond at 3.85&times;, against 42.8 and 26.3 for GPTQ W4; at 5&times; it lies between AWQ and GPTQ on both tasks.</p>
+<p class="lang-zh">在 R1 模型上与基线相比，CommonRail 在全部 12 个格子上不低于 AWQ，在 8 格上高于 GPTQ（另有 1 格持平），但相对每题 3 次采样的波动而言领先幅度偏小。与 GPTQ 之间无一项达到显著性，与 AWQ 之间仅两项显著（R1-1.5B 上 W3 的 AIME 与 MATH-500）。最大优势出现在 5&times; 的 AIME 上：R1-1.5B 上为 10.3 对 GPTQ W3 的 6.1，R1-7B 上为 35.6 对 31.1。GPTQ 在 3 格领先：R1-7B 3.85&times; 的 AIME（45.3 对 42.2）、R1-1.5B 5&times; 的 GPQA-Diamond，以及 R1-7B 5&times; 的 MATH-500。在 Llama（贪心）上，3.85&times; 下 CommonRail 在 MATH-500 和 GPQA-Diamond 分别拿到 43.8 与 33.3，高于 GPTQ W4 的 42.8 与 26.3；5&times; 下两项均介于 AWQ 与 GPTQ 之间。</p>
 
-<h2 id="plan">4. Plan</h2>
-<p>The method is a go. Two things remain: accuracy, to beat every baseline on reasoning and long-horizon agentic tasks at most compression ratios, and speed. The full plan, with sources, is <code>docs/CommonRail/plan_next_2026-12-12.md</code>.</p>
-<h3>Baselines for the paper</h3>
+<h2 id="plan"><span class="lang-en">4. Plan</span><span class="lang-zh">4. 后续计划</span></h2>
+<p class="lang-en">The method is a go. Two things remain: accuracy, to beat every baseline on reasoning and long-horizon agentic tasks at most compression ratios, and speed. The full plan, with sources, is <code>docs/CommonRail/plan_next_2026-12-12.md</code>.</p>
+<p class="lang-zh">方法路线已确认可行。剩下的两大块任务是：精度（在绝大多数压缩比下，于推理和长程 agent 任务上全面击败各基线）与速度。带参考文献的完整计划见 <code>docs/CommonRail/plan_next_2026-12-12.md</code>。</p>
+<h3><span class="lang-en">Baselines for the paper</span><span class="lang-zh">论文拟对比的基线</span></h3>
 <div class="table-wrap"><table>
-<tr><th>kind</th><th>methods</th><th>why</th></tr>
-<tr><td>scalar post-training quantization</td><td>GPTQ, AWQ (done)</td><td>the standard; weak below 3 bits</td></tr>
-<tr><td>vector and trellis quantization</td><td>QTIP; AQLM or VPTQ</td><td>the state of the art at 2&ndash;3 bits, where our gains should be largest</td></tr>
-<tr><td>mixed precision</td><td>one of TASA, ScaleBITS, GAMMA (2026)</td><td>the closest to water-filling; TASA also chooses calibration data for reasoning</td></tr>
-<tr><td>cross-layer sharing and low rank</td><td>DictLLM (done), Basis Sharing, SVD-LLM V2</td><td>the sharing line; Basis Sharing is DictLLM&rsquo;s first stage</td></tr>
-<tr><td>quantization-aware training</td><td>a low-bit QAT for reasoning models</td><td>only if we add fine-tuning</td></tr>
+<tr><th><span class="lang-en">kind</span><span class="lang-zh">类别</span></th><th><span class="lang-en">methods</span><span class="lang-zh">方法</span></th><th><span class="lang-en">why</span><span class="lang-zh">原因</span></th></tr>
+<tr><td><span class="lang-en">scalar post-training quantization</span><span class="lang-zh">标量训练后量化</span></td><td><span class="lang-en">GPTQ, AWQ (done)</span><span class="lang-zh">GPTQ、AWQ（已完成）</span></td><td><span class="lang-en">the standard; weak below 3 bits</span><span class="lang-zh">行业标准；在 3 bit 以下偏弱</span></td></tr>
+<tr><td><span class="lang-en">vector and trellis quantization</span><span class="lang-zh">向量与网格量化</span></td><td><span class="lang-en">QTIP; AQLM or VPTQ</span><span class="lang-zh">QTIP；AQLM 或 VPTQ</span></td><td><span class="lang-en">the state of the art at 2&ndash;3 bits, where our gains should be largest</span><span class="lang-zh">2&ndash;3 bit 下的前沿方法，也是我们收益应最大的区间</span></td></tr>
+<tr><td><span class="lang-en">mixed precision</span><span class="lang-zh">混合精度</span></td><td><span class="lang-en">one of TASA, ScaleBITS, GAMMA (2026)</span><span class="lang-zh">TASA、ScaleBITS、GAMMA（2026）之一</span></td><td><span class="lang-en">the closest to water-filling; TASA also chooses calibration data for reasoning</span><span class="lang-zh">最接近注水分配；TASA 还针对推理挑选校准数据</span></td></tr>
+<tr><td><span class="lang-en">cross-layer sharing and low rank</span><span class="lang-zh">跨层共享与低秩</span></td><td><span class="lang-en">DictLLM (done), Basis Sharing, SVD-LLM V2</span><span class="lang-zh">DictLLM（已完成）、Basis Sharing、SVD-LLM V2</span></td><td><span class="lang-en">the sharing line; Basis Sharing is DictLLM&rsquo;s first stage</span><span class="lang-zh">共享方向主线；Basis Sharing 即 DictLLM 第一阶段</span></td></tr>
+<tr><td><span class="lang-en">quantization-aware training</span><span class="lang-zh">量化感知训练</span></td><td><span class="lang-en">a low-bit QAT for reasoning models</span><span class="lang-zh">面向推理模型的低 bit QAT</span></td><td><span class="lang-en">only if we add fine-tuning</span><span class="lang-zh">仅在引入微调时补充对比</span></td></tr>
 </table></div>
-<p class="tabnote">All baselines are exported as dequantized weights and run through the same harness, with sizes in real bytes. A May 2026 study argues that cross-layer sharing does not survive downstream because the residual stream decouples layers (arXiv 2605.30836); section 1 is our answer, since we share on the readers&rsquo; input side and under input weighting, and the paper has to say so explicitly.</p>
-<h3>Accuracy, in the order we will try</h3>
-<ol style="margin: 6px 0 14px 22px;">
+<p class="tabnote lang-en">All baselines are exported as dequantized weights and run through the same harness, with sizes in real bytes. A May 2026 study argues that cross-layer sharing does not survive downstream because the residual stream decouples layers (arXiv 2605.30836); section 1 is our answer, since we share on the readers&rsquo; input side and under input weighting, and the paper has to say so explicitly.</p>
+<p class="tabnote lang-zh">所有基线均导出为反量化权重并通过同一评测框架运行，体积按真实字节统计。2026 年 5 月的一篇研究认为跨层共享在下游任务中撑不住，因为残差流会把各层解耦（arXiv 2605.30836）；第 1 节正是我们的回应——我们在读取端的输入侧、并在输入加权下共享，论文中必须明确阐明这一点。</p>
+<h3><span class="lang-en">Accuracy, in the order we will try</span><span class="lang-zh">精度提升路线（按尝试优先级排序）</span></h3>
+<ol class="lang-en" style="margin: 6px 0 14px 22px;">
   <li><strong>A sensitivity-aware objective and per-layer budgets.</strong> Bits and rounding now minimise layer-output error, which twice disagreed with perplexity (appendix D.4). Weight by end-to-end sensitivity, and give the sensitive layers (the last ones, gate) more bits.</li>
   <li><strong>Calibration on reasoning traces</strong> generated by the dense model, more tokens, and statistics taken from the partly quantized model, layer by layer.</li>
   <li><strong>A better quantizer for the coefficients.</strong> Whitened coefficients are close to Gaussian, the case where trellis and lattice codes gain most; water-filling would then pick fractional rates per segment. Non-uniform scalar levels first, then trellis codes.</li>
   <li><strong>An attention-aware target for q and k</strong>, so that feedback helps the attention readers too.</li>
   <li><strong>Fine-tuning with the codes fixed:</strong> the shared basis, scales and kept-out rows, distilled from the dense model on reasoning and agentic traces.</li>
 </ol>
-<h3>Speed</h3>
-<p>A first traffic model on an H100 NVL puts the shared basis at 36% extra decode time at batch 1 and 5&times;, even though it stays mostly in L2 (appendix F). The smaller model also leaves room for larger batches. Two designs are open: an orthogonal basis folded into the residual stream, which removes the basis from the runtime, or a basis kernel that runs at L2 bandwidth. A packed format and a kernel come with it; until then every accuracy number is simulated.</p>
-<h3>Runs still missing</h3>
-<ul>
+<ol class="lang-zh" style="margin: 6px 0 14px 22px;">
+  <li><strong>敏感度感知目标与逐层预算。</strong>目前位宽分配和舍入最小化的是层输出误差，它已两次与困惑度背道而驰（附录 D.4）。改为按端到端敏感度加权，并给敏感层（靠后的层、gate）分配更多比特。</li>
+  <li><strong>基于推理轨迹的校准：</strong>用稠密原模型生成的推理轨迹、更多校准 token，并逐层从已部分量化的模型中采集统计量。</li>
+  <li><strong>更好的系数量化器。</strong>白化后的系数接近高斯分布，这正是网格码（trellis）与格点码（lattice）收益最大的场景；注水法随之可以为每段选取分数码率。先试非均匀标量量化，再上网格编码。</li>
+  <li><strong>面向 q 与 k 的注意力感知目标</strong>，让误差反馈也能惠及注意力读取端。</li>
+  <li><strong>固定码字下的微调：</strong>在推理与 agent 轨迹上从稠密模型蒸馏，微调共享基底、缩放因子与单独保留行。</li>
+</ol>
+<h3><span class="lang-en">Speed</span><span class="lang-zh">速度</span></h3>
+<p class="lang-en">A first traffic model on an H100 NVL puts the shared basis at 36% extra decode time at batch 1 and 5&times;, even though it stays mostly in L2 (appendix F). The smaller model also leaves room for larger batches. Two designs are open: an orthogonal basis folded into the residual stream, which removes the basis from the runtime, or a basis kernel that runs at L2 bandwidth. A packed format and a kernel come with it; until then every accuracy number is simulated.</p>
+<p class="lang-zh">在 H100 NVL 上的首个访存流量模型显示，即使共享基底大部分驻留在 L2 中，batch 1、5&times; 压缩下它仍带来 36% 的额外解码时间（附录 F）。当然，更小的模型也为更大 batch 腾出了空间。目前有两条开放方案：一是把正交基底直接折进残差流，从而将基底从运行时彻底移除；二是编写以 L2 带宽运行的基底 kernel。随之配套打包存储格式与低 bit kernel；在此之前所有精度数字均为模拟量化结果。</p>
+<h3><span class="lang-en">Runs still missing</span><span class="lang-zh">尚待补跑的实验</span></h3>
+<ul class="lang-en">
   <li>A sharper test against GPTQ: the methods answer the same questions, so a paired test, or more samples per question, can separate gaps that the unpaired test leaves within noise.</li>
   <li>Reasoning with three samples at 4&times; and 6&times;; R1-Distill-Qwen-32B in every configuration.</li>
   <li>Long-horizon agentic tasks.</li>
 </ul>
+<ul class="lang-zh">
+  <li>对 GPTQ 的更敏锐检验：各方法作答的是同一批题目，采用配对检验或增加每题采样数，可以把非配对检验下淹没在噪声里的差距分辨出来。</li>
+  <li>4&times; 与 6&times; 下每题 3 次采样的推理评测，以及 R1-Distill-Qwen-32B 的全部配置。</li>
+  <li>长程 agent 任务评测。</li>
+</ul>
 
-<h2 id="appendix">Appendix</h2>
-<h3 id="appA">A. Observation details</h3>
-<p>Two details. The first two or three layers resemble no other layer, and for gate they are below chance. v is alike only in patches. This suggests handling the first few layers on their own and sharing one basis across the rest, which we have not tried yet.</p>
+<h2 id="appendix"><span class="lang-en">Appendix</span><span class="lang-zh">附录</span></h2>
+<h3 id="appA"><span class="lang-en">A. Observation details</span><span class="lang-zh">A. 观察实验细节</span></h3>
+<p class="lang-en">Two details. The first two or three layers resemble no other layer, and for gate they are below chance. v is alike only in patches. This suggests handling the first few layers on their own and sharing one basis across the rest, which we have not tried yet.</p>
+<p class="lang-zh">两个细节：最前面的两三层与任何其他层都不相似，在 gate 上甚至低于随机水平；v 只呈局部斑块状相似。这提示可以单独处理最前几层、其余层共享一套基底，我们尚未尝试这一做法。</p>
 
 <figure>
 <div class="legend">
-  <span><svg width="22" height="12" aria-hidden="true"><line x1="1" y1="6" x2="21" y2="6" stroke="#2a78d6" stroke-width="2"/><circle cx="11" cy="6" r="4" fill="#2a78d6" stroke="#fff" stroke-width="1.5"/></svg>readers, measured on outputs</span>
-  <span><svg width="22" height="12" aria-hidden="true"><line x1="1" y1="6" x2="21" y2="6" stroke="#2a78d6" stroke-width="2" stroke-dasharray="5 4"/><circle cx="11" cy="6" r="4" fill="#fff" stroke="#2a78d6" stroke-width="1.8"/></svg>readers, weights only</span>
-  <span><svg width="22" height="12" aria-hidden="true"><line x1="1" y1="6" x2="21" y2="6" stroke="#1baf7a" stroke-width="2"/><rect x="7" y="2" width="8" height="8" fill="#1baf7a" stroke="#fff" stroke-width="1.5"/></svg>writers (o, down), residual side</span>
-  <span><svg width="22" height="12" aria-hidden="true"><line x1="1" y1="6" x2="21" y2="6" stroke="#9a9a9a" stroke-width="2" stroke-dasharray="2 3"/><circle cx="11" cy="6" r="4" fill="#fff" stroke="#9a9a9a" stroke-width="1.8"/></svg>other side (control)</span>
+  <span><svg width="22" height="12" aria-hidden="true"><line x1="1" y1="6" x2="21" y2="6" stroke="#2a78d6" stroke-width="2"/><circle cx="11" cy="6" r="4" fill="#2a78d6" stroke="#fff" stroke-width="1.5"/></svg><span class="lang-en">readers, measured on outputs</span><span class="lang-zh">读取端，按输出度量</span></span>
+  <span><svg width="22" height="12" aria-hidden="true"><line x1="1" y1="6" x2="21" y2="6" stroke="#2a78d6" stroke-width="2" stroke-dasharray="5 4"/><circle cx="11" cy="6" r="4" fill="#fff" stroke="#2a78d6" stroke-width="1.8"/></svg><span class="lang-en">readers, weights only</span><span class="lang-zh">读取端，仅看权重</span></span>
+  <span><svg width="22" height="12" aria-hidden="true"><line x1="1" y1="6" x2="21" y2="6" stroke="#1baf7a" stroke-width="2"/><rect x="7" y="2" width="8" height="8" fill="#1baf7a" stroke="#fff" stroke-width="1.5"/></svg><span class="lang-en">writers (o, down), residual side</span><span class="lang-zh">写入端（o、down），残差流侧</span></span>
+  <span><svg width="22" height="12" aria-hidden="true"><line x1="1" y1="6" x2="21" y2="6" stroke="#9a9a9a" stroke-width="2" stroke-dasharray="2 3"/><circle cx="11" cy="6" r="4" fill="#fff" stroke="#9a9a9a" stroke-width="1.8"/></svg><span class="lang-en">other side (control)</span><span class="lang-zh">另一侧（对照）</span></span>
 </div>
 <svg viewBox="0 0 700 300" role="img" aria-label="Cross-layer similarity against layer distance: readers measured on outputs are high and decay slowly; readers in raw weights and writers are low; the control side is at chance.">
 <g font-family="Inter, sans-serif" font-size="12">
@@ -879,57 +979,72 @@
 <line x1="520.0" y1="234.8" x2="530.0" y2="248.9" stroke="#cccccc" stroke-width="1"/>
 <text x="534.0" y="252.9" fill="#555">other side (control)</text>
 </g></svg>
-<figcaption>How much of layer $j$&rsquo;s own best rank-256 subspace the best subspace of layer $i$ recovers, as excess over chance (0 = a random subspace, 1 = as good as its own), against the distance between the layers. Each line averages its projections: q, k, v, gate and up for readers, o and down for writers. The table below gives each projection separately.</figcaption>
+<figcaption class="lang-en">How much of layer $j$&rsquo;s own best rank-256 subspace the best subspace of layer $i$ recovers, as excess over chance (0 = a random subspace, 1 = as good as its own), against the distance between the layers. Each line averages its projections: q, k, v, gate and up for readers, o and down for writers. The table below gives each projection separately.</figcaption>
+<figcaption class="lang-zh">第 $i$ 层的最优 256 秩子空间能够恢复第 $j$ 层自身最优 256 秩子空间的超额比例（0 = 随机子空间，1 = 与自身一样好）随层距的变化。每条曲线对所含投影取平均：读取端包括 q、k、v、gate、up，写入端包括 o、down。下表列出各投影分项数值。</figcaption>
 </figure>
 <div class="table-wrap"><table>
-<tr><th>projection, side</th><th class="num">weights, next layer</th><th class="num">weights, 17&ndash;31 apart</th><th class="num">outputs, next layer</th><th class="num">outputs, 17&ndash;31 apart</th></tr>
-<tr class="band"><td colspan="5">the side that touches the residual stream</td></tr>
-<tr><td>q, input</td><td class="num">0.38</td><td class="num">0.02</td><td class="num best">0.81</td><td class="num best">0.37</td></tr>
-<tr><td>k, input</td><td class="num">0.27</td><td class="num">0.02</td><td class="num best">0.74</td><td class="num best">0.37</td></tr>
-<tr><td>v, input</td><td class="num">0.16</td><td class="num">0.00</td><td class="num best">0.49</td><td class="num">0.09</td></tr>
-<tr><td>gate, input</td><td class="num">0.44</td><td class="num">0.02</td><td class="num best">0.80</td><td class="num">0.03</td></tr>
-<tr><td>up, input</td><td class="num">0.34</td><td class="num">0.01</td><td class="num best">0.81</td><td class="num">0.12</td></tr>
-<tr><td>o, output</td><td class="num">0.23</td><td class="num">0.01</td><td class="num">0.26</td><td class="num">0.05</td></tr>
-<tr><td>down, output</td><td class="num">0.41</td><td class="num">0.01</td><td class="num">0.22</td><td class="num">0.02</td></tr>
-<tr class="band"><td colspan="5">the other side (control)</td></tr>
-<tr><td>q, k, v, gate, up, output</td><td class="num">0.00&ndash;0.10</td><td class="num">0.00&ndash;0.07</td><td class="num">0.00&ndash;0.07*</td><td class="num">0.00&ndash;0.05*</td></tr>
-<tr><td>o, down, input</td><td class="num">0.00&ndash;0.02</td><td class="num">0.00&ndash;0.03</td><td class="num">&minus;0.09 to &minus;0.02</td><td class="num">0.09&ndash;0.12</td></tr>
+<tr><th><span class="lang-en">projection, side</span><span class="lang-zh">投影及所在侧</span></th><th class="num"><span class="lang-en">weights, next layer</span><span class="lang-zh">权重，相邻层</span></th><th class="num"><span class="lang-en">weights, 17&ndash;31 apart</span><span class="lang-zh">权重，相距 17&ndash;31 层</span></th><th class="num"><span class="lang-en">outputs, next layer</span><span class="lang-zh">输出，相邻层</span></th><th class="num"><span class="lang-en">outputs, 17&ndash;31 apart</span><span class="lang-zh">输出，相距 17&ndash;31 层</span></th></tr>
+<tr class="band"><td colspan="5"><span class="lang-en">the side that touches the residual stream</span><span class="lang-zh">触及残差流的一侧</span></td></tr>
+<tr><td>q, <span class="lang-en">input</span><span class="lang-zh">输入侧</span></td><td class="num">0.38</td><td class="num">0.02</td><td class="num best">0.81</td><td class="num best">0.37</td></tr>
+<tr><td>k, <span class="lang-en">input</span><span class="lang-zh">输入侧</span></td><td class="num">0.27</td><td class="num">0.02</td><td class="num best">0.74</td><td class="num best">0.37</td></tr>
+<tr><td>v, <span class="lang-en">input</span><span class="lang-zh">输入侧</span></td><td class="num">0.16</td><td class="num">0.00</td><td class="num best">0.49</td><td class="num">0.09</td></tr>
+<tr><td>gate, <span class="lang-en">input</span><span class="lang-zh">输入侧</span></td><td class="num">0.44</td><td class="num">0.02</td><td class="num best">0.80</td><td class="num">0.03</td></tr>
+<tr><td>up, <span class="lang-en">input</span><span class="lang-zh">输入侧</span></td><td class="num">0.34</td><td class="num">0.01</td><td class="num best">0.81</td><td class="num">0.12</td></tr>
+<tr><td>o, <span class="lang-en">output</span><span class="lang-zh">输出侧</span></td><td class="num">0.23</td><td class="num">0.01</td><td class="num">0.26</td><td class="num">0.05</td></tr>
+<tr><td>down, <span class="lang-en">output</span><span class="lang-zh">输出侧</span></td><td class="num">0.41</td><td class="num">0.01</td><td class="num">0.22</td><td class="num">0.02</td></tr>
+<tr class="band"><td colspan="5"><span class="lang-en">the other side (control)</span><span class="lang-zh">另一侧（对照）</span></td></tr>
+<tr><td>q, k, v, gate, up, <span class="lang-en">output</span><span class="lang-zh">输出侧</span></td><td class="num">0.00&ndash;0.10</td><td class="num">0.00&ndash;0.07</td><td class="num">0.00&ndash;0.07*</td><td class="num">0.00&ndash;0.05*</td></tr>
+<tr><td>o, down, <span class="lang-en">input</span><span class="lang-zh">输入侧</span></td><td class="num">0.00&ndash;0.02</td><td class="num">0.00&ndash;0.03</td><td class="num"><span class="lang-en">&minus;0.09 to &minus;0.02</span><span class="lang-zh">&minus;0.09 至 &minus;0.02</span></td><td class="num">0.09&ndash;0.12</td></tr>
 </table></div>
-<p class="tabnote">Excess over chance at rank 256, averaged over all layer pairs at that distance. *Except gate outputs, at 0.32 and 0.28, which come from one shared bias-like direction (below).</p>
+<p class="tabnote lang-en">Excess over chance at rank 256, averaged over all layer pairs at that distance. *Except gate outputs, at 0.32 and 0.28, which come from one shared bias-like direction (below).</p>
+<p class="tabnote lang-zh">秩 256 相对随机基线的超额比例，对对应层距的全部层对取平均。*gate 输出侧除外，其数值为 0.32 与 0.28，源于一个共享的类偏置方向（见下文）。</p>
 
-<p>Similarity lives only on the side that touches the residual stream: the input of a reader and the output of a writer. On the other side, the coordinates are attention heads and MLP neurons, which each layer orders its own way, and that side sits at chance at every distance. The residual stream is also alike between layers in its own right: the top-64 principal subspaces of adjacent read sites overlap by 0.77 (0.016 for random subspaces), and the same token&rsquo;s normalised residual at adjacent sites has cosine 0.86&ndash;0.94.</p>
-<p>Writers share little on their residual side: 0.22&ndash;0.41 with the next layer, nothing beyond nine layers, and weighting does not help. So CommonRail builds its basis from input-weighted statistics, shares it among readers only, and gives writers no basis.</p>
-<p>One oddity: gate outputs of different layers have an output cosine of 0.31. Over 95% of it comes from the residual&rsquo;s top direction. Along that direction, 95&ndash;98% of a gate row has the same sign, so it acts as a learned bias shared by all neurons. It carries 35&ndash;59% of the gate&rsquo;s output energy. Up has no such component.</p>
+<p class="lang-en">Similarity lives only on the side that touches the residual stream: the input of a reader and the output of a writer. On the other side, the coordinates are attention heads and MLP neurons, which each layer orders its own way, and that side sits at chance at every distance. The residual stream is also alike between layers in its own right: the top-64 principal subspaces of adjacent read sites overlap by 0.77 (0.016 for random subspaces), and the same token&rsquo;s normalised residual at adjacent sites has cosine 0.86&ndash;0.94.</p>
+<p class="lang-zh">相似性只存在于触及残差流的那一侧：读取端的输入侧与写入端的输出侧。在另一侧，坐标对应注意力头或 MLP 神经元，每层自行排布顺序，因此在任意距离上都停留在随机水平。残差流本身在相邻层间也高度相似：相邻读取位点前 64 个主子空间的重叠度达 0.77（随机子空间仅 0.016），同一 token 在相邻位点的归一化残差余弦相似度高达 0.86&ndash;0.94。</p>
+<p class="lang-en">Writers share little on their residual side: 0.22&ndash;0.41 with the next layer, nothing beyond nine layers, and weighting does not help. So CommonRail builds its basis from input-weighted statistics, shares it among readers only, and gives writers no basis.</p>
+<p class="lang-zh">写入端在残差流侧共享甚微：与相邻层只有 0.22&ndash;0.41，相距超过 9 层归零，且加权并无帮助。因此 CommonRail 用输入加权统计构造基底，仅在读取端之间共享，写入端不配基底。</p>
+<p class="lang-en">One oddity: gate outputs of different layers have an output cosine of 0.31. Over 95% of it comes from the residual&rsquo;s top direction. Along that direction, 95&ndash;98% of a gate row has the same sign, so it acts as a learned bias shared by all neurons. It carries 35&ndash;59% of the gate&rsquo;s output energy. Up has no such component.</p>
+<p class="lang-zh">一个奇特现象：不同层 gate 的输出余弦相似度达到 0.31。其中超过 95% 来自残差流的第一主方向——沿该方向，一行 gate 权重有 95&ndash;98% 符号相同，相当于全体神经元共享的一个学出来的偏置项，承载了 gate 输出能量的 35&ndash;59%。up 则没有此类分量。</p>
 
-<h3 id="appB">B. Design ablations on Llama-3.1-8B-Instruct</h3>
-<p>These runs predate the reasoning evaluation: the writers stay in bf16, calibration is half WikiText-2 train and half code (128 &times; 2048), and each step fixes one choice before the next.</p>
-<h3 id="bits">B.1 Keep the rank, move the bits</h3>
-<p>Here the basis is fixed (one per group of four layers, Llama-3.1-8B), and only the way bits are spent changes.</p>
+<h3 id="appB"><span class="lang-en">B. Design ablations on Llama-3.1-8B-Instruct</span><span class="lang-zh">B. Llama-3.1-8B-Instruct 上的设计消融</span></h3>
+<p class="lang-en">These runs predate the reasoning evaluation: the writers stay in bf16, calibration is half WikiText-2 train and half code (128 &times; 2048), and each step fixes one choice before the next.</p>
+<p class="lang-zh">这批实验早于推理模型评测：写入端保持 bf16，校准集为一半 WikiText-2 训练集与一半代码（128 &times; 2048），每一步固定一项设计后再进入下一步。</p>
+<h3 id="bits"><span class="lang-en">B.1 Keep the rank, move the bits</span><span class="lang-zh">B.1 保留满秩，挪动比特</span></h3>
+<p class="lang-en">Here the basis is fixed (one per group of four layers, Llama-3.1-8B), and only the way bits are spent changes.</p>
+<p class="lang-zh">此处固定基底（Llama-3.1-8B，每 4 层一套），仅改变比特分配方式。</p>
 <div class="table-wrap"><table>
-<tr><th>how bits are spent</th><th class="num">3.7&times;</th><th class="num">4.8&times;</th><th class="num">6.8&times;</th></tr>
-<tr><td>the same bits for every direction</td><td class="num">11.36</td><td class="num">291</td><td class="num">230,000</td></tr>
-<tr><td>water-filled bits per direction</td><td class="num best">7.48</td><td class="num best">8.46</td><td class="num best">17.9</td></tr>
+<tr><th><span class="lang-en">how bits are spent</span><span class="lang-zh">比特分配方式</span></th><th class="num">3.7&times;</th><th class="num">4.8&times;</th><th class="num">6.8&times;</th></tr>
+<tr><td><span class="lang-en">the same bits for every direction</span><span class="lang-zh">所有方向均匀位宽</span></td><td class="num">11.36</td><td class="num">291</td><td class="num">230,000</td></tr>
+<tr><td><span class="lang-en">water-filled bits per direction</span><span class="lang-zh">按方向注水分配位宽</span></td><td class="num best">7.48</td><td class="num best">8.46</td><td class="num best">17.9</td></tr>
 </table></div>
-<p class="tabnote">WikiText-2 perplexity; dense is 7.22. Size counts the basis.</p>
-<p>After whitening, a quarter of the directions hold 91&ndash;97% of the weighted energy. Uniform bits waste bits on the tail and starve the head. Cutting the rank goes wrong the other way: it throws the tail away, although a bit or two would keep most of it. At 7.3&times;, half the rank at 4 bits gives 287, while full rank with water-filled bits gives 27.4 at the same size. Water-filling avoids both mistakes: every direction gets the bits its share of the error is worth, and only directions not worth their cost are dropped.</p>
-<p>From here on, bits are always water-filled.</p>
+<p class="tabnote lang-en">WikiText-2 perplexity; dense is 7.22. Size counts the basis.</p>
+<p class="tabnote lang-zh">WikiText-2 困惑度；稠密原模型为 7.22。体积已计入基底。</p>
+<p class="lang-en">After whitening, a quarter of the directions hold 91&ndash;97% of the weighted energy. Uniform bits waste bits on the tail and starve the head. Cutting the rank goes wrong the other way: it throws the tail away, although a bit or two would keep most of it. At 7.3&times;, half the rank at 4 bits gives 287, while full rank with water-filled bits gives 27.4 at the same size. Water-filling avoids both mistakes: every direction gets the bits its share of the error is worth, and only directions not worth their cost are dropped.</p>
+<p class="lang-zh">白化之后，前四分之一的方向就集中了 91&ndash;97% 的加权能量。均匀位宽把比特浪费在尾部，却饿死了头部；而砍秩走向了另一个极端——把尾部整个丢弃，尽管只需 1&ndash;2 bit 就能保留其绝大部分信息。在 7.3&times; 下，半秩配 4 bit 困惑度高达 287，同体积的满秩配注水位宽仅为 27.4。注水法同时避开了这两种错误：每个方向拿到与自身误差份额匹配的位宽，只有不值成本的方向才会被丢弃。</p>
+<p class="lang-en">From here on, bits are always water-filled.</p>
+<p class="lang-zh">此后所有实验均采用注水分配位宽。</p>
 
-<h3 id="channels">B.2 Some channels refuse to share</h3>
-<p>At 4.8&times; the shared basis was still behind plain water-filled quantization without a basis (8.22 against 7.92). A per-channel diagnosis showed why. The 16 input channels with the most energy carry 13&ndash;22% of it; this is where Llama&rsquo;s massive activations sit. Without a basis, water-filling notices them and gives them 3&ndash;8 bits, and their weights come back with 3&ndash;9% error. Inside a shared basis they are mixed with everything else, and their error grows 2.2&ndash;3.9&times;. These channels serve tokens such as attention sinks, which every later token reads. Consistent with that, the basis lost mostly on tokens after position 64.</p>
-<p>The fix is to keep the $k$ highest-energy channels out of the basis, in their original coordinates, and to water-fill them in the same budget. Only $k$ changes here (Llama-3.1-8B, groups of eight layers):</p>
+<h3 id="channels"><span class="lang-en">B.2 Some channels refuse to share</span><span class="lang-zh">B.2 有些通道拒绝共享</span></h3>
+<p class="lang-en">At 4.8&times; the shared basis was still behind plain water-filled quantization without a basis (8.22 against 7.92). A per-channel diagnosis showed why. The 16 input channels with the most energy carry 13&ndash;22% of it; this is where Llama&rsquo;s massive activations sit. Without a basis, water-filling notices them and gives them 3&ndash;8 bits, and their weights come back with 3&ndash;9% error. Inside a shared basis they are mixed with everything else, and their error grows 2.2&ndash;3.9&times;. These channels serve tokens such as attention sinks, which every later token reads. Consistent with that, the basis lost mostly on tokens after position 64.</p>
+<p class="lang-zh">在 4.8&times; 下，共享基底一度仍落后于不带基底的普通注水量化（8.22 对 7.92）。逐通道诊断揭示了原因：能量最高的 16 个输入通道占据了总能量的 13&ndash;22%，这正是 Llama 巨大激活值（massive activations）所在的位置。没有基底时，注水法会识别出它们并给足 3&ndash;8 bit，使其权重重建误差仅 3&ndash;9%；放进共享基底后，它们与其他所有通道混在一起，误差暴涨 2.2&ndash;3.9&times;。这些通道服务于 attention sink 等被后续每个 token 读取的位置，与此吻合，共享基底的损失也主要发生在第 64 个 token 之后。</p>
+<p class="lang-en">The fix is to keep the $k$ highest-energy channels out of the basis, in their original coordinates, and to water-fill them in the same budget. Only $k$ changes here (Llama-3.1-8B, groups of eight layers):</p>
+<p class="lang-zh">解决办法是将能量最高的 $k$ 个通道留在基底之外、保持原始坐标，并在同一总预算下一起参与注水分配。下表仅改变 $k$（Llama-3.1-8B，每 8 层一组）：</p>
 <div class="table-wrap"><table>
-<tr><th>channels kept out, $k$</th><th class="num">4.8&times;</th><th class="num">6.8&times;</th><th class="num">8&times;</th><th class="num">10&times;</th></tr>
+<tr><th><span class="lang-en">channels kept out, $k$</span><span class="lang-zh">单独保留通道数 $k$</span></th><th class="num">4.8&times;</th><th class="num">6.8&times;</th><th class="num">8&times;</th><th class="num">10&times;</th></tr>
 <tr><td>0</td><td class="num">8.22</td><td class="num">14.12</td><td class="num dim">&ndash;</td><td class="num dim">&ndash;</td></tr>
 <tr><td>16</td><td class="num">8.04</td><td class="num dim">&ndash;</td><td class="num dim">&ndash;</td><td class="num dim">&ndash;</td></tr>
 <tr><td>64</td><td class="num">8.11</td><td class="num best">12.44</td><td class="num">36.3</td><td class="num">204</td></tr>
 <tr><td>128</td><td class="num best">7.91</td><td class="num dim">&ndash;</td><td class="num best">23.7</td><td class="num best">73.1</td></tr>
-<tr><td class="dim">no basis</td><td class="num dim">7.92</td><td class="num dim">12.65</td><td class="num dim">57.5</td><td class="num dim">873</td></tr>
+<tr><td class="dim"><span class="lang-en">no basis</span><span class="lang-zh">无基底</span></td><td class="num dim">7.92</td><td class="num dim">12.65</td><td class="num dim">57.5</td><td class="num dim">873</td></tr>
 </table></div>
-<p class="tabnote">WikiText-2 perplexity. &ldquo;No basis&rdquo; uses the same quantizer and water-filling, with bits per input channel of each weight and one layout per four layers. Dashes were not run.</p>
-<p>With 128 channels (3%) kept out, the basis ties at 4.8&times; and pulls far ahead from 8&times; on. From here on, $k = 128$.</p>
+<p class="tabnote lang-en">WikiText-2 perplexity. &ldquo;No basis&rdquo; uses the same quantizer and water-filling, with bits per input channel of each weight and one layout per four layers. Dashes were not run.</p>
+<p class="tabnote lang-zh">WikiText-2 困惑度。“无基底”使用相同的量化器与注水法，按每个权重的输入通道分配位宽，每 4 层共用一套方案。短横线表示未运行。</p>
+<p class="lang-en">With 128 channels (3%) kept out, the basis ties at 4.8&times; and pulls far ahead from 8&times; on. From here on, $k = 128$.</p>
+<p class="lang-zh">单独保留 128 个通道（占比 3%）后，共享基底在 4.8&times; 追平并在 8&times; 及以上大幅领先。此后固定 $k = 128$。</p>
 
-<h3 id="sharing">B.3 One basis for the whole model</h3>
-<p>Only $n$ changes here: the number of consecutive layers that share one basis. The layers left over at the end form one smaller group.</p>
+<h3 id="sharing"><span class="lang-en">B.3 One basis for the whole model</span><span class="lang-zh">B.3 全模型共用一套基底</span></h3>
+<p class="lang-en">Only $n$ changes here: the number of consecutive layers that share one basis. The layers left over at the end form one smaller group.</p>
+<p class="lang-zh">此处仅改变共享同一套基底的连续层数 $n$；末尾余下的层组成一个较小的组。</p>
 <figure>
 <div class="legend">
   <span><svg width="22" height="12" aria-hidden="true"><line x1="1" y1="6" x2="21" y2="6" stroke="#86b6ef" stroke-width="2"/><circle cx="11" cy="6" r="4" fill="#86b6ef" stroke="#fff" stroke-width="1.5"/></svg>4.8&times;</span>
@@ -1005,33 +1120,45 @@
 <g><title>8× · n = 32 · 16.8</title><circle cx="568.9" cy="137.2" r="4.5" fill="#104281" stroke="#fff" stroke-width="1.5"/><circle cx="568.9" cy="137.2" r="11" fill="transparent"/></g>
 <text x="580.9" y="141.2" fill="#555" font-weight="600">8× &#160;16.8</text>
 </g></svg>
-<figcaption>WikiText-2 perplexity against $n$, at three sizes (Llama-3.1-8B-Instruct, $k = 128$; dense is 7.22). Without a basis the same sizes give 7.92, 12.65 and 57.5.</figcaption>
+<figcaption class="lang-en">WikiText-2 perplexity against $n$, at three sizes (Llama-3.1-8B-Instruct, $k = 128$; dense is 7.22). Without a basis the same sizes give 7.92, 12.65 and 57.5.</figcaption>
+<figcaption class="lang-zh">三种压缩比下 WikiText-2 困惑度随 $n$ 的变化（Llama-3.1-8B-Instruct，$k = 128$；稠密原模型为 7.22）。同等压缩比下无基底结果分别为 7.92、12.65 与 57.5。</figcaption>
 </figure>
 <div class="table-wrap"><table>
-<tr><th>size</th><th class="num">n=2</th><th class="num">3</th><th class="num">4</th><th class="num">5</th><th class="num">6</th><th class="num">7</th><th class="num">8</th><th class="num">16</th><th class="num">32</th><th class="num">no basis</th></tr>
+<tr><th><span class="lang-en">size</span><span class="lang-zh">压缩比</span></th><th class="num">n=2</th><th class="num">3</th><th class="num">4</th><th class="num">5</th><th class="num">6</th><th class="num">7</th><th class="num">8</th><th class="num">16</th><th class="num">32</th><th class="num"><span class="lang-en">no basis</span><span class="lang-zh">无基底</span></th></tr>
 <tr><td>4.8&times;</td><td class="num">8.29</td><td class="num">8.15</td><td class="num">8.15</td><td class="num">8.17</td><td class="num">8.11</td><td class="num">8.02</td><td class="num">7.91</td><td class="num">7.93</td><td class="num best">7.77</td><td class="num dim">7.92</td></tr>
 <tr><td>6.8&times;</td><td class="num">17.1</td><td class="num">16.2</td><td class="num">17.3</td><td class="num">15.2</td><td class="num">13.9</td><td class="num">12.9</td><td class="num">12.4</td><td class="num">11.9</td><td class="num best">10.2</td><td class="num dim">12.65</td></tr>
 <tr><td>8&times;</td><td class="num">31.4</td><td class="num">35.8</td><td class="num">41.3</td><td class="num">30.8</td><td class="num">29.3</td><td class="num">26.7</td><td class="num">23.7</td><td class="num">21.6</td><td class="num best">16.8</td><td class="num dim">57.5</td></tr>
 <tr><td>10&times;</td><td class="num">86</td><td class="num">125</td><td class="num">128</td><td class="num">120</td><td class="num">121</td><td class="num">78</td><td class="num">73</td><td class="num">99</td><td class="num best">50</td><td class="num dim">873</td></tr>
 </table></div>
-<p class="tabnote">Llama-3.1-8B-Instruct, $k = 128$, WikiText-2 perplexity; dense is 7.22.</p>
-<p>Sharing more is better, almost monotonically, and one basis for all 32 layers is best at every size. Part of this is cheaper side information: the basis costs about $0.94/n$ bits per weight, so 0.47 at $n=2$ and 0.03 at $n=32$. It is not because distant layers are alike, since section 1 shows the similarity fading with distance. We have not yet separated the two effects.</p>
-<p>For reference, GPTQ with the same quantizer gives 8.39 at 5.12&times; and 30.5 at 7.53&times;, while CommonRail gives 7.77 at 4.8&times; and 10.19 at 6.8&times;.</p>
-<p>From here on, $n = 32$: one basis for the whole model.</p>
+<p class="tabnote lang-en">Llama-3.1-8B-Instruct, $k = 128$, WikiText-2 perplexity; dense is 7.22.</p>
+<p class="tabnote lang-zh">Llama-3.1-8B-Instruct，$k = 128$，WikiText-2 困惑度；稠密原模型为 7.22。</p>
+<p class="lang-en">Sharing more is better, almost monotonically, and one basis for all 32 layers is best at every size. Part of this is cheaper side information: the basis costs about $0.94/n$ bits per weight, so 0.47 at $n=2$ and 0.03 at $n=32$. It is not because distant layers are alike, since section 1 shows the similarity fading with distance. We have not yet separated the two effects.</p>
+<p class="lang-zh">共享层数越多效果越好，几乎呈单调趋势，且全 32 层共用一套基底在每个压缩比下都是最优。其中一部分源于更低的边信息开销：基底本身摊到每个权重约占 $0.94/n$ bit，$n=2$ 时为 0.47 bit，$n=32$ 时仅 0.03 bit。这并不是因为相距很远的层彼此相似——第 1 节已表明相似度会随层距衰减。我们尚未将这两种效应拆分量化。</p>
+<p class="lang-en">For reference, GPTQ with the same quantizer gives 8.39 at 5.12&times; and 30.5 at 7.53&times;, while CommonRail gives 7.77 at 4.8&times; and 10.19 at 6.8&times;.</p>
+<p class="lang-zh">作为参考，使用同一量化器的 GPTQ 在 5.12&times; 下困惑度为 8.39、在 7.53&times; 下为 30.5，而 CommonRail 在 4.8&times; 下为 7.77、在 6.8&times; 下为 10.19。</p>
+<p class="lang-en">From here on, $n = 32$: one basis for the whole model.</p>
+<p class="lang-zh">此后固定 $n = 32$：全模型一套基底。</p>
 
-<h3>B.4 Open design questions</h3>
-<ul>
+<h3><span class="lang-en">B.4 Open design questions</span><span class="lang-zh">B.4 开放的设计问题</span></h3>
+<ul class="lang-en">
   <li><strong>Writers.</strong> o and down get no basis. Sharing on their output side, under a downstream-sensitivity metric, is untested.</li>
   <li><strong>The first layers.</strong> Layers 0&ndash;2 resemble no other layer (section 1). A basis shared by the rest, with the first few layers handled on their own, is untested.</li>
   <li><strong>Why one basis wins.</strong> $n = 32$ wins although similarity fades with distance. Cheaper side information and a better fit have not been separated.</li>
   <li><strong>Smaller items.</strong> The 128 kept-out channels are a fixed count chosen by mean energy. On R1-Distill-32B we would use one basis per 16 layers, not one for all 64, because the export keeps a block&rsquo;s reader weights on one GPU in fp32.</li>
 </ul>
+<ul class="lang-zh">
+  <li><strong>写入端。</strong>目前 o 和 down 不配基底；在下游敏感度度量下于其输出侧共享基底尚未测试。</li>
+  <li><strong>最前几层。</strong>第 0&ndash;2 层与其他任何层都不相似（第 1 节）；将最前几层单独处理、其余层共享一套基底的做法尚未测试。</li>
+  <li><strong>为何单套基底胜出。</strong>尽管相似度随距离衰减，$n = 32$ 依然胜出；更低边信息开销与更优拟合之间的贡献尚未分离。</li>
+  <li><strong>其他细节。</strong>单独保留的 128 个通道目前是按平均能量选取的固定数量。在 R1-Distill-32B 上我们会采用每 16 层一套基底而非 64 层共用一套，因为导出阶段需把单个层块的读取端权重以 fp32 常驻在单张 GPU 上。</li>
+</ul>
 
-<h3 id="appC">C. DictLLM details</h3>
-<h3>C.1 Reproduction</h3>
-<p>We ran their released code and recipes on LLaMA-1 7B with one change: a separate calibration cache per recipe, so the four recipes could run in parallel.</p>
+<h3 id="appC"><span class="lang-en">C. DictLLM details</span><span class="lang-zh">C. DictLLM 复现与对比细节</span></h3>
+<h3><span class="lang-en">C.1 Reproduction</span><span class="lang-zh">C.1 复现核对</span></h3>
+<p class="lang-en">We ran their released code and recipes on LLaMA-1 7B with one change: a separate calibration cache per recipe, so the four recipes could run in parallel.</p>
+<p class="lang-zh">我们在 LLaMA-1 7B 上直接运行了其开源代码与官方配置，唯一改动是为每个配置使用独立校准缓存，以便四套配置并行运行。</p>
 <div class="table-wrap"><table>
-<tr><th>DictLLM model (nominal size)</th><th class="num">our run</th><th class="num">paper</th></tr>
+<tr><th><span class="lang-en">DictLLM model (nominal size)</span><span class="lang-zh">DictLLM 模型（名义压缩比）</span></th><th class="num"><span class="lang-en">our run</span><span class="lang-zh">本机复现</span></th><th class="num"><span class="lang-en">paper</span><span class="lang-zh">原论文</span></th></tr>
 <tr class="band"><td colspan="3">bf16</td></tr>
 <tr><td>1.25&times;</td><td class="num">6.89</td><td class="num">6.89</td></tr>
 <tr><td>1.43&times;</td><td class="num">7.79</td><td class="num">7.79</td></tr>
@@ -1042,25 +1169,30 @@
 <tr><td>6&times;</td><td class="num">10.35</td><td class="num">10.37</td></tr>
 <tr><td>7&times;</td><td class="num">11.78</td><td class="num">11.92</td></tr>
 </table></div>
-<p class="tabnote">WikiText-2 perplexity; dense is 5.67. C4 and PTB match as well (appendix C.5).</p>
+<p class="tabnote lang-en">WikiText-2 perplexity; dense is 5.67. C4 and PTB match as well (appendix C.5).</p>
+<p class="tabnote lang-zh">WikiText-2 困惑度；稠密原模型为 5.67。C4 与 PTB 同样吻合（附录 C.5）。</p>
 
-<h3>C.2 How big are DictLLM&rsquo;s models?</h3>
-<p>The paper&rsquo;s &ldquo;5&times;, 6&times;, 7&times;&rdquo; divide the dense parameter count by the nonzero parameter count and then multiply by 16/4.5 for NVFP4. Pruned coefficients therefore count as free. DictLLM&rsquo;s own packed NVFP4 format stores them anyway, as 4-bit zeros. We packed the models with DictLLM&rsquo;s converter (exact round trip verified):</p>
+<h3><span class="lang-en">C.2 How big are DictLLM&rsquo;s models?</span><span class="lang-zh">C.2 DictLLM 模型实际有多大？</span></h3>
+<p class="lang-en">The paper&rsquo;s &ldquo;5&times;, 6&times;, 7&times;&rdquo; divide the dense parameter count by the nonzero parameter count and then multiply by 16/4.5 for NVFP4. Pruned coefficients therefore count as free. DictLLM&rsquo;s own packed NVFP4 format stores them anyway, as 4-bit zeros. We packed the models with DictLLM&rsquo;s converter (exact round trip verified):</p>
+<p class="lang-zh">原论文标称的“5&times;、6&times;、7&times;”是用稠密参数量除以非零参数量，再乘以 NVFP4 对应的 16/4.5，因此把被剪枝的系数视作不占空间。但 DictLLM 自身的打包 NVFP4 格式依然将它们存成 4-bit 零值。我们用 DictLLM 自带转换器打包了这些模型（并验证可无损往返还原）：</p>
 <div class="table-wrap"><table>
-<tr><th>nominal</th><th class="num">rank kept</th><th class="num">packed size</th><th class="num">real ratio</th></tr>
+<tr><th><span class="lang-en">nominal</span><span class="lang-zh">名义压缩比</span></th><th class="num"><span class="lang-en">rank kept</span><span class="lang-zh">保留秩比例</span></th><th class="num"><span class="lang-en">packed size</span><span class="lang-zh">打包后体积</span></th><th class="num"><span class="lang-en">real ratio</span><span class="lang-zh">真实压缩比</span></th></tr>
 <tr><td>5&times;</td><td class="num">80%</td><td class="num">2.97 GB</td><td class="num">4.36&times;</td></tr>
 <tr><td>6&times;</td><td class="num">70%</td><td class="num">2.57 GB</td><td class="num">5.03&times;</td></tr>
 <tr><td>7&times;</td><td class="num">70%</td><td class="num">2.57 GB</td><td class="num">5.03&times;</td></tr>
 </table></div>
-<p class="tabnote">The seven projections take 12.95 GB in fp16. The 6&times; model has the same tensor shapes as the 7&times; model, which we packed; 7&times; differs only in pruning harder.</p>
+<p class="tabnote lang-en">The seven projections take 12.95 GB in fp16. The 6&times; model has the same tensor shapes as the 7&times; model, which we packed; 7&times; differs only in pruning harder.</p>
+<p class="tabnote lang-zh">七组投影在 fp16 下共占 12.95 GB。6&times; 模型与我们实际打包的 7&times; 模型张量形状完全相同，7&times; 只是剪枝更激进。</p>
 
-<h3 id="gain">C.3 Where the gain comes from</h3>
-<p>&ldquo;No basis&rdquo; is CommonRail with the basis removed. It uses the same quantizer and water-filling, with bits chosen per input channel of each weight and one layout per layer. The writers are treated the same way in both columns.</p>
-<p>Most of the distance to DictLLM comes from the route, not from the basis. Quantizing every weight with water-filled bits beats factorizing and pruning at every size: at &asymp;5.0&times;, 6.32 against 10.35&ndash;11.78. On top of that, the shared basis helps at every size on LLaMA-7B. The gain is 0.11 at 4.4&times; and grows as the bits run out: 0.58 at 6&times;, 1.50 at 7&times;, and 17.91 to 9.43 at 8&times;. On Llama-3.1-8B the basis only tied at 4.8&times; and won above it; on LLaMA-7B it wins from the start. The same ordering holds on C4 and PTB, with larger gaps (appendix C.4).</p>
+<h3 id="gain"><span class="lang-en">C.3 Where the gain comes from</span><span class="lang-zh">C.3 收益来源拆解</span></h3>
+<p class="lang-en">&ldquo;No basis&rdquo; is CommonRail with the basis removed. It uses the same quantizer and water-filling, with bits chosen per input channel of each weight and one layout per layer. The writers are treated the same way in both columns.</p>
+<p class="lang-zh">“无基底”即去掉共享基底的 CommonRail：采用相同量化器与注水法，按每个权重的输入通道分配位宽，每层一套方案。两列对写入端的处理完全相同。</p>
+<p class="lang-en">Most of the distance to DictLLM comes from the route, not from the basis. Quantizing every weight with water-filled bits beats factorizing and pruning at every size: at &asymp;5.0&times;, 6.32 against 10.35&ndash;11.78. On top of that, the shared basis helps at every size on LLaMA-7B. The gain is 0.11 at 4.4&times; and grows as the bits run out: 0.58 at 6&times;, 1.50 at 7&times;, and 17.91 to 9.43 at 8&times;. On Llama-3.1-8B the basis only tied at 4.8&times; and won above it; on LLaMA-7B it wins from the start. The same ordering holds on C4 and PTB, with larger gaps (appendix C.4).</p>
+<p class="lang-zh">领先 DictLLM 的绝大部分优势来自技术路线本身，而非单靠共享基底。用注水位宽直接量化全部权重在每个压缩比下都胜过分解加剪枝：在 &asymp;5.0&times; 下为 6.32 对 10.35&ndash;11.78。在此之上，共享基底在 LLaMA-7B 的每一挡上都提供额外增益：4.4&times; 时为 0.11，随比特收紧持续放大——6&times; 时 0.58，7&times; 时 1.50，8&times; 时从 17.91 降至 9.43。在 Llama-3.1-8B 上共享基底在 4.8&times; 持平、更高压缩比才胜出，而在 LLaMA-7B 上从头到尾全面胜出。C4 与 PTB 上排序一致，且差距更大（附录 C.4）。</p>
 
-<h3>C.4 C4 and PTB on LLaMA-1 7B</h3>
+<h3><span class="lang-en">C.4 C4 and PTB on LLaMA-1 7B</span><span class="lang-zh">C.4 LLaMA-1 7B 上的 C4 与 PTB 困惑度</span></h3>
 <div class="table-wrap"><table>
-<tr><th>real size</th><th class="num">DictLLM, C4</th><th class="num">no basis, C4</th><th class="num">CommonRail, C4</th><th class="num">DictLLM, PTB</th><th class="num">no basis, PTB</th><th class="num">CommonRail, PTB</th></tr>
+<tr><th><span class="lang-en">real size</span><span class="lang-zh">真实压缩比</span></th><th class="num">DictLLM, C4</th><th class="num"><span class="lang-en">no basis, C4</span><span class="lang-zh">无基底，C4</span></th><th class="num">CommonRail, C4</th><th class="num">DictLLM, PTB</th><th class="num"><span class="lang-en">no basis, PTB</span><span class="lang-zh">无基底，PTB</span></th><th class="num">CommonRail, PTB</th></tr>
 <tr><td>&asymp;4&times;</td><td class="num">12.97</td><td class="num dim">&ndash;</td><td class="num best">7.61</td><td class="num">14.20</td><td class="num dim">&ndash;</td><td class="num best">8.59</td></tr>
 <tr><td>&asymp;4.4&times;</td><td class="num">17.15</td><td class="num">7.82</td><td class="num best">7.77</td><td class="num">21.05</td><td class="num">8.86</td><td class="num best">8.70</td></tr>
 <tr><td>&asymp;5.0&times;</td><td class="num">26.78 <span class="dim">(6&times;)</span><br>33.28 <span class="dim">(7&times;)</span></td><td class="num">8.20</td><td class="num best">8.18</td><td class="num">35.20 <span class="dim">(6&times;)</span><br>41.09 <span class="dim">(7&times;)</span></td><td class="num">9.24</td><td class="num best">8.97</td></tr>
@@ -1068,12 +1200,13 @@
 <tr><td>7&times;</td><td class="num dim">&ndash;</td><td class="num">11.84</td><td class="num best">11.13</td><td class="num dim">&ndash;</td><td class="num">14.37</td><td class="num best">11.88</td></tr>
 <tr><td>8&times;</td><td class="num dim">&ndash;</td><td class="num">21.37</td><td class="num best">15.20</td><td class="num dim">&ndash;</td><td class="num">33.61</td><td class="num best">17.34</td></tr>
 </table></div>
-<p class="tabnote">Dense: C4 7.35, PTB 8.42. DictLLM&rsquo;s &asymp;5.0&times; row lists its nominal 6&times; and 7&times; models.</p>
+<p class="tabnote lang-en">Dense: C4 7.35, PTB 8.42. DictLLM&rsquo;s &asymp;5.0&times; row lists its nominal 6&times; and 7&times; models.</p>
+<p class="tabnote lang-zh">稠密原模型：C4 为 7.35，PTB 为 8.42。DictLLM 的 &asymp;5.0&times; 行列出其名义 6&times; 与 7&times; 模型。</p>
 
-<h3>C.5 DictLLM reproduction, C4 and PTB</h3>
+<h3><span class="lang-en">C.5 DictLLM reproduction, C4 and PTB</span><span class="lang-zh">C.5 DictLLM 在 C4 与 PTB 上的复现核对</span></h3>
 <div class="table-wrap"><table>
-<tr><th>model (nominal size)</th><th class="num">C4, our run</th><th class="num">C4, paper</th><th class="num">PTB, our run</th><th class="num">PTB, paper</th></tr>
-<tr><td>dense</td><td class="num">7.35</td><td class="num">7.34</td><td class="num">8.42</td><td class="num">8.35</td></tr>
+<tr><th><span class="lang-en">model (nominal size)</span><span class="lang-zh">模型（名义压缩比）</span></th><th class="num"><span class="lang-en">C4, our run</span><span class="lang-zh">C4，本机复现</span></th><th class="num"><span class="lang-en">C4, paper</span><span class="lang-zh">C4，原论文</span></th><th class="num"><span class="lang-en">PTB, our run</span><span class="lang-zh">PTB，本机复现</span></th><th class="num"><span class="lang-en">PTB, paper</span><span class="lang-zh">PTB，原论文</span></th></tr>
+<tr><td><span class="lang-en">dense</span><span class="lang-zh">稠密</span></td><td class="num">7.35</td><td class="num">7.34</td><td class="num">8.42</td><td class="num">8.35</td></tr>
 <tr class="band"><td colspan="5">bf16</td></tr>
 <tr><td>1.25&times;</td><td class="num">11.75</td><td class="num">11.75</td><td class="num">12.26</td><td class="num">12.27</td></tr>
 <tr><td>1.43&times;</td><td class="num">15.19</td><td class="num">15.20</td><td class="num">17.61</td><td class="num">17.62</td></tr>
@@ -1085,227 +1218,304 @@
 <tr><td>7&times;</td><td class="num">33.28</td><td class="num">33.90</td><td class="num">41.09</td><td class="num">43.14</td></tr>
 </table></div>
 
-<h3 id="appD">D. Error feedback details</h3>
-<h3>D.1 Setting</h3>
-<p>Rounding to nearest left CommonRail tied with GPTQ W3 at 5&times; on R1-7B and Llama (appendix E.2). One difference between the two is the rounding. CommonRail rounds every coefficient and every writer weight to nearest. GPTQ rounds one input row at a time and pushes each row&rsquo;s error onto the rows it has not rounded yet. This section adds that feedback to CommonRail. It ran on December 11, on the machine of the reasoning-model evaluation.</p>
-<ul>
+<h3 id="appD"><span class="lang-en">D. Error feedback details</span><span class="lang-zh">D. 误差反馈细节</span></h3>
+<h3><span class="lang-en">D.1 Setting</span><span class="lang-zh">D.1 实验设定</span></h3>
+<p class="lang-en">Rounding to nearest left CommonRail tied with GPTQ W3 at 5&times; on R1-7B and Llama (appendix E.2). One difference between the two is the rounding. CommonRail rounds every coefficient and every writer weight to nearest. GPTQ rounds one input row at a time and pushes each row&rsquo;s error onto the rows it has not rounded yet. This section adds that feedback to CommonRail. It ran on December 11, on the machine of the reasoning-model evaluation.</p>
+<p class="lang-zh">仅做最近舍入时，CommonRail 在 R1-7B 与 Llama 的 5&times; 挡位上与 GPTQ W3 打成平手（附录 E.2）。两者差异之一在于舍入方式：CommonRail 对每个系数与写入端权重直接做最近舍入，而 GPTQ 逐输入行舍入并将每行误差推向尚未舍入的行。本节将这种误差反馈加入 CommonRail。实验于 12 月 11 日在推理评测同款机器上完成。</p>
+<ul class="lang-en">
   <li><strong>What is fixed.</strong> The basis, the kept-out channels and the bit layout are the ones from appendix E.2, so every model has exactly the size it had there. Calibration (the same Pile set) and the software are also the same. Rerunning the nine CommonRail models of appendix E.2 on this setup gave bit-identical perplexities, so the AWQ and GPTQ numbers of appendix E.2 carry over.</li>
   <li><strong>What changes.</strong> Only how each weight is rounded.</li>
   <li><strong>How we compared.</strong> 16 feedback variants and four bit splits, by WikiText-2 perplexity only. Reasoning, which needs three samples per question, runs only on the final version.</li>
 </ul>
+<ul class="lang-zh">
+  <li><strong>固定不变的部分。</strong>共享基底、单独保留通道与位宽方案全部沿用附录 E.2，因此每个模型的体积与此前完全一致；校准集（同一套 Pile 数据）与软件环境亦相同。在此环境下重跑附录 E.2 的 9 个 CommonRail 模型得到了逐比特完全一致的困惑度，因此附录 E.2 的 AWQ 与 GPTQ 数值可直接沿用。</li>
+  <li><strong>变化的部分。</strong>仅改变每个权重的舍入方式。</li>
+  <li><strong>比较方式。</strong>16 种误差反馈变体与 4 种位宽切分，仅以 WikiText-2 困惑度筛选。需要每题 3 次采样的推理评测仅在最终版上运行。</li>
+</ul>
 
-<p>A two-input case shows why this helps. If $x_2 = x_1$ always, the output depends only on $w_1 + w_2$. Rounding $w_1$ up by 0.3 is undone exactly by moving $w_2$ down by 0.3. Rounding to nearest cannot see this. We expected the writers to gain most, because their inputs are not whitened and stay correlated.</p>
-<p><strong>Order.</strong> We tried three orders: the natural order of the inputs; act-order, which goes by decreasing $H_{ii}$ and is what the GPTQ baseline uses; and fewest bits first, which rounds the dropped rows first so that the most precise rows absorb the error last. Readers use fewest bits first.</p>
+<p class="lang-en">A two-input case shows why this helps. If $x_2 = x_1$ always, the output depends only on $w_1 + w_2$. Rounding $w_1$ up by 0.3 is undone exactly by moving $w_2$ down by 0.3. Rounding to nearest cannot see this. We expected the writers to gain most, because their inputs are not whitened and stay correlated.</p>
+<p class="lang-zh">一个双输入例子能直观说明为何有效：若恒有 $x_2 = x_1$，则输出只取决于 $w_1 + w_2$。把 $w_1$ 向上舍入 0.3 带来的误差，只要把 $w_2$ 向下调整 0.3 即可精确抵消；最近舍入看不到这种相关性。我们预期写入端收益最大，因为其输入未经白化，相关性较强。</p>
+<p class="lang-en"><strong>Order.</strong> We tried three orders: the natural order of the inputs; act-order, which goes by decreasing $H_{ii}$ and is what the GPTQ baseline uses; and fewest bits first, which rounds the dropped rows first so that the most precise rows absorb the error last. Readers use fewest bits first.</p>
+<p class="lang-zh"><strong>舍入顺序。</strong>我们测试了三种顺序：输入的自然序；按 $H_{ii}$ 降序排列的激活序（act-order，即 GPTQ 基线所用）；以及低位宽优先（先舍入被丢弃的 0-bit 行，让最高精度行留在最后吸收误差）。读取端采用低位宽优先。</p>
 
-<h3>D.2 Perplexity of every variant</h3>
-<p>Within each size, every CommonRail row has the same bits. The rows differ only in where feedback is used.</p>
+<h3><span class="lang-en">D.2 Perplexity of every variant</span><span class="lang-zh">D.2 各误差反馈变体的困惑度</span></h3>
+<p class="lang-en">Within each size, every CommonRail row has the same bits. The rows differ only in where feedback is used.</p>
+<p class="lang-zh">同一压缩挡位内，每一行 CommonRail 的比特分配完全相同，区别仅在于哪些模块启用了误差反馈。</p>
 <div class="table-wrap"><table>
-<tr><th>method</th><th class="num">R1-1.5B</th><th class="num">R1-7B</th><th class="num">Llama-8B</th><th class="num">R1-32B</th></tr>
-<tr><td>dense</td><td class="num">41.34</td><td class="num">25.47</td><td class="num">7.23</td><td class="num dim">not run</td></tr>
+<tr><th><span class="lang-en">method</span><span class="lang-zh">方法</span></th><th class="num">R1-1.5B</th><th class="num">R1-7B</th><th class="num">Llama-8B</th><th class="num">R1-32B</th></tr>
+<tr><td><span class="lang-en">dense</span><span class="lang-zh">稠密</span></td><td class="num">41.34</td><td class="num">25.47</td><td class="num">7.23</td><td class="num dim"><span class="lang-en">not run</span><span class="lang-zh">未运行</span></td></tr>
 <tr class="band"><td colspan="5">3.85&times;</td></tr>
-<tr><td>AWQ W4g128</td><td class="num">48.31</td><td class="num">27.50</td><td class="num best">7.56</td><td class="num dim">not run</td></tr>
-<tr><td>GPTQ W4g128</td><td class="num">46.43</td><td class="num">27.05</td><td class="num best">7.56</td><td class="num dim">not run</td></tr>
-<tr><td>CommonRail, rounding to nearest (appendix E.2)</td><td class="num">45.49</td><td class="num">26.80</td><td class="num">7.62</td><td class="num dim">not run</td></tr>
-<tr><td>feedback on writers</td><td class="num">43.28</td><td class="num">26.54</td><td class="num">7.59</td><td class="num dim">not run</td></tr>
-<tr><td><strong>feedback on writers and MLP readers (final)</strong></td><td class="num best">43.00</td><td class="num best">26.17</td><td class="num">7.58</td><td class="num dim">not run</td></tr>
-<tr><td>feedback on writers and all readers</td><td class="num">45.20</td><td class="num">26.21</td><td class="num">7.57</td><td class="num dim">not run</td></tr>
-<tr class="band"><td colspan="5">5&times; (CommonRail 5.00&times;, AWQ and GPTQ W3g128 5.08&times;)</td></tr>
-<tr><td>AWQ W3g128</td><td class="num">78.37</td><td class="num">35.70</td><td class="num">9.14</td><td class="num dim">not run</td></tr>
-<tr><td>GPTQ W3g128</td><td class="num">61.19</td><td class="num">32.72</td><td class="num">8.88</td><td class="num dim">not run</td></tr>
-<tr><td>CommonRail, rounding to nearest (appendix E.2)</td><td class="num">54.58</td><td class="num">32.94</td><td class="num">8.83</td><td class="num dim">not run</td></tr>
-<tr><td>feedback on writers</td><td class="num">48.93</td><td class="num">29.90</td><td class="num">8.75</td><td class="num dim">not run</td></tr>
-<tr><td><strong>feedback on writers and MLP readers (final)</strong></td><td class="num best">47.71</td><td class="num">29.09</td><td class="num best">8.67</td><td class="num dim">not run</td></tr>
-<tr><td>feedback on writers and all readers</td><td class="num">55.99</td><td class="num best">28.98</td><td class="num">8.68</td><td class="num dim">not run</td></tr>
-<tr class="band"><td colspan="5">6&times; (no AWQ or GPTQ setting)</td></tr>
-<tr><td>CommonRail, rounding to nearest (appendix E.2)</td><td class="num">105.25</td><td class="num">46.59</td><td class="num">11.41</td><td class="num dim">not run</td></tr>
-<tr><td>feedback on writers</td><td class="num">92.63</td><td class="num">38.46</td><td class="num">11.58</td><td class="num dim">not run</td></tr>
-<tr><td><strong>feedback on writers and MLP readers (final)</strong></td><td class="num">71.76</td><td class="num">35.59</td><td class="num">11.43</td><td class="num dim">not run</td></tr>
-<tr><td>feedback on writers and all readers</td><td class="num best">71.48</td><td class="num best">35.32</td><td class="num best">11.18</td><td class="num dim">not run</td></tr>
+<tr><td>AWQ W4g128</td><td class="num">48.31</td><td class="num">27.50</td><td class="num best">7.56</td><td class="num dim"><span class="lang-en">not run</span><span class="lang-zh">未运行</span></td></tr>
+<tr><td>GPTQ W4g128</td><td class="num">46.43</td><td class="num">27.05</td><td class="num best">7.56</td><td class="num dim"><span class="lang-en">not run</span><span class="lang-zh">未运行</span></td></tr>
+<tr><td><span class="lang-en">CommonRail, rounding to nearest (appendix E.2)</span><span class="lang-zh">CommonRail，最近舍入（附录 E.2）</span></td><td class="num">45.49</td><td class="num">26.80</td><td class="num">7.62</td><td class="num dim"><span class="lang-en">not run</span><span class="lang-zh">未运行</span></td></tr>
+<tr><td><span class="lang-en">feedback on writers</span><span class="lang-zh">仅写入端误差反馈</span></td><td class="num">43.28</td><td class="num">26.54</td><td class="num">7.59</td><td class="num dim"><span class="lang-en">not run</span><span class="lang-zh">未运行</span></td></tr>
+<tr><td><strong><span class="lang-en">feedback on writers and MLP readers (final)</span><span class="lang-zh">写入端 + MLP 读取端误差反馈（最终版）</span></strong></td><td class="num best">43.00</td><td class="num best">26.17</td><td class="num">7.58</td><td class="num dim"><span class="lang-en">not run</span><span class="lang-zh">未运行</span></td></tr>
+<tr><td><span class="lang-en">feedback on writers and all readers</span><span class="lang-zh">写入端 + 全部读取端误差反馈</span></td><td class="num">45.20</td><td class="num">26.21</td><td class="num">7.57</td><td class="num dim"><span class="lang-en">not run</span><span class="lang-zh">未运行</span></td></tr>
+<tr class="band"><td colspan="5"><span class="lang-en">5&times; (CommonRail 5.00&times;, AWQ and GPTQ W3g128 5.08&times;)</span><span class="lang-zh">5&times;（CommonRail 5.00&times;，AWQ 与 GPTQ W3g128 为 5.08&times;）</span></td></tr>
+<tr><td>AWQ W3g128</td><td class="num">78.37</td><td class="num">35.70</td><td class="num">9.14</td><td class="num dim"><span class="lang-en">not run</span><span class="lang-zh">未运行</span></td></tr>
+<tr><td>GPTQ W3g128</td><td class="num">61.19</td><td class="num">32.72</td><td class="num">8.88</td><td class="num dim"><span class="lang-en">not run</span><span class="lang-zh">未运行</span></td></tr>
+<tr><td><span class="lang-en">CommonRail, rounding to nearest (appendix E.2)</span><span class="lang-zh">CommonRail，最近舍入（附录 E.2）</span></td><td class="num">54.58</td><td class="num">32.94</td><td class="num">8.83</td><td class="num dim"><span class="lang-en">not run</span><span class="lang-zh">未运行</span></td></tr>
+<tr><td><span class="lang-en">feedback on writers</span><span class="lang-zh">仅写入端误差反馈</span></td><td class="num">48.93</td><td class="num">29.90</td><td class="num">8.75</td><td class="num dim"><span class="lang-en">not run</span><span class="lang-zh">未运行</span></td></tr>
+<tr><td><strong><span class="lang-en">feedback on writers and MLP readers (final)</span><span class="lang-zh">写入端 + MLP 读取端误差反馈（最终版）</span></strong></td><td class="num best">47.71</td><td class="num">29.09</td><td class="num best">8.67</td><td class="num dim"><span class="lang-en">not run</span><span class="lang-zh">未运行</span></td></tr>
+<tr><td><span class="lang-en">feedback on writers and all readers</span><span class="lang-zh">写入端 + 全部读取端误差反馈</span></td><td class="num">55.99</td><td class="num best">28.98</td><td class="num">8.68</td><td class="num dim"><span class="lang-en">not run</span><span class="lang-zh">未运行</span></td></tr>
+<tr class="band"><td colspan="5"><span class="lang-en">6&times; (no AWQ or GPTQ setting)</span><span class="lang-zh">6&times;（AWQ 与 GPTQ 均无此挡位）</span></td></tr>
+<tr><td><span class="lang-en">CommonRail, rounding to nearest (appendix E.2)</span><span class="lang-zh">CommonRail，最近舍入（附录 E.2）</span></td><td class="num">105.25</td><td class="num">46.59</td><td class="num">11.41</td><td class="num dim"><span class="lang-en">not run</span><span class="lang-zh">未运行</span></td></tr>
+<tr><td><span class="lang-en">feedback on writers</span><span class="lang-zh">仅写入端误差反馈</span></td><td class="num">92.63</td><td class="num">38.46</td><td class="num">11.58</td><td class="num dim"><span class="lang-en">not run</span><span class="lang-zh">未运行</span></td></tr>
+<tr><td><strong><span class="lang-en">feedback on writers and MLP readers (final)</span><span class="lang-zh">写入端 + MLP 读取端误差反馈（最终版）</span></strong></td><td class="num">71.76</td><td class="num">35.59</td><td class="num">11.43</td><td class="num dim"><span class="lang-en">not run</span><span class="lang-zh">未运行</span></td></tr>
+<tr><td><span class="lang-en">feedback on writers and all readers</span><span class="lang-zh">写入端 + 全部读取端误差反馈</span></td><td class="num best">71.48</td><td class="num best">35.32</td><td class="num best">11.18</td><td class="num dim"><span class="lang-en">not run</span><span class="lang-zh">未运行</span></td></tr>
 </table></div>
-<p class="tabnote">WikiText-2 perplexity at 2048 tokens. Writers use the natural order, and every feedback row uses damping 0.01. &ldquo;All readers&rdquo; adds q, k and v to the MLP readers gate and up. Bold is the best in each size group. R1-Distill-Qwen-32B is not run yet.</p>
-<p>Writer feedback helps at every point except Llama at 6&times; (11.41 to 11.58). At 5&times; it cuts the writers&rsquo; output error on the calibration set by 2.8&ndash;4.2&times; for o and 1.8&ndash;2.6&times; for down. Feedback on the MLP readers then helps at every point. On the R1 models the writers give the larger share, as expected. At 5&times;, writer feedback takes R1-1.5B from 54.58 to 48.93 and R1-7B from 32.94 to 29.90, and the MLP readers add another 1.22 and 0.81. On Llama the two shares are equal (0.08 each).</p>
-<p>With both, CommonRail is ahead of GPTQ at both of GPTQ&rsquo;s sizes on the two R1 models. On Llama it is ahead at 5&times; and 0.02 behind at 3.85&times; (7.58 against 7.56). GPTQ W3 stores 1.6% fewer bytes than our 5&times; point (5.08&times; against 5.00&times;), which favours CommonRail. By the slope of CommonRail&rsquo;s own curve between 4&times; and 6&times;, those bytes are worth about 0.15 on Llama, 0.4 on R1-7B and 1.2 on R1-1.5B, against leads of 0.21, 3.6 and 13.5. So CommonRail stays ahead on all three, narrowly on Llama.</p>
-<p>Feedback on the attention readers is mixed. At 3.85&times; and 5&times; it barely moves R1-7B and Llama (29.09 to 28.98, 8.67 to 8.68 at 5&times;) and hurts R1-1.5B badly (47.71 to 55.99). At 6&times; it is slightly better on all three (71.76 to 71.48, 35.59 to 35.32, 11.43 to 11.18), by under 1% on the R1 models. Perplexity is deterministic, but on R1-1.5B it moves by about 1% under tiny changes in the bit layout or the clipping: the same configuration run with older library versions on another machine came out 0.7&ndash;0.8 apart. We do not count differences below 1% on R1-1.5B.</p>
-<p>From here on, the final version uses feedback on the writers (natural order) and on the MLP readers (fewest bits first), with damping 0.01 and the bits of appendix E.2. Over the three sizes and three models, its perplexity is 10.7% below rounding to nearest (geometric mean). The next two are the same recipe with bits chosen by conditional energy (9.0%, below) and feedback on all readers (8.9%).</p>
+<p class="tabnote lang-en">WikiText-2 perplexity at 2048 tokens. Writers use the natural order, and every feedback row uses damping 0.01. &ldquo;All readers&rdquo; adds q, k and v to the MLP readers gate and up. Bold is the best in each size group. R1-Distill-Qwen-32B is not run yet.</p>
+<p class="tabnote lang-zh">2048 长度的 WikiText-2 困惑度。写入端采用自然序，所有反馈行均采用 0.01 阻尼。“全部读取端”指在 MLP 读取端（gate、up）之外再加入 q、k、v。加粗表示同压缩挡位最优。R1-Distill-Qwen-32B 尚未运行。</p>
+<p class="lang-en">Writer feedback helps at every point except Llama at 6&times; (11.41 to 11.58). At 5&times; it cuts the writers&rsquo; output error on the calibration set by 2.8&ndash;4.2&times; for o and 1.8&ndash;2.6&times; for down. Feedback on the MLP readers then helps at every point. On the R1 models the writers give the larger share, as expected. At 5&times;, writer feedback takes R1-1.5B from 54.58 to 48.93 and R1-7B from 32.94 to 29.90, and the MLP readers add another 1.22 and 0.81. On Llama the two shares are equal (0.08 each).</p>
+<p class="lang-zh">除 Llama 的 6&times;（11.41 变为 11.58）外，写入端误差反馈在每个点上都有收益。5&times; 下它把校准集上 o 的输出误差压低了 2.8&ndash;4.2&times;，把 down 压低了 1.8&ndash;2.6&times;。随后加入 MLP 读取端反馈在所有点上进一步改善。如预期所示，R1 模型上写入端贡献了大头：5&times; 下写入端反馈将 R1-1.5B 从 54.58 降至 48.93、将 R1-7B 从 32.94 降至 29.90，MLP 读取端再分别改善 1.22 和 0.81；在 Llama 上两部分贡献相等（各 0.08）。</p>
+<p class="lang-en">With both, CommonRail is ahead of GPTQ at both of GPTQ&rsquo;s sizes on the two R1 models. On Llama it is ahead at 5&times; and 0.02 behind at 3.85&times; (7.58 against 7.56). GPTQ W3 stores 1.6% fewer bytes than our 5&times; point (5.08&times; against 5.00&times;), which favours CommonRail. By the slope of CommonRail&rsquo;s own curve between 4&times; and 6&times;, those bytes are worth about 0.15 on Llama, 0.4 on R1-7B and 1.2 on R1-1.5B, against leads of 0.21, 3.6 and 13.5. So CommonRail stays ahead on all three, narrowly on Llama.</p>
+<p class="lang-zh">两者结合后，CommonRail 在两个 R1 模型的两个挡位上都领先 GPTQ；在 Llama 上 5&times; 领先，3.85&times; 落后 0.02（7.58 对 7.56）。GPTQ W3 比我们 5&times; 点位少存 1.6% 字节（5.08&times; 对 5.00&times;），这一点偏向 CommonRail。但按 CommonRail 自身在 4&times; 与 6&times; 之间的斜率估算，这 1.6% 字节在 Llama、R1-7B 与 R1-1.5B 上分别约值 0.15、0.4 与 1.2 困惑度，小于实际领先的 0.21、3.6 与 13.5。因此 CommonRail 在三个模型上依然全部领先，Llama 上为微弱领先。</p>
+<p class="lang-en">Feedback on the attention readers is mixed. At 3.85&times; and 5&times; it barely moves R1-7B and Llama (29.09 to 28.98, 8.67 to 8.68 at 5&times;) and hurts R1-1.5B badly (47.71 to 55.99). At 6&times; it is slightly better on all three (71.76 to 71.48, 35.59 to 35.32, 11.43 to 11.18), by under 1% on the R1 models. Perplexity is deterministic, but on R1-1.5B it moves by about 1% under tiny changes in the bit layout or the clipping: the same configuration run with older library versions on another machine came out 0.7&ndash;0.8 apart. We do not count differences below 1% on R1-1.5B.</p>
+<p class="lang-zh">在注意力读取端加误差反馈的效果喜忧参半：在 3.85&times; 与 5&times; 下，对 R1-7B 与 Llama 几乎无变化（5&times; 下 29.09 到 28.98、8.67 到 8.68），却严重拖累了 R1-1.5B（47.71 恶化至 55.99）；在 6&times; 下三个模型上都略好一点（71.76 到 71.48、35.59 到 35.32、11.43 到 11.18），但在 R1 模型上幅度不足 1%。虽然困惑度本身是确定的，但 R1-1.5B 对位宽方案或截断阈值的微小扰动会出现约 1% 的波动：同一配置在另一台机器用较旧版本依赖库运行就相差了 0.7&ndash;0.8。因此我们不把 R1-1.5B 上小于 1% 的差异视作有效变化。</p>
+<p class="lang-en">From here on, the final version uses feedback on the writers (natural order) and on the MLP readers (fewest bits first), with damping 0.01 and the bits of appendix E.2. Over the three sizes and three models, its perplexity is 10.7% below rounding to nearest (geometric mean). The next two are the same recipe with bits chosen by conditional energy (9.0%, below) and feedback on all readers (8.9%).</p>
+<p class="lang-zh">自此定型最终版本：写入端（自然序）+ MLP 读取端（低位宽优先）误差反馈，阻尼 0.01，沿用附录 E.2 的位宽方案。横跨三个压缩比与三个模型，其困惑度相比最近舍入下降了 10.7%（几何平均）；紧随其后的两个变体是按条件能量选位宽（9.0%，见下）和全部读取端误差反馈（8.9%）。</p>
 
-<h3>D.3 What did not help</h3>
-<p>Numbers are at 5&times;, where the variants differ most, unless stated otherwise.</p>
-<ul>
+<h3><span class="lang-en">D.3 What did not help</span><span class="lang-zh">D.3 无效或反向的改动</span></h3>
+<p class="lang-en">Numbers are at 5&times;, where the variants differ most, unless stated otherwise.</p>
+<p class="lang-zh">除非另有说明，以下数据均取自各变体差异最明显的 5&times; 挡位。</p>
+<ul class="lang-en">
   <li><strong>Act-order.</strong> It is never better than the natural order on the writers and is the worst order on R1-1.5B (51.61 against 48.93). Water-filling gives the lowest-energy rows 0 bits, and act-order puts exactly those rows last. Nothing is left to absorb their error, and the error pushed onto them is thrown away.</li>
   <li><strong>More damping.</strong> Raising $\lambda$ from 0.01 to 0.1 makes the natural order worse on both R1 models (48.93 to 49.82, 29.90 to 30.20). Llama is flat (8.75).</li>
   <li><strong>Bits chosen by conditional energy.</strong> Water-filling weighs each writer input by its energy $H_{ii}$. With feedback, what rounding a row actually costs depends on $1/U_{ii}^2$, the energy of input $i$ that the inputs rounded after it cannot reproduce. Allocating bits by $1/U_{ii}^2$ helps at 5&times; (R1-1.5B 47.71 to 46.31, R1-7B 29.09 to 29.03, Llama 8.67 to 8.61) and changes little at 3.85&times; (0.6% or less). It hurts both R1 models at 6&times; (71.76 to 87.11, 35.59 to 36.51). It leans harder on correlations estimated from the calibration set, and that gets riskier as the bits run out. The final version does not use it.</li>
   <li><strong>Moving bits between readers and writers.</strong> With writer feedback and the total fixed, giving the writers 0.5 or 1 bit more or fewer than the readers is worse on all three models:</li>
 </ul>
+<ul class="lang-zh">
+  <li><strong>激活序（Act-order）。</strong>在写入端上从未优于自然序，且在 R1-1.5B 上是所有顺序中最差的（51.61 对 48.93）。注水法会给能量最低的行分配 0 bit，而激活序恰好把这些行排在最后：既没有后续行来吸收它们的误差，前面推到它们身上的误差也会被一并丢弃。</li>
+  <li><strong>增大阻尼。</strong>将 $\lambda$ 从 0.01 提高到 0.1 会让两个 R1 模型上的自然序变差（48.93 升至 49.82，29.90 升至 30.20）；Llama 持平（8.75）。</li>
+  <li><strong>按条件能量选位宽。</strong>注水法按能量 $H_{ii}$ 给每个写入端输入加权；启用误差反馈后，舍入一行的真实代价取决于 $1/U_{ii}^2$（即后续尚未舍入的输入无法复现的那部分输入 $i$ 能量）。改按 $1/U_{ii}^2$ 分配位宽在 5&times; 下有帮助（R1-1.5B 47.71 到 46.31、R1-7B 29.09 到 29.03、Llama 8.67 到 8.61），3.85&times; 下几乎无变化（0.6% 以内），但在 6&times; 下伤害了两个 R1 模型（71.76 升至 87.11，35.59 升至 36.51）。它更重度依赖校准集估计出的相关性，比特吃紧时风险更大，因此最终版不采用。</li>
+  <li><strong>在读写两端之间挪移比特。</strong>在仅写入端反馈、总预算固定下，给写入端比读取端多或少 0.5 或 1 bit 在三个模型上全部变差：</li>
+</ul>
 <div class="table-wrap"><table>
-<tr><th>writer bits $T_w$</th><th class="num">2.2</th><th class="num">2.7</th><th class="num">3.2 (equal)</th><th class="num">3.7</th><th class="num">4.2</th></tr>
+<tr><th><span class="lang-en">writer bits $T_w$</span><span class="lang-zh">写入端位宽 $T_w$</span></th><th class="num">2.2</th><th class="num">2.7</th><th class="num"><span class="lang-en">3.2 (equal)</span><span class="lang-zh">3.2（相等）</span></th><th class="num">3.7</th><th class="num">4.2</th></tr>
 <tr><td>R1-1.5B</td><td class="num">64.90</td><td class="num">52.65</td><td class="num best">48.93</td><td class="num">55.65</td><td class="num">72.54</td></tr>
 <tr><td>R1-7B</td><td class="num">34.39</td><td class="num">30.91</td><td class="num best">29.90</td><td class="num">30.84</td><td class="num">32.42</td></tr>
 <tr><td>Llama-8B</td><td class="num">10.32</td><td class="num">9.18</td><td class="num best">8.75</td><td class="num">8.91</td><td class="num">9.32</td></tr>
 </table></div>
-<p class="tabnote">WikiText-2 perplexity at 5.00&times;, with feedback on the writers only. The readers get whatever bits are left, so every row has the same size.</p>
+<p class="tabnote lang-en">WikiText-2 perplexity at 5.00&times;, with feedback on the writers only. The readers get whatever bits are left, so every row has the same size.</p>
+<p class="tabnote lang-zh">5.00&times; 压缩、仅写入端误差反馈时的 WikiText-2 困惑度。剩余比特全部分配给读取端，因此各列总体积完全相同。</p>
 
-<h3>D.4 Lower calibration error, higher perplexity</h3>
-<p>This is the most surprising result of the round. On R1-1.5B at 5&times;, the variants that fit the calibration set best are not the ones with the lowest perplexity.</p>
+<h3><span class="lang-en">D.4 Lower calibration error, higher perplexity</span><span class="lang-zh">D.4 校准误差更低，困惑度反而更高</span></h3>
+<p class="lang-en">This is the most surprising result of the round. On R1-1.5B at 5&times;, the variants that fit the calibration set best are not the ones with the lowest perplexity.</p>
+<p class="lang-zh">这是本轮最出人意料的现象：在 R1-1.5B 的 5&times; 下，对校准集拟合最好的变体并不是困惑度最低的变体。</p>
 <div class="table-wrap"><table>
-<tr><th>rounding</th><th class="num">calibration output error</th><th class="num">perplexity</th></tr>
-<tr class="band"><td colspan="3">readers, all sites (writers: feedback, natural order)</td></tr>
-<tr><td>to nearest</td><td class="num">6.98e-3</td><td class="num best">48.93</td></tr>
-<tr><td>feedback, damping 1.0</td><td class="num">5.67e-3</td><td class="num">49.81</td></tr>
-<tr><td>feedback, damping 0.1</td><td class="num">5.01e-3</td><td class="num">51.05</td></tr>
-<tr><td>feedback, damping 0.01</td><td class="num">4.61e-3</td><td class="num">55.99</td></tr>
-<tr class="band"><td colspan="3">writer o (readers rounded to nearest)</td></tr>
-<tr><td>feedback, act-order</td><td class="num">8.94e-3</td><td class="num">51.61</td></tr>
-<tr><td>feedback, natural order</td><td class="num">8.39e-3</td><td class="num best">48.93</td></tr>
-<tr><td>feedback, fewest bits first</td><td class="num">7.20e-3</td><td class="num">51.05</td></tr>
+<tr><th><span class="lang-en">rounding</span><span class="lang-zh">舍入方式</span></th><th class="num"><span class="lang-en">calibration output error</span><span class="lang-zh">校准集输出误差</span></th><th class="num"><span class="lang-en">perplexity</span><span class="lang-zh">困惑度</span></th></tr>
+<tr class="band"><td colspan="3"><span class="lang-en">readers, all sites (writers: feedback, natural order)</span><span class="lang-zh">读取端全部位点（写入端固定为自然序反馈）</span></td></tr>
+<tr><td><span class="lang-en">to nearest</span><span class="lang-zh">最近舍入</span></td><td class="num">6.98e-3</td><td class="num best">48.93</td></tr>
+<tr><td><span class="lang-en">feedback, damping 1.0</span><span class="lang-zh">误差反馈，阻尼 1.0</span></td><td class="num">5.67e-3</td><td class="num">49.81</td></tr>
+<tr><td><span class="lang-en">feedback, damping 0.1</span><span class="lang-zh">误差反馈，阻尼 0.1</span></td><td class="num">5.01e-3</td><td class="num">51.05</td></tr>
+<tr><td><span class="lang-en">feedback, damping 0.01</span><span class="lang-zh">误差反馈，阻尼 0.01</span></td><td class="num">4.61e-3</td><td class="num">55.99</td></tr>
+<tr class="band"><td colspan="3"><span class="lang-en">writer o (readers rounded to nearest)</span><span class="lang-zh">写入端 o（读取端固定为最近舍入）</span></td></tr>
+<tr><td><span class="lang-en">feedback, act-order</span><span class="lang-zh">误差反馈，激活序</span></td><td class="num">8.94e-3</td><td class="num">51.61</td></tr>
+<tr><td><span class="lang-en">feedback, natural order</span><span class="lang-zh">误差反馈，自然序</span></td><td class="num">8.39e-3</td><td class="num best">48.93</td></tr>
+<tr><td><span class="lang-en">feedback, fewest bits first</span><span class="lang-zh">误差反馈，低位宽优先</span></td><td class="num">7.20e-3</td><td class="num">51.05</td></tr>
 </table></div>
-<p class="tabnote">Calibration output error: squared output error on the calibration set divided by the output energy. For the writers the column shows o; down follows the same order (4.75e-3, 4.43e-3, 4.17e-3). With rounding to nearest, the writer o error is 2.33e-2.</p>
-<p>The harder the readers are fitted, the worse the perplexity. On the writers, fewest bits first gives the lowest error but not the lowest perplexity. On R1-7B the readers go the other way: damping 0.01, 0.1 and 1.0 give 28.98, 29.50 and 29.85. On the writers, fewest bits first still loses to the natural order on R1-7B (30.07 against 29.90) but wins on Llama (8.70 against 8.75). So either R1-1.5B overfits the Pile calibration set, or output error is the wrong target, at least for q and k, whose errors pass through a softmax. We cannot tell these apart yet.</p>
+<p class="tabnote lang-en">Calibration output error: squared output error on the calibration set divided by the output energy. For the writers the column shows o; down follows the same order (4.75e-3, 4.43e-3, 4.17e-3). With rounding to nearest, the writer o error is 2.33e-2.</p>
+<p class="tabnote lang-zh">校准集输出误差：校准集上输出平方误差除以输出能量。写入端列展示的是 o；down 的排序完全相同（4.75e-3、4.43e-3、4.17e-3）。采用最近舍入时，写入端 o 的误差为 2.33e-2。</p>
+<p class="lang-en">The harder the readers are fitted, the worse the perplexity. On the writers, fewest bits first gives the lowest error but not the lowest perplexity. On R1-7B the readers go the other way: damping 0.01, 0.1 and 1.0 give 28.98, 29.50 and 29.85. On the writers, fewest bits first still loses to the natural order on R1-7B (30.07 against 29.90) but wins on Llama (8.70 against 8.75). So either R1-1.5B overfits the Pile calibration set, or output error is the wrong target, at least for q and k, whose errors pass through a softmax. We cannot tell these apart yet.</p>
+<p class="lang-zh">读取端拟合得越紧，困惑度反而越差；在写入端上，低位宽优先虽然误差最低，困惑度却不是最低。而在 R1-7B 上读取端趋势正好相反：阻尼 0.01、0.1、1.0 对应 28.98、29.50 与 29.85；写入端上低位宽优先在 R1-7B 仍输给自然序（30.07 对 29.90），但在 Llama 上反超（8.70 对 8.75）。因此要么是 R1-1.5B 过拟合了 Pile 校准集，要么是输出误差本身就是不恰当的优化目标——至少对误差还要经过 softmax 的 q 和 k 而言如此。我们目前还无法区分这两种原因。</p>
 
-<h3>D.5 Beyond 6&times;</h3>
-<p>The same final recipe, applied to the whole CommonRail sweep of appendix E:</p>
+<h3><span class="lang-en">D.5 Beyond 6&times;</span><span class="lang-zh">D.5 6&times; 以上的扫频结果</span></h3>
+<p class="lang-en">The same final recipe, applied to the whole CommonRail sweep of appendix E:</p>
+<p class="lang-zh">将同一最终方案应用于附录 E 的全档位扫频：</p>
 <div class="table-wrap"><table>
-<tr><th>rounding</th><th class="num">3.85&times;</th><th class="num">4&times;</th><th class="num">5&times;</th><th class="num">6&times;</th><th class="num">7&times;</th><th class="num">8&times;</th><th class="num">10&times;</th></tr>
+<tr><th><span class="lang-en">rounding</span><span class="lang-zh">舍入方式</span></th><th class="num">3.85&times;</th><th class="num">4&times;</th><th class="num">5&times;</th><th class="num">6&times;</th><th class="num">7&times;</th><th class="num">8&times;</th><th class="num">10&times;</th></tr>
 <tr class="band"><td colspan="8">R1-Distill-Qwen-1.5B</td></tr>
-<tr><td>to nearest</td><td class="num">45.49</td><td class="num">47.73</td><td class="num">54.58</td><td class="num">105.2</td><td class="num">299.3</td><td class="num">1050.8</td><td class="num">13440.7</td></tr>
-<tr><td>feedback (final)</td><td class="num best">43.00</td><td class="num best">42.65</td><td class="num best">47.71</td><td class="num best">71.76</td><td class="num best">129.8</td><td class="num best">326.6</td><td class="num best">1788.1</td></tr>
+<tr><td><span class="lang-en">to nearest</span><span class="lang-zh">最近舍入</span></td><td class="num">45.49</td><td class="num">47.73</td><td class="num">54.58</td><td class="num">105.2</td><td class="num">299.3</td><td class="num">1050.8</td><td class="num">13440.7</td></tr>
+<tr><td><span class="lang-en">feedback (final)</span><span class="lang-zh">误差反馈（最终版）</span></td><td class="num best">43.00</td><td class="num best">42.65</td><td class="num best">47.71</td><td class="num best">71.76</td><td class="num best">129.8</td><td class="num best">326.6</td><td class="num best">1788.1</td></tr>
 <tr class="band"><td colspan="8">R1-Distill-Qwen-7B</td></tr>
-<tr><td>to nearest</td><td class="num">26.80</td><td class="num">27.30</td><td class="num">32.94</td><td class="num">46.59</td><td class="num">71.89</td><td class="num">133.3</td><td class="num">882.8</td></tr>
-<tr><td>feedback (final)</td><td class="num best">26.17</td><td class="num best">26.40</td><td class="num best">29.09</td><td class="num best">35.59</td><td class="num best">51.25</td><td class="num best">80.63</td><td class="num best">297.8</td></tr>
+<tr><td><span class="lang-en">to nearest</span><span class="lang-zh">最近舍入</span></td><td class="num">26.80</td><td class="num">27.30</td><td class="num">32.94</td><td class="num">46.59</td><td class="num">71.89</td><td class="num">133.3</td><td class="num">882.8</td></tr>
+<tr><td><span class="lang-en">feedback (final)</span><span class="lang-zh">误差反馈（最终版）</span></td><td class="num best">26.17</td><td class="num best">26.40</td><td class="num best">29.09</td><td class="num best">35.59</td><td class="num best">51.25</td><td class="num best">80.63</td><td class="num best">297.8</td></tr>
 <tr class="band"><td colspan="8">Llama-3.1-8B-Instruct</td></tr>
-<tr><td>to nearest</td><td class="num">7.62</td><td class="num">7.74</td><td class="num">8.83</td><td class="num best">11.41</td><td class="num">20.62</td><td class="num">45.60</td><td class="num">616.5</td></tr>
-<tr><td>feedback (final)</td><td class="num best">7.58</td><td class="num best">7.67</td><td class="num best">8.67</td><td class="num">11.43</td><td class="num best">19.53</td><td class="num best">41.63</td><td class="num best">255.8</td></tr>
+<tr><td><span class="lang-en">to nearest</span><span class="lang-zh">最近舍入</span></td><td class="num">7.62</td><td class="num">7.74</td><td class="num">8.83</td><td class="num best">11.41</td><td class="num">20.62</td><td class="num">45.60</td><td class="num">616.5</td></tr>
+<tr><td><span class="lang-en">feedback (final)</span><span class="lang-zh">误差反馈（最终版）</span></td><td class="num best">7.58</td><td class="num best">7.67</td><td class="num best">8.67</td><td class="num">11.43</td><td class="num best">19.53</td><td class="num best">41.63</td><td class="num best">255.8</td></tr>
 <tr class="band"><td colspan="8">R1-Distill-Qwen-32B</td></tr>
-<tr><td>to nearest</td><td class="num dim">not run</td><td class="num dim">not run</td><td class="num dim">not run</td><td class="num dim">not run</td><td class="num dim">not run</td><td class="num dim">not run</td><td class="num dim">not run</td></tr>
-<tr><td>feedback (final)</td><td class="num dim">not run</td><td class="num dim">not run</td><td class="num dim">not run</td><td class="num dim">not run</td><td class="num dim">not run</td><td class="num dim">not run</td><td class="num dim">not run</td></tr>
+<tr><td><span class="lang-en">to nearest</span><span class="lang-zh">最近舍入</span></td><td class="num dim"><span class="lang-en">not run</span><span class="lang-zh">未运行</span></td><td class="num dim"><span class="lang-en">not run</span><span class="lang-zh">未运行</span></td><td class="num dim"><span class="lang-en">not run</span><span class="lang-zh">未运行</span></td><td class="num dim"><span class="lang-en">not run</span><span class="lang-zh">未运行</span></td><td class="num dim"><span class="lang-en">not run</span><span class="lang-zh">未运行</span></td><td class="num dim"><span class="lang-en">not run</span><span class="lang-zh">未运行</span></td><td class="num dim"><span class="lang-en">not run</span><span class="lang-zh">未运行</span></td></tr>
+<tr><td><span class="lang-en">feedback (final)</span><span class="lang-zh">误差反馈（最终版）</span></td><td class="num dim"><span class="lang-en">not run</span><span class="lang-zh">未运行</span></td><td class="num dim"><span class="lang-en">not run</span><span class="lang-zh">未运行</span></td><td class="num dim"><span class="lang-en">not run</span><span class="lang-zh">未运行</span></td><td class="num dim"><span class="lang-en">not run</span><span class="lang-zh">未运行</span></td><td class="num dim"><span class="lang-en">not run</span><span class="lang-zh">未运行</span></td><td class="num dim"><span class="lang-en">not run</span><span class="lang-zh">未运行</span></td><td class="num dim"><span class="lang-en">not run</span><span class="lang-zh">未运行</span></td></tr>
 </table></div>
-<p class="tabnote">WikiText-2 perplexity; dense is 41.34, 25.47 and 7.23. Bold is the better of the two at each size. R1-Distill-Qwen-32B is not run yet.</p>
-<p>Feedback helps at every size except Llama at 6&times;, where it ties, and it helps most where rounding hurts most: R1-1.5B at 7&times; goes from 299 to 130. It does not stop the collapse. From 7&times; on, all three models are still far from dense. At 7&times; and above, feedback on all readers is better on Llama (18.16 against 19.53 at 7&times;) and on R1-1.5B at 8&times; and 10&times;, and mixed on R1-7B. This fits the 6&times; result above. Choosing the reader sites by size is an open option. R1-1.5B is lower at 4&times; (42.65) than at 3.85&times; (43.00), which is inside its 1% noise.</p>
+<p class="tabnote lang-en">WikiText-2 perplexity; dense is 41.34, 25.47 and 7.23. Bold is the better of the two at each size. R1-Distill-Qwen-32B is not run yet.</p>
+<p class="tabnote lang-zh">WikiText-2 困惑度；稠密原模型分别为 41.34、25.47 与 7.23。加粗表示同挡位更优者。R1-Distill-Qwen-32B 尚未运行。</p>
+<p class="lang-en">Feedback helps at every size except Llama at 6&times;, where it ties, and it helps most where rounding hurts most: R1-1.5B at 7&times; goes from 299 to 130. It does not stop the collapse. From 7&times; on, all three models are still far from dense. At 7&times; and above, feedback on all readers is better on Llama (18.16 against 19.53 at 7&times;) and on R1-1.5B at 8&times; and 10&times;, and mixed on R1-7B. This fits the 6&times; result above. Choosing the reader sites by size is an open option. R1-1.5B is lower at 4&times; (42.65) than at 3.85&times; (43.00), which is inside its 1% noise.</p>
+<p class="lang-zh">除 Llama 的 6&times; 持平外，误差反馈在每个压缩比下都有效，而且舍入失真越重收益越大：R1-1.5B 在 7&times; 下从 299 降至 130。但它无法阻止最终崩塌，从 7&times; 起三个模型仍远差于稠密基线。在 7&times; 及以上，对全部读取端启用反馈在 Llama（7&times; 下 18.16 对 19.53）以及 R1-1.5B 的 8&times;、10&times; 上表现更好，在 R1-7B 上互有胜负，与上文 6&times; 的现象一致；按压缩比选择读取端反馈位点是一个开放选项。R1-1.5B 在 4&times;（42.65）略低于 3.85&times;（43.00），仍在其 1% 噪声范围内。</p>
 
-<h3>D.6 Reasoning: rounding to nearest against feedback</h3>
-<p>Reasoning for the final version uses the harness of section 3, tasks and decoding: three samples per question on the R1-Distill models, and one greedy run on Llama. Each checkpoint is rebuilt with the command that produced its perplexity above, and the rebuilt checkpoints reproduce those perplexities to the last digit.</p>
+<h3><span class="lang-en">D.6 Reasoning: rounding to nearest against feedback</span><span class="lang-zh">D.6 推理任务：最近舍入对比误差反馈</span></h3>
+<p class="lang-en">Reasoning for the final version uses the harness of section 3, tasks and decoding: three samples per question on the R1-Distill models, and one greedy run on Llama. Each checkpoint is rebuilt with the command that produced its perplexity above, and the rebuilt checkpoints reproduce those perplexities to the last digit.</p>
+<p class="lang-zh">最终版的推理评测沿用第 3 节的评测框架、任务与解码设置：R1-Distill 模型每题采样 3 次，Llama 单次贪心解码。每个 checkpoint 均用产生上文困惑度的同一命令重新构建，且重建结果逐位复现了上表的困惑度数值。</p>
 <div class="table-wrap"><table>
-<tr><th>method</th><th class="num">real ratio</th><th class="num">AIME-120</th><th class="num">MATH-500</th><th class="num">GPQA-Diamond</th></tr>
-<tr class="band"><td colspan="5">R1-Distill-Qwen-1.5B &middot; sampled at temperature 0.6, three samples per question</td></tr>
-<tr><td>dense</td><td class="num">1.00&times;</td><td class="num">23.9</td><td class="num">80.7</td><td class="num">35.9</td></tr>
+<tr><th><span class="lang-en">method</span><span class="lang-zh">方法</span></th><th class="num"><span class="lang-en">real ratio</span><span class="lang-zh">真实压缩比</span></th><th class="num">AIME-120</th><th class="num">MATH-500</th><th class="num">GPQA-Diamond</th></tr>
+<tr class="band"><td colspan="5">R1-Distill-Qwen-1.5B &middot; <span class="lang-en">sampled at temperature 0.6, three samples per question</span><span class="lang-zh">温度 0.6 采样，每题 3 次</span></td></tr>
+<tr><td><span class="lang-en">dense</span><span class="lang-zh">稠密</span></td><td class="num">1.00&times;</td><td class="num">23.9</td><td class="num">80.7</td><td class="num">35.9</td></tr>
 <tr><td>GPTQ W4g128</td><td class="num">3.85&times;</td><td class="num">18.1</td><td class="num">78.7</td><td class="num">33.3</td></tr>
-<tr><td>CommonRail, to nearest</td><td class="num">3.85&times;</td><td class="num">20.3</td><td class="num">79.7</td><td class="num best">37.0</td></tr>
-<tr><td>CommonRail, feedback</td><td class="num">3.85&times;</td><td class="num best">20.6</td><td class="num best">80.4</td><td class="num">35.2</td></tr>
-<tr><td>CommonRail, to nearest</td><td class="num">4.00&times;</td><td class="num"></td><td class="num"></td><td class="num"></td></tr>
-<tr><td>CommonRail, feedback</td><td class="num">4.00&times;</td><td class="num"></td><td class="num"></td><td class="num"></td></tr>
+<tr><td><span class="lang-en">CommonRail, to nearest</span><span class="lang-zh">CommonRail，最近舍入</span></td><td class="num">3.85&times;</td><td class="num">20.3</td><td class="num">79.7</td><td class="num best">37.0</td></tr>
+<tr><td><span class="lang-en">CommonRail, feedback</span><span class="lang-zh">CommonRail，误差反馈</span></td><td class="num">3.85&times;</td><td class="num best">20.6</td><td class="num best">80.4</td><td class="num">35.2</td></tr>
+<tr><td><span class="lang-en">CommonRail, to nearest</span><span class="lang-zh">CommonRail，最近舍入</span></td><td class="num">4.00&times;</td><td class="num"></td><td class="num"></td><td class="num"></td></tr>
+<tr><td><span class="lang-en">CommonRail, feedback</span><span class="lang-zh">CommonRail，误差反馈</span></td><td class="num">4.00&times;</td><td class="num"></td><td class="num"></td><td class="num"></td></tr>
 <tr><td>GPTQ W3g128</td><td class="num">5.08&times;</td><td class="num">6.1</td><td class="num">63.5</td><td class="num">31.3</td></tr>
-<tr><td>CommonRail, to nearest</td><td class="num">5.00&times;</td><td class="num best">11.1</td><td class="num best">67.4</td><td class="num best">32.2</td></tr>
-<tr><td>CommonRail, feedback</td><td class="num">5.00&times;</td><td class="num">10.3</td><td class="num">65.6</td><td class="num">29.8</td></tr>
-<tr><td>CommonRail, to nearest</td><td class="num">6.00&times;</td><td class="num"></td><td class="num"></td><td class="num"></td></tr>
-<tr><td>CommonRail, feedback</td><td class="num">6.00&times;</td><td class="num"></td><td class="num"></td><td class="num"></td></tr>
-<tr class="band"><td colspan="5">R1-Distill-Qwen-7B &middot; sampled at temperature 0.6, three samples per question</td></tr>
-<tr><td>dense</td><td class="num">1.00&times;</td><td class="num">44.7</td><td class="num">86.5</td><td class="num">51.0</td></tr>
+<tr><td><span class="lang-en">CommonRail, to nearest</span><span class="lang-zh">CommonRail，最近舍入</span></td><td class="num">5.00&times;</td><td class="num best">11.1</td><td class="num best">67.4</td><td class="num best">32.2</td></tr>
+<tr><td><span class="lang-en">CommonRail, feedback</span><span class="lang-zh">CommonRail，误差反馈</span></td><td class="num">5.00&times;</td><td class="num">10.3</td><td class="num">65.6</td><td class="num">29.8</td></tr>
+<tr><td><span class="lang-en">CommonRail, to nearest</span><span class="lang-zh">CommonRail，最近舍入</span></td><td class="num">6.00&times;</td><td class="num"></td><td class="num"></td><td class="num"></td></tr>
+<tr><td><span class="lang-en">CommonRail, feedback</span><span class="lang-zh">CommonRail，误差反馈</span></td><td class="num">6.00&times;</td><td class="num"></td><td class="num"></td><td class="num"></td></tr>
+<tr class="band"><td colspan="5">R1-Distill-Qwen-7B &middot; <span class="lang-en">sampled at temperature 0.6, three samples per question</span><span class="lang-zh">温度 0.6 采样，每题 3 次</span></td></tr>
+<tr><td><span class="lang-en">dense</span><span class="lang-zh">稠密</span></td><td class="num">1.00&times;</td><td class="num">44.7</td><td class="num">86.5</td><td class="num">51.0</td></tr>
 <tr><td>GPTQ W4g128</td><td class="num">3.85&times;</td><td class="num best">45.3</td><td class="num">85.5</td><td class="num">49.8</td></tr>
-<tr><td>CommonRail, to nearest</td><td class="num">3.85&times;</td><td class="num">43.6</td><td class="num">86.6</td><td class="num">50.5</td></tr>
-<tr><td>CommonRail, feedback</td><td class="num">3.85&times;</td><td class="num">42.2</td><td class="num best">87.3</td><td class="num best">51.3</td></tr>
-<tr><td>CommonRail, to nearest</td><td class="num">4.00&times;</td><td class="num"></td><td class="num"></td><td class="num"></td></tr>
-<tr><td>CommonRail, feedback</td><td class="num">4.00&times;</td><td class="num"></td><td class="num"></td><td class="num"></td></tr>
+<tr><td><span class="lang-en">CommonRail, to nearest</span><span class="lang-zh">CommonRail，最近舍入</span></td><td class="num">3.85&times;</td><td class="num">43.6</td><td class="num">86.6</td><td class="num">50.5</td></tr>
+<tr><td><span class="lang-en">CommonRail, feedback</span><span class="lang-zh">CommonRail，误差反馈</span></td><td class="num">3.85&times;</td><td class="num">42.2</td><td class="num best">87.3</td><td class="num best">51.3</td></tr>
+<tr><td><span class="lang-en">CommonRail, to nearest</span><span class="lang-zh">CommonRail，最近舍入</span></td><td class="num">4.00&times;</td><td class="num"></td><td class="num"></td><td class="num"></td></tr>
+<tr><td><span class="lang-en">CommonRail, feedback</span><span class="lang-zh">CommonRail，误差反馈</span></td><td class="num">4.00&times;</td><td class="num"></td><td class="num"></td><td class="num"></td></tr>
 <tr><td>GPTQ W3g128</td><td class="num">5.08&times;</td><td class="num">31.1</td><td class="num best">83.5</td><td class="num best">44.9</td></tr>
-<tr><td>CommonRail, to nearest</td><td class="num">5.00&times;</td><td class="num">32.8</td><td class="num">83.1</td><td class="num">42.4</td></tr>
-<tr><td>CommonRail, feedback</td><td class="num">5.00&times;</td><td class="num best">35.6</td><td class="num">82.3</td><td class="num best">44.9</td></tr>
-<tr><td>CommonRail, to nearest</td><td class="num">6.00&times;</td><td class="num"></td><td class="num"></td><td class="num"></td></tr>
-<tr><td>CommonRail, feedback</td><td class="num">6.00&times;</td><td class="num"></td><td class="num"></td><td class="num"></td></tr>
-<tr class="band"><td colspan="5">Llama-3.1-8B-Instruct &middot; greedy, one run (deterministic)</td></tr>
-<tr><td>dense</td><td class="num">1.00&times;</td><td class="num dim">&ndash;</td><td class="num">45.2</td><td class="num">33.8</td></tr>
+<tr><td><span class="lang-en">CommonRail, to nearest</span><span class="lang-zh">CommonRail，最近舍入</span></td><td class="num">5.00&times;</td><td class="num">32.8</td><td class="num">83.1</td><td class="num">42.4</td></tr>
+<tr><td><span class="lang-en">CommonRail, feedback</span><span class="lang-zh">CommonRail，误差反馈</span></td><td class="num">5.00&times;</td><td class="num best">35.6</td><td class="num">82.3</td><td class="num best">44.9</td></tr>
+<tr><td><span class="lang-en">CommonRail, to nearest</span><span class="lang-zh">CommonRail，最近舍入</span></td><td class="num">6.00&times;</td><td class="num"></td><td class="num"></td><td class="num"></td></tr>
+<tr><td><span class="lang-en">CommonRail, feedback</span><span class="lang-zh">CommonRail，误差反馈</span></td><td class="num">6.00&times;</td><td class="num"></td><td class="num"></td><td class="num"></td></tr>
+<tr class="band"><td colspan="5">Llama-3.1-8B-Instruct &middot; <span class="lang-en">greedy, one run (deterministic)</span><span class="lang-zh">贪心解码，单次运行（确定性）</span></td></tr>
+<tr><td><span class="lang-en">dense</span><span class="lang-zh">稠密</span></td><td class="num">1.00&times;</td><td class="num dim">&ndash;</td><td class="num">45.2</td><td class="num">33.8</td></tr>
 <tr><td>GPTQ W4g128</td><td class="num">3.85&times;</td><td class="num dim">&ndash;</td><td class="num">42.8</td><td class="num">26.3</td></tr>
-<tr><td>CommonRail, to nearest</td><td class="num">3.85&times;</td><td class="num dim">&ndash;</td><td class="num">42.8</td><td class="num">29.3</td></tr>
-<tr><td>CommonRail, feedback</td><td class="num">3.85&times;</td><td class="num dim">&ndash;</td><td class="num best">43.8</td><td class="num best">33.3</td></tr>
-<tr><td>CommonRail, to nearest</td><td class="num">4.00&times;</td><td class="num dim">&ndash;</td><td class="num best">41.8</td><td class="num">31.3</td></tr>
-<tr><td>CommonRail, feedback</td><td class="num">4.00&times;</td><td class="num dim">&ndash;</td><td class="num">39.6</td><td class="num best">31.8</td></tr>
+<tr><td><span class="lang-en">CommonRail, to nearest</span><span class="lang-zh">CommonRail，最近舍入</span></td><td class="num">3.85&times;</td><td class="num dim">&ndash;</td><td class="num">42.8</td><td class="num">29.3</td></tr>
+<tr><td><span class="lang-en">CommonRail, feedback</span><span class="lang-zh">CommonRail，误差反馈</span></td><td class="num">3.85&times;</td><td class="num dim">&ndash;</td><td class="num best">43.8</td><td class="num best">33.3</td></tr>
+<tr><td><span class="lang-en">CommonRail, to nearest</span><span class="lang-zh">CommonRail，最近舍入</span></td><td class="num">4.00&times;</td><td class="num dim">&ndash;</td><td class="num best">41.8</td><td class="num">31.3</td></tr>
+<tr><td><span class="lang-en">CommonRail, feedback</span><span class="lang-zh">CommonRail，误差反馈</span></td><td class="num">4.00&times;</td><td class="num dim">&ndash;</td><td class="num">39.6</td><td class="num best">31.8</td></tr>
 <tr><td>GPTQ W3g128</td><td class="num">5.08&times;</td><td class="num dim">&ndash;</td><td class="num best">32.4</td><td class="num">21.7</td></tr>
-<tr><td>CommonRail, to nearest</td><td class="num">5.00&times;</td><td class="num dim">&ndash;</td><td class="num">28.6</td><td class="num best">25.3</td></tr>
-<tr><td>CommonRail, feedback</td><td class="num">5.00&times;</td><td class="num dim">&ndash;</td><td class="num">30.0</td><td class="num">22.2</td></tr>
-<tr><td>CommonRail, to nearest</td><td class="num">6.00&times;</td><td class="num dim">&ndash;</td><td class="num best">15.4</td><td class="num">19.7</td></tr>
-<tr><td>CommonRail, feedback</td><td class="num">6.00&times;</td><td class="num dim">&ndash;</td><td class="num">14.6</td><td class="num best">24.7</td></tr>
-<tr class="band"><td colspan="5">R1-Distill-Qwen-32B &middot; sampled at temperature 0.6, three samples per question</td></tr>
-<tr><td>dense</td><td class="num">1.00&times;</td><td class="num"></td><td class="num"></td><td class="num"></td></tr>
+<tr><td><span class="lang-en">CommonRail, to nearest</span><span class="lang-zh">CommonRail，最近舍入</span></td><td class="num">5.00&times;</td><td class="num dim">&ndash;</td><td class="num">28.6</td><td class="num best">25.3</td></tr>
+<tr><td><span class="lang-en">CommonRail, feedback</span><span class="lang-zh">CommonRail，误差反馈</span></td><td class="num">5.00&times;</td><td class="num dim">&ndash;</td><td class="num">30.0</td><td class="num">22.2</td></tr>
+<tr><td><span class="lang-en">CommonRail, to nearest</span><span class="lang-zh">CommonRail，最近舍入</span></td><td class="num">6.00&times;</td><td class="num dim">&ndash;</td><td class="num best">15.4</td><td class="num">19.7</td></tr>
+<tr><td><span class="lang-en">CommonRail, feedback</span><span class="lang-zh">CommonRail，误差反馈</span></td><td class="num">6.00&times;</td><td class="num dim">&ndash;</td><td class="num">14.6</td><td class="num best">24.7</td></tr>
+<tr class="band"><td colspan="5">R1-Distill-Qwen-32B &middot; <span class="lang-en">sampled at temperature 0.6, three samples per question</span><span class="lang-zh">温度 0.6 采样，每题 3 次</span></td></tr>
+<tr><td><span class="lang-en">dense</span><span class="lang-zh">稠密</span></td><td class="num">1.00&times;</td><td class="num"></td><td class="num"></td><td class="num"></td></tr>
 <tr><td>GPTQ W4g128</td><td class="num">3.85&times;</td><td class="num"></td><td class="num"></td><td class="num"></td></tr>
-<tr><td>CommonRail, to nearest</td><td class="num">3.85&times;</td><td class="num"></td><td class="num"></td><td class="num"></td></tr>
-<tr><td>CommonRail, feedback</td><td class="num">3.85&times;</td><td class="num"></td><td class="num"></td><td class="num"></td></tr>
-<tr><td>CommonRail, to nearest</td><td class="num">4.00&times;</td><td class="num"></td><td class="num"></td><td class="num"></td></tr>
-<tr><td>CommonRail, feedback</td><td class="num">4.00&times;</td><td class="num"></td><td class="num"></td><td class="num"></td></tr>
+<tr><td><span class="lang-en">CommonRail, to nearest</span><span class="lang-zh">CommonRail，最近舍入</span></td><td class="num">3.85&times;</td><td class="num"></td><td class="num"></td><td class="num"></td></tr>
+<tr><td><span class="lang-en">CommonRail, feedback</span><span class="lang-zh">CommonRail，误差反馈</span></td><td class="num">3.85&times;</td><td class="num"></td><td class="num"></td><td class="num"></td></tr>
+<tr><td><span class="lang-en">CommonRail, to nearest</span><span class="lang-zh">CommonRail，最近舍入</span></td><td class="num">4.00&times;</td><td class="num"></td><td class="num"></td><td class="num"></td></tr>
+<tr><td><span class="lang-en">CommonRail, feedback</span><span class="lang-zh">CommonRail，误差反馈</span></td><td class="num">4.00&times;</td><td class="num"></td><td class="num"></td><td class="num"></td></tr>
 <tr><td>GPTQ W3g128</td><td class="num">5.08&times;</td><td class="num"></td><td class="num"></td><td class="num"></td></tr>
-<tr><td>CommonRail, to nearest</td><td class="num">5.00&times;</td><td class="num"></td><td class="num"></td><td class="num"></td></tr>
-<tr><td>CommonRail, feedback</td><td class="num">5.00&times;</td><td class="num"></td><td class="num"></td><td class="num"></td></tr>
-<tr><td>CommonRail, to nearest</td><td class="num">6.00&times;</td><td class="num"></td><td class="num"></td><td class="num"></td></tr>
-<tr><td>CommonRail, feedback</td><td class="num">6.00&times;</td><td class="num"></td><td class="num"></td><td class="num"></td></tr>
+<tr><td><span class="lang-en">CommonRail, to nearest</span><span class="lang-zh">CommonRail，最近舍入</span></td><td class="num">5.00&times;</td><td class="num"></td><td class="num"></td><td class="num"></td></tr>
+<tr><td><span class="lang-en">CommonRail, feedback</span><span class="lang-zh">CommonRail，误差反馈</span></td><td class="num">5.00&times;</td><td class="num"></td><td class="num"></td><td class="num"></td></tr>
+<tr><td><span class="lang-en">CommonRail, to nearest</span><span class="lang-zh">CommonRail，最近舍入</span></td><td class="num">6.00&times;</td><td class="num"></td><td class="num"></td><td class="num"></td></tr>
+<tr><td><span class="lang-en">CommonRail, feedback</span><span class="lang-zh">CommonRail，误差反馈</span></td><td class="num">6.00&times;</td><td class="num"></td><td class="num"></td><td class="num"></td></tr>
 </table></div>
-<p class="tabnote">pass@1 (%). Empty cells wait for runs with three samples per question. Bold marks the best in each size group, &dagger; a significant difference (95%) from GPTQ at the same size, and &Dagger; one from rounding to nearest. GPTQ is the baseline with the lower perplexity at each size; AWQ is in the main table (section 3). 4&times; has no baseline.</p>
+<p class="tabnote lang-en">pass@1 (%). Empty cells wait for runs with three samples per question. Bold marks the best in each size group, &dagger; a significant difference (95%) from GPTQ at the same size, and &Dagger; one from rounding to nearest. GPTQ is the baseline with the lower perplexity at each size; AWQ is in the main table (section 3). 4&times; has no baseline.</p>
+<p class="tabnote lang-zh">pass@1（%）。空白格等待每题 3 次采样的实验补齐。加粗表示同压缩挡位最优；&dagger; 表示与同挡位 GPTQ 存在 95% 显著差异，&Dagger; 表示与最近舍入版存在显著差异。GPTQ 是各挡位困惑度更低的基线，AWQ 见主表（第 3 节）。4&times; 无对应基线。</p>
 
-<h3 id="appE">E. The reasoning-model evaluation</h3>
-<h3>E.1 Protocol</h3>
-<p>This is the first evaluation for the paper: three reasoning models and three baselines under one protocol. It ran overnight on December 11. The machine went away before the last configurations finished, so R1-Distill-Qwen-7B has no DictLLM rows and R1-Distill-Qwen-32B has no rows at all.</p>
-<p>What is fixed for every row:</p>
-<ul>
+<h3 id="appE"><span class="lang-en">E. The reasoning-model evaluation</span><span class="lang-zh">E. 推理模型评测</span></h3>
+<h3><span class="lang-en">E.1 Protocol</span><span class="lang-zh">E.1 评测协议</span></h3>
+<p class="lang-en">This is the first evaluation for the paper: three reasoning models and three baselines under one protocol. It ran overnight on December 11. The machine went away before the last configurations finished, so R1-Distill-Qwen-7B has no DictLLM rows and R1-Distill-Qwen-32B has no rows at all.</p>
+<p class="lang-zh">这是面向论文的第一轮统一评测：在相同协议下评估三个推理模型与三个基线。实验于 12 月 11 日通宵运行，但机器在最后几组配置跑完前下线，因此 R1-Distill-Qwen-7B 缺少 DictLLM 行，R1-Distill-Qwen-32B 尚无数据。</p>
+<p class="lang-en">What is fixed for every row:</p>
+<p class="lang-zh">所有行统一固定的设定：</p>
+<ul class="lang-en">
   <li><strong>What is compressed.</strong> All seven projections of every layer, including the writers. Embeddings, the LM head, norms and biases stay in bf16.</li>
   <li><strong>Calibration.</strong> One set for every method: 128 sequences of 2048 tokens from the Pile validation split. This replaces each method&rsquo;s own default: DictLLM uses WikiText-2, so it now loses the in-domain advantage it had on LLaMA-7B (section 3). Because the writers are compressed and the calibration differs, the Llama numbers here do not compare with appendix B.</li>
   <li><strong>Evaluation.</strong> Every method is exported as dequantized bf16 weights and run through the same lighteval + vLLM harness. Prompts and scoring follow lighteval&rsquo;s defaults. Every sampled reasoning number uses three samples per question (seeds 42, 43 and 44, as in Quantized-Reasoning-Models) and reports pass@1 averaged over them. The R1-Distill models sample at temperature 0.6 and top-p 0.95, with up to 32,768 new tokens (DeepSeek-R1 README). Llama decodes greedily, with up to 4096 tokens.</li>
   <li><strong>Baselines.</strong> AWQ and GPTQ come from the Quantized-Reasoning-Models code, at the two weight-only settings it supports: W4 and W3, group size 128, asymmetric. DictLLM uses its four official recipes, ported to Qwen2. Every size counts all stored bytes: W4g128 is 3.85&times; and W3g128 is 5.08&times;.</li>
 </ul>
+<ul class="lang-zh">
+  <li><strong>压缩范围。</strong>每层全部七组投影（含写入端）。词嵌入、LM head、归一化层与偏置保持 bf16。</li>
+  <li><strong>校准集。</strong>所有方法共用同一批来自 Pile 验证集的 128 条、每条 2048 token 的序列，替代各方法自带的默认校准集：DictLLM 默认用 WikiText-2，因此在此不再享有其在 LLaMA-7B 上的同域优势（第 3 节）。由于此处压缩了写入端且校准集不同，这里的 Llama 数值不可与附录 B 直接对比。</li>
+  <li><strong>评测框架。</strong>所有方法均导出为反量化 bf16 权重，通过同一套 lighteval + vLLM 评测，提示词与判分采用 lighteval 默认配置。所有采样推理指标均采用每题 3 次采样（种子 42、43、44，同 Quantized-Reasoning-Models）并报告平均 pass@1。R1-Distill 模型温度 0.6、top-p 0.95、最长生成 32,768 新 token（DeepSeek-R1 README）；Llama 贪心解码，最长 4096 token。</li>
+  <li><strong>基线方法。</strong>AWQ 与 GPTQ 来自 Quantized-Reasoning-Models 代码库所支持的两种纯权重量化设置（W4 与 W3，分组大小 128，非对称）；DictLLM 采用其四套官方配置并移植到 Qwen2。体积均按全部实际存储字节计算：W4g128 为 3.85&times;，W3g128 为 5.08&times;。</li>
+</ul>
 
-<h3>E.2 Perplexity with rounding to nearest</h3>
-<p>Perplexity is deterministic, so it is the reliable comparison here.</p>
+<h3><span class="lang-en">E.2 Perplexity with rounding to nearest</span><span class="lang-zh">E.2 最近舍入版的困惑度</span></h3>
+<p class="lang-en">Perplexity is deterministic, so it is the reliable comparison here.</p>
+<p class="lang-zh">困惑度完全确定，是此处最可靠的对照指标。</p>
 <div class="table-wrap"><table>
-<tr><th>method</th><th class="num">real ratio</th><th class="num">R1-1.5B</th><th class="num">R1-7B</th><th class="num">Llama-8B</th></tr>
-<tr><td>dense</td><td class="num">1.00&times;</td><td class="num">41.34</td><td class="num">25.47</td><td class="num">7.23</td></tr>
-<tr class="band"><td colspan="5">about 4&times;</td></tr>
+<tr><th><span class="lang-en">method</span><span class="lang-zh">方法</span></th><th class="num"><span class="lang-en">real ratio</span><span class="lang-zh">真实压缩比</span></th><th class="num">R1-1.5B</th><th class="num">R1-7B</th><th class="num">Llama-8B</th></tr>
+<tr><td><span class="lang-en">dense</span><span class="lang-zh">稠密</span></td><td class="num">1.00&times;</td><td class="num">41.34</td><td class="num">25.47</td><td class="num">7.23</td></tr>
+<tr class="band"><td colspan="5"><span class="lang-en">about 4&times;</span><span class="lang-zh">约 4&times;</span></td></tr>
 <tr><td>AWQ W4g128</td><td class="num">3.85&times;</td><td class="num">48.31</td><td class="num">27.50</td><td class="num best">7.56</td></tr>
 <tr><td>GPTQ W4g128</td><td class="num">3.85&times;</td><td class="num">46.43</td><td class="num">27.05</td><td class="num best">7.56</td></tr>
 <tr><td>CommonRail</td><td class="num">3.85&times;</td><td class="num best">45.49</td><td class="num best">26.80</td><td class="num">7.62</td></tr>
-<tr><td>DictLLM, NVFP4</td><td class="num">3.95&times;</td><td class="num">110.41</td><td class="num dim">not run</td><td class="num">24.97</td></tr>
-<tr class="band"><td colspan="5">about 5&times;</td></tr>
+<tr><td>DictLLM, NVFP4</td><td class="num">3.95&times;</td><td class="num">110.41</td><td class="num dim"><span class="lang-en">not run</span><span class="lang-zh">未运行</span></td><td class="num">24.97</td></tr>
+<tr class="band"><td colspan="5"><span class="lang-en">about 5&times;</span><span class="lang-zh">约 5&times;</span></td></tr>
 <tr><td>CommonRail</td><td class="num">5.00&times;</td><td class="num best">54.58</td><td class="num">32.94</td><td class="num best">8.83</td></tr>
 <tr><td>AWQ W3g128</td><td class="num">5.08&times;</td><td class="num">78.37</td><td class="num">35.70</td><td class="num">9.14</td></tr>
 <tr><td>GPTQ W3g128</td><td class="num">5.08&times;</td><td class="num">61.19</td><td class="num best">32.72</td><td class="num">8.88</td></tr>
-<tr><td>DictLLM, NVFP4</td><td class="num">5.08&times;</td><td class="num">438.47</td><td class="num dim">not run</td><td class="num">187.96</td></tr>
+<tr><td>DictLLM, NVFP4</td><td class="num">5.08&times;</td><td class="num">438.47</td><td class="num dim"><span class="lang-en">not run</span><span class="lang-zh">未运行</span></td><td class="num">187.96</td></tr>
 </table></div>
-<p class="tabnote">WikiText-2 perplexity at 2048 tokens. DictLLM rows are its 1.25&times; and 1.67&times; recipes after NVFP4. Their sizes count 4.5 bits per stored element, which is about 2% smaller than DictLLM&rsquo;s packed files, so the rounding favours DictLLM.</p>
-<p>At about 4&times;, CommonRail has the lowest perplexity on both R1 models and is 0.06 behind on Llama. At about 5&times;, it is clearly ahead on R1-1.5B (54.6 against 61.2 for GPTQ). On R1-7B and Llama it ties GPTQ and beats AWQ. The GPTQ in appendix B.3 used our symmetric quantizer without act-order. The one here uses act-order and asymmetric groups and is stronger. One candidate cause of the tie: CommonRail rounds its coefficients and writers to nearest, with no Hessian error feedback. The writers are about a third of the parameters and are not whitened. Appendix D tests this.</p>
+<p class="tabnote lang-en">WikiText-2 perplexity at 2048 tokens. DictLLM rows are its 1.25&times; and 1.67&times; recipes after NVFP4. Their sizes count 4.5 bits per stored element, which is about 2% smaller than DictLLM&rsquo;s packed files, so the rounding favours DictLLM.</p>
+<p class="tabnote lang-zh">2048 长度的 WikiText-2 困惑度。DictLLM 对应其 1.25&times; 与 1.67&times; 配置经 NVFP4 量化后的结果，按每存储元素 4.5 bit 计算，比其实际打包文件约小 2%，因此取整偏向 DictLLM。</p>
+<p class="lang-en">At about 4&times;, CommonRail has the lowest perplexity on both R1 models and is 0.06 behind on Llama. At about 5&times;, it is clearly ahead on R1-1.5B (54.6 against 61.2 for GPTQ). On R1-7B and Llama it ties GPTQ and beats AWQ. The GPTQ in appendix B.3 used our symmetric quantizer without act-order. The one here uses act-order and asymmetric groups and is stronger. One candidate cause of the tie: CommonRail rounds its coefficients and writers to nearest, with no Hessian error feedback. The writers are about a third of the parameters and are not whitened. Appendix D tests this.</p>
+<p class="lang-zh">在约 4&times; 下，CommonRail 在两个 R1 模型上取得最低困惑度，在 Llama 上落后 0.06。在约 5&times; 下，它在 R1-1.5B 上明显领先（54.6 对 GPTQ 的 61.2），在 R1-7B 与 Llama 上与 GPTQ 持平并击败 AWQ。附录 B.3 中的 GPTQ 用的是我们的对称量化器且无激活序；这里的 GPTQ 带激活序与非对称分组，因此更强。造成平手的一个可能原因是 CommonRail 对系数与写入端都只做了最近舍入，没有 Hessian 误差反馈——而写入端占约三分之一参数且未经白化。附录 D 对此进行了验证。</p>
 
-<h3>E.3 DictLLM on newer models</h3>
-<p>DictLLM loses most of the model at every size, even before quantization. Our harness reproduces DictLLM&rsquo;s own per-stage perplexities to within 0.03, and the loss already appears at its first step, the factorization. One diagnostic run restored its default WikiText-2 calibration (256 sequences) on Llama-3.1-8B.</p>
+<h3><span class="lang-en">E.3 DictLLM on newer models</span><span class="lang-zh">E.3 DictLLM 在较新模型上的表现</span></h3>
+<p class="lang-en">DictLLM loses most of the model at every size, even before quantization. Our harness reproduces DictLLM&rsquo;s own per-stage perplexities to within 0.03, and the loss already appears at its first step, the factorization. One diagnostic run restored its default WikiText-2 calibration (256 sequences) on Llama-3.1-8B.</p>
+<p class="lang-zh">DictLLM 在所有压缩挡位下甚至在量化之前就已经损失了模型的大部分能力。我们的脚本能将 DictLLM 各阶段困惑度复现至 0.03 以内，而崩坏在第一步（低秩分解）就已经发生。下面做了一次诊断实验，在 Llama-3.1-8B 上恢复了它默认的 WikiText-2 校准集（256 条序列）。</p>
 <div class="table-wrap"><table>
-<tr><th>DictLLM 1.43&times; recipe, bf16</th><th class="num">factorize</th><th class="num">prune</th><th class="num">refit</th></tr>
-<tr><td>Llama-3.1-8B, Pile calibration (this section)</td><td class="num">41.12</td><td class="num">43.54</td><td class="num">42.54</td></tr>
-<tr><td>Llama-3.1-8B, WikiText-2 calibration</td><td class="num">16.18</td><td class="num">16.71</td><td class="num">16.53</td></tr>
-<tr><td class="dim">LLaMA-1 7B, WikiText-2 calibration (section 3)</td><td class="num dim">7.74</td><td class="num dim">7.83</td><td class="num dim">7.79</td></tr>
+<tr><th><span class="lang-en">DictLLM 1.43&times; recipe, bf16</span><span class="lang-zh">DictLLM 1.43&times; 配置，bf16</span></th><th class="num"><span class="lang-en">factorize</span><span class="lang-zh">分解</span></th><th class="num"><span class="lang-en">prune</span><span class="lang-zh">剪枝</span></th><th class="num"><span class="lang-en">refit</span><span class="lang-zh">重拟合</span></th></tr>
+<tr><td><span class="lang-en">Llama-3.1-8B, Pile calibration (this section)</span><span class="lang-zh">Llama-3.1-8B，Pile 校准（本节）</span></td><td class="num">41.12</td><td class="num">43.54</td><td class="num">42.54</td></tr>
+<tr><td><span class="lang-en">Llama-3.1-8B, WikiText-2 calibration</span><span class="lang-zh">Llama-3.1-8B，WikiText-2 校准</span></td><td class="num">16.18</td><td class="num">16.71</td><td class="num">16.53</td></tr>
+<tr><td class="dim"><span class="lang-en">LLaMA-1 7B, WikiText-2 calibration (section 3)</span><span class="lang-zh">LLaMA-1 7B，WikiText-2 校准（第 3 节）</span></td><td class="num dim">7.74</td><td class="num dim">7.83</td><td class="num dim">7.79</td></tr>
 </table></div>
-<p class="tabnote">WikiText-2 perplexity. Dense: 7.23 on Llama-3.1-8B, 5.67 on LLaMA-1 7B. This recipe stores 1.25&times; fewer bytes than fp16. The diagnostic changes both the data and the count (128 to 256 sequences).</p>
-<p>In-domain calibration explains much of the drop, but not all of it. Even with its own calibration, DictLLM at 1.25&times; is at 2.3&times; dense perplexity. CommonRail is at 7.62 at 3.85&times; on Pile calibration. The same factorization costs LLaMA-1 2.1 points and Llama-3.1 about 9.</p>
+<p class="tabnote lang-en">WikiText-2 perplexity. Dense: 7.23 on Llama-3.1-8B, 5.67 on LLaMA-1 7B. This recipe stores 1.25&times; fewer bytes than fp16. The diagnostic changes both the data and the count (128 to 256 sequences).</p>
+<p class="tabnote lang-zh">WikiText-2 困惑度。稠密原模型：Llama-3.1-8B 为 7.23，LLaMA-1 7B 为 5.67。该配置实际存储字节比 fp16 少 1.25&times;。诊断实验同时改变了数据集来源与序列数量（128 增至 256 条）。</p>
+<p class="lang-en">In-domain calibration explains much of the drop, but not all of it. Even with its own calibration, DictLLM at 1.25&times; is at 2.3&times; dense perplexity. CommonRail is at 7.62 at 3.85&times; on Pile calibration. The same factorization costs LLaMA-1 2.1 points and Llama-3.1 about 9.</p>
+<p class="lang-zh">同域校准解释了大部分跌幅，但并非全部：即便换回自带校准集，DictLLM 在 1.25&times; 下的困惑度仍达到稠密模型的 2.3&times;；而 CommonRail 在 Pile 校准、3.85&times; 压缩下仅为 7.62。同一种分解在 LLaMA-1 上只损失 2.1 个点，在 Llama-3.1 上却损失了约 9 个点。</p>
 
-<h3 id="appF">F. Speed: the cost of the shared basis</h3>
-<ul>
+<h3 id="appF"><span class="lang-en">F. Speed: the cost of the shared basis</span><span class="lang-zh">F. 速度：共享基底的运行开销</span></h3>
+<ul class="lang-en">
   <li><strong>Speed.</strong> There is no kernel yet, and the shared basis is not free at decode. A traffic model of one Llama-3.1-8B decode step at 5&times; on an H100 NVL (cuBLAS GEMVs, batch 1) takes 1.27 ms for the coefficients and 1.73 ms with the basis applied at all 64 read sites: 36% more. The 16 MB basis already sits mostly in the 60 MB L2, but a GEMV over it still takes about 6&ndash;7 &micro;s per site. Two ways out are untested: an orthogonal shared basis folded into the residual stream, which RMSNorm allows and which removes the basis from the runtime, or a basis kernel that runs at L2 bandwidth.</li>
 </ul>
-<p>Code and raw output: <code>methods/commonrail/systems/</code>. It is a traffic model (cuBLAS GEMVs over buffers of the right size), not a low-bit kernel.</p>
+<ul class="lang-zh">
+  <li><strong>速度。</strong>目前尚无专用 kernel，且解码阶段共享基底并非免费。在 H100 NVL 上对 Llama-3.1-8B 单步解码（5&times;、cuBLAS GEMV、batch 1）建立的访存流量模型显示：仅算系数需 1.27 ms，在全部 64 个读取位点加上共享基底后需 1.73 ms，多出 36%。16 MB 的基底虽已大多驻留在 60 MB 的 L2 缓存中，但每次 GEMV 仍耗时约 6&ndash;7 &micro;s。两条出路尚待验证：其一是利用 RMSNorm 的旋转不变性把正交共享基底折进残差流，从而在运行时彻底消除基底乘法；其二是编写吃满 L2 带宽的专用基底 kernel。</li>
+</ul>
+<p class="lang-en">Code and raw output: <code>methods/commonrail/systems/</code>. It is a traffic model (cuBLAS GEMVs over buffers of the right size), not a low-bit kernel.</p>
+<p class="lang-zh">代码与原始输出位于 <code>methods/commonrail/systems/</code>。该测量基于对应尺寸缓冲区的 cuBLAS GEMV 流量模型，尚非低 bit kernel。</p>
 
-<h3>G. Where things are</h3>
-<p>Everything lives in kvlab.</p>
-<ul>
+<h3><span class="lang-en">G. Where things are</span><span class="lang-zh">G. 文件与数据位置</span></h3>
+<p class="lang-en">Everything lives in kvlab.</p>
+<p class="lang-zh">所有材料均存放在 kvlab 中。</p>
+<ul class="lang-en">
   <li>Code: <code>methods/commonrail/</code>; the DictLLM reproduction scripts are in <code>dictllm_repro/</code>.</li>
   <li>Notes: <code>docs/CommonRail/</code>, including the full method specification <code>method_v0_2026-12-10.md</code>. The reasoning-model evaluation comes from <code>results_eval_v1_2026-12-11.md</code> and <code>results_errfb_2026-12-11.md</code>; the plan is <code>plan_next_2026-12-12.md</code>.</li>
   <li>Raw numbers: <code>results/raw/bellowsw_2026-12-10/</code> (section 1, appendices A&ndash;C), <code>results/raw/commonrail_eval_v1_2026-12-11/</code> (appendix E), <code>results/raw/commonrail_errfb_2026-12-11/</code> (appendix D), and <code>results/raw/commonrail_reasoning_reportable/</code> (every reasoning number shown).</li>
 </ul>
+<ul class="lang-zh">
+  <li>代码：<code>methods/commonrail/</code>；DictLLM 复现脚本位于 <code>dictllm_repro/</code>。</li>
+  <li>文档笔记：<code>docs/CommonRail/</code>，含完整方法规范 <code>method_v0_2026-12-10.md</code>。推理模型评测来自 <code>results_eval_v1_2026-12-11.md</code> 与 <code>results_errfb_2026-12-11.md</code>；后续计划为 <code>plan_next_2026-12-12.md</code>。</li>
+  <li>原始数据：<code>results/raw/bellowsw_2026-12-10/</code>（第 1 节与附录 A&ndash;C）、<code>results/raw/commonrail_eval_v1_2026-12-11/</code>（附录 E）、<code>results/raw/commonrail_errfb_2026-12-11/</code>（附录 D）以及 <code>results/raw/commonrail_reasoning_reportable/</code>（文中展示的全部推理分数）。</li>
+</ul>
 
 </div>
 </div>
-<footer><div class="container">CommonRail project log &middot; December 2026</div></footer>
+<footer><div class="container"><span class="lang-en">CommonRail project log &middot; December 2026</span><span class="lang-zh">CommonRail 项目实验日志 &middot; 2026 年 12 月</span></div></footer>
 <script>
 (function () {
-  var root = document.documentElement, btn = document.getElementById('theme-toggle');
-  function sync() { var d = root.getAttribute('data-theme') === 'dark';
-    btn.querySelector('.t-label').textContent = d ? 'Light' : 'Dark'; btn.setAttribute('aria-pressed', d ? 'true' : 'false'); }
-  btn.addEventListener('click', function () {
+  var root = document.documentElement;
+  var themeBtn = document.getElementById('theme-toggle');
+  var langBtn = document.getElementById('lang-toggle');
+  function syncTheme() {
+    var d = root.getAttribute('data-theme') === 'dark';
+    var zh = root.getAttribute('data-lang') === 'zh';
+    themeBtn.querySelector('.t-label').textContent = zh ? (d ? '浅色' : '深色') : (d ? 'Light' : 'Dark');
+    themeBtn.setAttribute('aria-pressed', d ? 'true' : 'false');
+  }
+  function syncLang() {
+    var zh = root.getAttribute('data-lang') === 'zh';
+    langBtn.querySelector('.l-label').textContent = zh ? 'EN' : '中文';
+    langBtn.setAttribute('aria-pressed', zh ? 'true' : 'false');
+    root.setAttribute('lang', zh ? 'zh-CN' : 'en');
+    syncTheme();
+  }
+  themeBtn.addEventListener('click', function () {
     var t = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-    root.setAttribute('data-theme', t); try { localStorage.setItem('theme', t); } catch (e) {} sync(); });
+    root.setAttribute('data-theme', t);
+    try { localStorage.setItem('theme', t); } catch (e) {}
+    syncTheme();
+  });
+  langBtn.addEventListener('click', function () {
+    var l = root.getAttribute('data-lang') === 'zh' ? 'en' : 'zh';
+    root.setAttribute('data-lang', l);
+    try { localStorage.setItem('lockgate_lang', l); } catch (e) {}
+    syncLang();
+  });
   try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
     var saved = null; try { saved = localStorage.getItem('theme'); } catch (x) {}
-    if (!saved) { root.setAttribute('data-theme', e.matches ? 'dark' : 'light'); sync(); } }); } catch (e) {}
-  sync();
+    if (!saved) { root.setAttribute('data-theme', e.matches ? 'dark' : 'light'); syncTheme(); }
+  }); } catch (e) {}
+  syncLang();
 })();
 </script>
 </body>
