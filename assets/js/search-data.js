@@ -55,11 +55,8 @@ ninja.data = [{
           section: "News",},{id: "news-our-emnlp-2026-paper-rethinking-the-evaluation-of-efficiency-methods-for-multi-agent-systems-received-an-outstanding-paper-award",
           title: 'Our EMNLP 2026 paper Rethinking the Evaluation of Efficiency Methods for Multi-Agent Systems...',
           description: "",
-          section: "News",},{id: "news-anyjev-passed-1-6k-github-stars-and-182-forks",
-          title: 'AnyJev passed 1.6k GitHub stars and 182 forks.',
-          description: "",
-          section: "News",},{id: "news-our-paper-bellowskv-one-latent-for-many-layers-expanded-on-demand-was-accepted-to-iclr-2027",
-          title: 'Our paper BellowsKV: One Latent for Many Layers, Expanded on Demand was accepted...',
+          section: "News",},{id: "news-our-paper-bellowskv-one-latent-cache-for-many-layers-expanded-on-demand-was-accepted-to-iclr-2027",
+          title: 'Our paper BellowsKV: One Latent Cache for Many Layers, Expanded on Demand was...',
           description: "",
           section: "News",},{
         id: 'social-email',
