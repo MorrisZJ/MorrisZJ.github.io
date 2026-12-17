@@ -9,13 +9,13 @@ profile:
   image: prof_pic.jpg
   image_circular: false # crops the image to make it circular
 
-selected_papers: false # includes a list of papers marked as "selected={true}"
+selected_papers: true # includes a list of papers marked as "selected={true}"
 social: true # includes social icons at the bottom of the page
 
 announcements:
-  enabled: false # includes a list of news items
-  scrollable: true # adds a vertical scroll bar if there are more than 3 news items
-  limit: 5 # leave blank to include all the news in the `_news` folder
+  enabled: true # includes a list of news items
+  scrollable: false # adds a vertical scroll bar if there are more than 3 news items
+  limit: 2 # leave blank to include all the news in the `_news` folder
 
 latest_posts:
   enabled: false
@@ -32,7 +32,7 @@ latest_posts:
 <p class="home-intro">I work with <a href="https://hanjiechen.github.io/index.html">Hanjie Chen</a> in the <a href="https://hanjiechen.github.io/group.html">Chili Lab</a> on building efficient &amp; robust models and agentic systems.</p>
 
 <ul class="home-links">
-  <li><a href="/publications/"><span class="hl-name">publications</span><span class="hl-desc">EMNLP 2026 Outstanding Paper &middot; CVPR &middot; TMLR</span><span class="hl-arrow" aria-hidden="true">&rarr;</span></a></li>
+  <li><a href="/publications/"><span class="hl-name">publications</span><span class="hl-desc">EMNLP 2026 Outstanding Paper &middot; ICLR 2027 &middot; CVPR &middot; TMLR</span><span class="hl-arrow" aria-hidden="true">&rarr;</span></a></li>
   <li><a href="/code/"><span class="hl-name">code</span><span class="hl-desc">Software and paper artifacts</span><span class="hl-arrow" aria-hidden="true">&rarr;</span></a></li>
   <li><a href="/news/"><span class="hl-name">news</span><span class="hl-desc">Latest updates</span><span class="hl-arrow" aria-hidden="true">&rarr;</span></a></li>
   <li><a href="/assets/pdf/Jiamu_Zhang_CV.pdf"><span class="hl-name">cv</span><span class="hl-desc">PDF</span><span class="hl-arrow" aria-hidden="true">&rarr;</span></a></li>
