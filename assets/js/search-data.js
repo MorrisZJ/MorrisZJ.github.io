@@ -58,6 +58,9 @@ ninja.data = [{
           section: "News",},{id: "news-anyjev-passed-1-6k-github-stars-and-182-forks",
           title: 'AnyJev passed 1.6k GitHub stars and 182 forks.',
           description: "",
+          section: "News",},{id: "news-our-paper-bellowskv-one-latent-for-many-layers-expanded-on-demand-was-accepted-to-iclr-2027",
+          title: 'Our paper BellowsKV: One Latent for Many Layers, Expanded on Demand was accepted...',
+          description: "",
           section: "News",},{
         id: 'social-email',
         title: 'email',
