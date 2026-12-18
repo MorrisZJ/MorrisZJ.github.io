@@ -149,8 +149,8 @@
   </div>
 
   <div class="callout">
-    <p class="lang-en"><strong>Conservative Status Note:</strong> Only completed, verified single-chain runs are plotted below. On fixed <code>16K</code>, <code>KIVI-2</code> (<code>5.37&times;</code>) is already lossless (69.29% vs. BF16 69.13%), while <code>s60_02</code> (<code>13.90&times;</code>, 65.72%) sits in the extreme-compression regime (&minus;3.57 pp). Our conservative pure-<code>{0,2}</code> candidates (<code>s30_02</code> at 1.93b, <code>s40_02</code> at 1.65b) just completed <code>16K MATH-500</code> (<strong>94.8% @ 8.23&times;</strong> and <strong>93.2% @ 9.09&times;</strong>, plotted on the <code>MATH-500</code> tab); their 16K GPQA-D &amp; AIME-150 runs are still in progress and <strong>not plotted until verified</strong>.</p>
-    <p class="lang-zh"><strong>克制声明：</strong>本页仅展示已跑完并核验的单链实测数据。在固定 <code>16K</code> 上，<code>KIVI-2</code>（<code>5.37&times;</code>）本身已无损（69.29% vs BF16 69.13%），<code>s60_02</code>（<code>13.90&times;</code>，65.72%）处于极限压缩区（&minus;3.57 pp）。保守纯 <code>{0,2}</code> 档位（<code>s30_02</code> 1.93b、<code>s40_02</code> 1.65b）已率先跑完 <code>16K MATH-500</code>（<strong>94.8% @ 8.23&times;</strong> 与 <strong>93.2% @ 9.09&times;</strong>，已在 <code>MATH-500</code> 标签页绘制）；其 16K GPQA-D 与 AIME-150 仍在跑，<strong>出分前不予绘制或预判</strong>。</p>
+    <p class="lang-en"><strong>Conservative Status Note:</strong> Only completed, verified single-chain runs are plotted below. On fixed <code>16K</code>, <code>KIVI-2</code> (<code>5.37&times;</code>) is already lossless (69.29% vs. BF16 69.13%), while <code>s60_02</code> (<code>13.90&times;</code>, 65.72%) sits in the extreme-compression regime (&minus;3.57 pp). Our conservative pure-<code>{0,2}</code> candidates (<code>s30_02</code> at 1.93b, <code>s40_02</code> at 1.65b) have now completed both <code>16K MATH-500</code> (<strong>94.8% @ 8.23&times;</strong>, <strong>93.2% @ 9.09&times;</strong>) and <code>16K AIME-150 avg@4</code> (<strong>52.8% @ 8.50&times;</strong>, <strong>52.2% @ 9.31&times;</strong> — plotted on the <code>MATH-500</code> and <code>AIME-150</code> tabs); their 16K GPQA-D runs are finishing now and <strong>not plotted until verified</strong>.</p>
+    <p class="lang-zh"><strong>克制声明：</strong>本页仅展示已跑完并核验的单链实测数据。在固定 <code>16K</code> 上，<code>KIVI-2</code>（<code>5.37&times;</code>）本身已无损（69.29% vs BF16 69.13%），<code>s60_02</code>（<code>13.90&times;</code>，65.72%）处于极限压缩区（&minus;3.57 pp）。保守纯 <code>{0,2}</code> 档位（<code>s30_02</code> 1.93b、<code>s40_02</code> 1.65b）已完成 <code>16K MATH-500</code>（<strong>94.8% @ 8.23&times;</strong>、<strong>93.2% @ 9.09&times;</strong>）与 <code>16K AIME-150 avg@4</code>（<strong>52.8% @ 8.50&times;</strong>、<strong>52.2% @ 9.31&times;</strong>，已在对应标签页绘制）；其 16K GPQA-D 正在收尾，<strong>出分前不予绘制或预判</strong>。</p>
   </div>
 
   <!-- =================================================================== -->
@@ -197,10 +197,10 @@
       <td><code>Lockgate-Static</code> (<code>static_2bit_qat</code>, &lambda;=0.35)</td><td class="num">2.75b</td><td class="num">6.17&times;</td><td class="num">194 MB/seq <span class="dim">(22.0K)</span></td><td class="num">122.5M</td><td class="num best">95.80%</td><td class="num">56.69%</td><td class="num">53.17%</td><td class="num">68.55%</td>
     </tr>
     <tr>
-      <td><strong><code>Lockgate-Head s30_02</code></strong> (30% 0b + 70% 2b, &lambda;=0.10)</td><td class="num hi-ok">1.93b</td><td class="num hi-ok">8.23&times; <span class="dim">(MATH)</span></td><td class="num hi-ok">81 MB/seq <span class="dim">(9.22K)</span></td><td class="num hi-ok">33.9M <span class="dim">(MATH)</span></td><td class="num hi-ok">94.80% <span class="dim">(avg@1 95.0)</span></td><td class="num dim"><em>running</em></td><td class="num dim"><em>running</em></td><td class="num dim"><em>pending</em></td>
+      <td><strong><code>Lockgate-Head s30_02</code></strong> (30% 0b + 70% 2b, &lambda;=0.10)</td><td class="num hi-ok">1.93b</td><td class="num hi-ok">8.2&ndash;8.5&times;</td><td class="num hi-ok">81 / 212 MB <span class="dim">(M/A)</span></td><td class="num hi-ok">33.9 / 171.9M</td><td class="num hi-ok">94.80%</td><td class="num dim"><em>running</em></td><td class="num hi-ok">52.80%</td><td class="num dim"><em>pending</em></td>
     </tr>
     <tr>
-      <td><code>Lockgate-Head s40_02</code> (40% 0b + 60% 2b, &lambda;=0.10)</td><td class="num hi-ok">1.65b</td><td class="num hi-ok">9.09&times; <span class="dim">(MATH)</span></td><td class="num hi-ok">73 MB/seq <span class="dim">(8.35K)</span></td><td class="num hi-ok">32.0M <span class="dim">(MATH)</span></td><td class="num">93.20% <span class="dim">(avg@1 93.6)</span></td><td class="num dim"><em>running</em></td><td class="num dim"><em>running</em></td><td class="num dim"><em>pending</em></td>
+      <td><code>Lockgate-Head s40_02</code> (40% 0b + 60% 2b, &lambda;=0.10)</td><td class="num hi-ok">1.65b</td><td class="num hi-ok">9.1&ndash;9.3&times;</td><td class="num hi-ok">73 / 193 MB <span class="dim">(M/A)</span></td><td class="num hi-ok">32.0 / 162.4M</td><td class="num">93.20%</td><td class="num dim"><em>running</em></td><td class="num hi-ok">52.20%</td><td class="num dim"><em>pending</em></td>
     </tr>
     <tr>
       <td><code>TF Duo-KIVI2 s60_02</code> (zero-train, partial)</td><td class="num">1.10b</td><td class="num dim">11.2&ndash;12.8&times;</td><td class="num dim">60 / 83 MB/seq</td><td class="num dim">29.2 / 46.6M</td><td class="num">93.20%</td><td class="num">53.16%</td><td class="num dim">&ndash;</td><td class="num dim">&ndash;</td>
@@ -347,16 +347,16 @@
     },
     {
       id: "s30_02_16k", label: "Lockgate s30_02 (1.93b, NEW)", group: "qat2d", shape: "star", color: "#1b7f58",
-      archB: 1.93, effMT: 33.9,
-      acc: { macro: null, math: 94.80, gpqa: null, aime: null },
-      pk:  { macro: null, math: 9.22, gpqa: null, aime: null },
+      archB: 1.93, effMT: null,
+      acc: { macro: null, math: 94.80, gpqa: null, aime: 52.80 },
+      pk:  { macro: null, math: 9.22, gpqa: null, aime: 24.10 },
       dx: 10, dy: -12
     },
     {
       id: "s40_02_16k", label: "Lockgate s40_02 (1.65b, NEW)", group: "qat2d", shape: "star", color: "#1b7f58",
-      archB: 1.65, effMT: 32.0,
-      acc: { macro: null, math: 93.20, gpqa: null, aime: null },
-      pk:  { macro: null, math: 8.35, gpqa: null, aime: null },
+      archB: 1.65, effMT: null,
+      acc: { macro: null, math: 93.20, gpqa: null, aime: 52.20 },
+      pk:  { macro: null, math: 8.35, gpqa: null, aime: 22.00 },
       dx: -10, dy: 15
     },
     {
@@ -646,8 +646,8 @@
         "Dense BF16 (" + bfPt.yVal.toFixed(1) + "%)"));
     }
 
-    // Target zone (unverified) on 16K Macro/GPQA/AIME (MATH-500 already plots s30_02 & s40_02)
-    if (opts.showTargetZone && metric !== "math" && bfPt) {
+    // Target zone (unverified) on 16K Macro/GPQA (MATH-500 & AIME-150 already plot s30_02 & s40_02)
+    if (opts.showTargetZone && metric !== "math" && metric !== "aime" && bfPt) {
       var kiviPt = pts.find(function (p) { return p.d.group === "kivi"; });
       var refY = kiviPt ? Math.max(bfPt.yVal, kiviPt.yVal) : bfPt.yVal;
       var tx1 = sx(7.5), tx2 = sx(11.2), ty1 = sy(Math.min(yMax - 0.5, refY + 1.4)), ty2 = sy(Math.max(yMin + 1, refY - 1.2));
