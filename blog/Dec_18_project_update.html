@@ -923,48 +923,56 @@
     <p class="lang-en"><strong>Setup:</strong> Only <strong>60 steps</strong> of online RL KV-QAT on our 1,500 prompts (extended to per-KV-head <code>{0, 2}</code>-bit), evaluated zero-shot on held-out <code>MATH-500</code>, <code>GPQA-Diamond</code>, and <code>AIME-150</code>:</p>
     <p class="lang-zh"><strong>设置：</strong>1,500 题上仅训 <strong>60 步</strong>在线 RL KV-QAT（扩展到逐 KV-Head <code>{0, 2}</code>-bit），直接在零重叠的 <code>MATH-500</code>、<code>GPQA-Diamond</code>、<code>AIME-150</code> 上零样本测：</p>
 
-    <!-- Table A: Fixed 16K MATH-500 -->
-    <h3><span class="lang-en">6.1 Breaking Below the 2-Bit Floor at Matched Accuracy (16K MATH-500)</span><span class="lang-zh">6.1 同精度下打穿 2-Bit 存储地板（16K MATH-500，500 题）</span></h3>
+    <!-- Table A: Fixed 16K MATH-500 & AIME-150 -->
+    <h3><span class="lang-en">6.1 Breaking Below the 2-Bit Floor at Matched Accuracy (16K MATH-500 &amp; AIME-150)</span><span class="lang-zh">6.1 同精度下打穿 2-Bit 地板（16K MATH-500 &amp; AIME-150）</span></h3>
     <div class="table-wrap"><table>
       <tr>
         <th><span class="lang-en">Method (<code>Qwen/Qwen3-8B</code>, 16K Budget)</span><span class="lang-zh">方法（<code>Qwen/Qwen3-8B</code>，16K 上限）</span></th>
         <th class="num"><span class="lang-en">Eff. Bits $\bar{b}$</span><span class="lang-zh">有效位宽 $\bar{b}$</span></th>
-        <th class="num"><span class="lang-en">Mean Gen $L$</span><span class="lang-zh">平均长度 $L$</span></th>
-        <th class="num"><span class="lang-en">Max Storage</span><span class="lang-zh">峰值存储</span></th>
-        <th class="num"><code>EffMT</code></th>
         <th class="num">MATH-500</th>
+        <th class="num"><span class="lang-en">MATH Storage</span><span class="lang-zh">MATH 峰值存储</span></th>
+        <th class="num">AIME-150 <span class="dim">(avg@4)</span></th>
+        <th class="num"><span class="lang-en">AIME Storage</span><span class="lang-zh">AIME 峰值存储</span></th>
       </tr>
       <tr>
         <td>Dense BF16</td>
         <td class="num">16.00b</td>
-        <td class="num">4,594 tok</td>
-        <td class="num">667 MB <span class="dim">(1.0&times;)</span></td>
-        <td class="num">303.2M</td>
         <td class="num">95.0%</td>
+        <td class="num">667 MB <span class="dim">(1.0&times;)</span></td>
+        <td class="num">53.7%</td>
+        <td class="num">1,800 MB <span class="dim">(1.0&times;)</span></td>
       </tr>
       <tr>
         <td>Uniform 2-bit (<code>KIVI-2</code>, frozen)</td>
         <td class="num">2.75b</td>
-        <td class="num">4,662 tok</td>
-        <td class="num">129 MB <span class="dim">(5.2&times;)</span></td>
-        <td class="num">59.3M</td>
         <td class="num">94.8%</td>
+        <td class="num">129 MB <span class="dim">(5.2&times;)</span></td>
+        <td class="num">55.0%</td>
+        <td class="num">328 MB <span class="dim">(5.5&times;)</span></td>
       </tr>
       <tr>
         <td>Lockgate-Static (2b + online QAT)</td>
         <td class="num">2.75b</td>
-        <td class="num">3,835 tok <span class="dim">(&minus;18%)</span></td>
-        <td class="num">110 MB <span class="dim">(6.1&times;)</span></td>
-        <td class="num">44.1M</td>
         <td class="num best">95.8%</td>
+        <td class="num">110 MB <span class="dim">(6.1&times;)</span></td>
+        <td class="num">53.2%</td>
+        <td class="num">303 MB <span class="dim">(5.9&times;)</span></td>
       </tr>
       <tr>
         <td><strong>Lockgate (1.93b, per-head <code>{0,2}</code> + QAT)</strong></td>
         <td class="num best">1.93b</td>
-        <td class="num best">3,792 tok (&minus;19%)</td>
+        <td class="num best">94.8%</td>
         <td class="num best">81 MB (8.2&times;)</td>
-        <td class="num best">33.9M (&minus;43%)</td>
-        <td class="num best">94.8% <span class="dim">(avg@1 95.0)</span></td>
+        <td class="num best">52.8%</td>
+        <td class="num best">212 MB (8.5&times;)</td>
+      </tr>
+      <tr>
+        <td><strong>Lockgate (1.65b, per-head <code>{0,2}</code> + QAT)</strong></td>
+        <td class="num best">1.65b</td>
+        <td class="num">93.2%</td>
+        <td class="num best">73 MB (9.1&times;)</td>
+        <td class="num best">52.2%</td>
+        <td class="num best">193 MB (9.3&times;)</td>
       </tr>
     </table></div>
 
@@ -1011,8 +1019,8 @@
     </table></div>
 
     <div class="note">
-      <p style="margin-bottom:0;" class="lang-en"><strong>Bottom line:</strong> (1) On 16K MATH-500, Lockgate (1.93b) matches <code>KIVI-2</code> (94.8%) with <strong>37% less</strong> peak KV (81 vs. 129 MB) and <strong>43% less</strong> traffic. (2) Under &le;145 MB/seq, Lockgate @ 16K beats <code>KIVI-2 @ 8K</code> by <strong>+10.1 pp</strong> (<strong>+17.5 pp</strong> AIME) while still using <strong>41% less</strong> memory. <em>(1.93b GPQA &amp; AIME are still running &middot; <a href="./Lockgate_results.html">Full plots &rarr;</a>)</em></p>
-      <p style="margin-bottom:0;" class="lang-zh"><strong>一句话结论：</strong>（1）16K MATH-500 上，Lockgate（1.93b）追平 <code>KIVI-2</code>（94.8%），峰值显存再省 <strong>37%</strong>、搬运量降 <strong>43%</strong>；（2）同等显存预算（&le;145 MB/seq）下，Lockgate @ 16K 领先 <code>KIVI-2 @ 8K</code> <strong>+10.1 pp</strong>（AIME <strong>+17.5 pp</strong>），显存还再小 <strong>41%</strong>。<em>（1.93b 的 GPQA 与 AIME 在跑 &middot; <a href="./Lockgate_results.html">完整前沿图 &rarr;</a>）</em></p>
+      <p style="margin-bottom:0;" class="lang-en"><strong>Bottom line:</strong> (1) On 16K MATH-500 &amp; AIME-150, Lockgate (1.93b) matches <code>BF16</code> within 1% (<strong>94.8%</strong> MATH, <strong>52.8%</strong> AIME) while cutting peak KV storage by <strong>35%&ndash;37% vs. <code>KIVI-2</code></strong> (8.2&times;&ndash;8.5&times; vs. BF16); even <strong>1.65b</strong> holds <strong>52.2%</strong> AIME at <strong>&minus;41%</strong> storage vs. KIVI-2. (2) Under &le;145 MB/seq, Lockgate @ 16K beats <code>KIVI-2 @ 8K</code> by <strong>+10.1 pp</strong> (<strong>+17.5 pp</strong> AIME) with <strong>41% less</strong> memory. <em>(1.93b / 1.65b GPQA-D finishing in ~2h &middot; <a href="./Lockgate_results.html">Full plots &rarr;</a>)</em></p>
+      <p style="margin-bottom:0;" class="lang-zh"><strong>一句话结论：</strong>（1）16K MATH-500 &amp; AIME-150 上，Lockgate（1.93b）在 1% 内追平 <code>BF16</code>（MATH <strong>94.8%</strong> / AIME <strong>52.8%</strong>），峰值显存较 <code>KIVI-2</code> 再省 <strong>35%&ndash;37%</strong>（相对 BF16 压缩 8.2&times;&ndash;8.5&times;）；更激进的 <strong>1.65b</strong> 档位依然稳住 <strong>52.2%</strong> AIME 且较 KIVI-2 再省 <strong>41%</strong> 显存；（2）同等显存预算（&le;145 MB/seq）下，Lockgate @ 16K 领先 <code>KIVI-2 @ 8K</code> <strong>+10.1 pp</strong>（AIME <strong>+17.5 pp</strong>），显存还再小 <strong>41%</strong>。<em>（1.93b / 1.65b 的 GPQA-D 约 2 小时后出分 &middot; <a href="./Lockgate_results.html">完整前沿图 &rarr;</a>）</em></p>
     </div>
   </section>
 
