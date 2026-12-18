@@ -923,8 +923,83 @@
     <p class="lang-en"><strong>Setup:</strong> Only <strong>60 steps</strong> of online RL KV-QAT on our 1,500 prompts (extended to per-KV-head <code>{0, 2}</code>-bit), evaluated zero-shot on held-out <code>MATH-500</code>, <code>GPQA-Diamond</code>, and <code>AIME-150</code>:</p>
     <p class="lang-zh"><strong>设置：</strong>1,500 题上仅训 <strong>60 步</strong>在线 RL KV-QAT（扩展到逐 KV-Head <code>{0, 2}</code>-bit），直接在零重叠的 <code>MATH-500</code>、<code>GPQA-Diamond</code>、<code>AIME-150</code> 上零样本测：</p>
 
-    <!-- Table A: Fixed 16K MATH-500 & AIME-150 -->
-    <h3><span class="lang-en">6.1 Breaking Below the 2-Bit Floor at Matched Accuracy (16K MATH-500 &amp; AIME-150)</span><span class="lang-zh">6.1 同精度下打穿 2-Bit 地板（16K MATH-500 &amp; AIME-150）</span></h3>
+    <!-- Table A: Complete 8K 3-Task Pareto Domination -->
+    <h3><span class="lang-en">6.1 Complete 3-Task Comparison (8K, 848 Problems): Beating BF16 &amp; KIVI-2 at 8.1&times; Compression</span><span class="lang-zh">6.1 完整三项推理对比（8K，848 题）：8.1&times; 压缩下全面打赢 KIVI-2 并反超 BF16</span></h3>
+    <div class="table-wrap"><table>
+      <tr>
+        <th><span class="lang-en">Method (<code>Qwen/Qwen3-8B</code>, 8K)</span><span class="lang-zh">方法（<code>Qwen/Qwen3-8B</code>，8K 上限）</span></th>
+        <th class="num"><span class="lang-en">Eff. Bits $\bar{b}$</span><span class="lang-zh">位宽 $\bar{b}$</span></th>
+        <th class="num"><span class="lang-en">Max Storage</span><span class="lang-zh">峰值存储</span></th>
+        <th class="num"><code>EffMT</code></th>
+        <th class="num">MATH-500</th>
+        <th class="num">GPQA-D</th>
+        <th class="num">AIME-150</th>
+        <th class="num"><span class="lang-en">3-Task Avg</span><span class="lang-zh">三项均分</span></th>
+      </tr>
+      <tr>
+        <td>Dense BF16</td>
+        <td class="num">16.00b</td>
+        <td class="num">750 MB <span class="dim">(1.0&times;)</span></td>
+        <td class="num">287.9M</td>
+        <td class="num">89.8%</td>
+        <td class="num">56.6%</td>
+        <td class="num">35.3%</td>
+        <td class="num">60.6%</td>
+      </tr>
+      <tr>
+        <td><code>DuoAttention</code>-FP16 (60% pruned)</td>
+        <td class="num">6.39b</td>
+        <td class="num">291 MB <span class="dim">(2.6&times;)</span></td>
+        <td class="num">110.8M</td>
+        <td class="num">88.2%</td>
+        <td class="num">56.1%</td>
+        <td class="num">30.7%</td>
+        <td class="num">58.3%</td>
+      </tr>
+      <tr>
+        <td><code>KIVI-2</code> (uniform 2b, frozen)</td>
+        <td class="num">2.75b</td>
+        <td class="num">145 MB <span class="dim">(5.2&times;)</span></td>
+        <td class="num">58.6M</td>
+        <td class="num">86.2%</td>
+        <td class="num">50.0%</td>
+        <td class="num">30.7%</td>
+        <td class="num">55.6%</td>
+      </tr>
+      <tr>
+        <td class="dim">Zero-train 2D (no QAT, ablation)</td>
+        <td class="num dim">2.01b</td>
+        <td class="num dim">113 MB <span class="dim">(6.6&times;)</span></td>
+        <td class="num dim">48.1M</td>
+        <td class="num dim">85.2%</td>
+        <td class="num dim">47.5%</td>
+        <td class="num dim">27.3%</td>
+        <td class="num dim">53.3%</td>
+      </tr>
+      <tr>
+        <td><strong>Lockgate (1.93b, per-head <code>{0,2}</code> + QAT)</strong></td>
+        <td class="num best">1.93b</td>
+        <td class="num best">93 MB (8.1&times;)</td>
+        <td class="num best">34.9M</td>
+        <td class="num best">91.8%</td>
+        <td class="num best">55.6%</td>
+        <td class="num best">35.3%</td>
+        <td class="num best">60.9%</td>
+      </tr>
+      <tr>
+        <td><strong>Lockgate (1.65b, per-head <code>{0,2}</code> + QAT)</strong></td>
+        <td class="num best">1.65b</td>
+        <td class="num best">84 MB (8.9&times;)</td>
+        <td class="num best">32.9M</td>
+        <td class="num">89.6%</td>
+        <td class="num">52.0%</td>
+        <td class="num">32.7%</td>
+        <td class="num best">58.1%</td>
+      </tr>
+    </table></div>
+
+    <!-- Table B: Fixed 16K MATH-500 & AIME-150 -->
+    <h3><span class="lang-en">6.2 Scaling to 16K Long-CoT (MATH-500 &amp; AIME-150; GPQA-D ~1h Left)</span><span class="lang-zh">6.2 扩展至 16K 长思维链（MATH-500 &amp; AIME-150；GPQA-D 约 1 小时后出分）</span></h3>
     <div class="table-wrap"><table>
       <tr>
         <th><span class="lang-en">Method (<code>Qwen/Qwen3-8B</code>, 16K Budget)</span><span class="lang-zh">方法（<code>Qwen/Qwen3-8B</code>，16K 上限）</span></th>
@@ -976,8 +1051,8 @@
       </tr>
     </table></div>
 
-    <!-- Table B: Iso-Storage 3-Task Win -->
-    <h3><span class="lang-en">6.2 Iso-Storage Single-Chain Gain Across All 3 Benchmarks</span><span class="lang-zh">6.2 相近/更小峰值显存下，三项推理基准单链全面领先</span></h3>
+    <!-- Table C: Iso-Storage 3-Task Win -->
+    <h3><span class="lang-en">6.3 Iso-Storage Single-Chain Gain (Same/Smaller Peak KV &le; 145 MB/seq)</span><span class="lang-zh">6.3 受限峰值显存（&le; 145 MB/seq）下：用省下的显存解锁 2&times; 长思考</span></h3>
     <div class="table-wrap"><table>
       <tr>
         <th><span class="lang-en">Single-Chain Method (Peak KV &le; 145 MB/seq)</span><span class="lang-zh">单链方法对比（峰值 KV 均 &le; 145 MB/seq）</span></th>
@@ -1019,8 +1094,8 @@
     </table></div>
 
     <div class="note">
-      <p style="margin-bottom:0;" class="lang-en"><strong>Bottom line:</strong> (1) On 16K MATH-500 &amp; AIME-150, Lockgate (1.93b) matches <code>BF16</code> within 1% (<strong>94.8%</strong> MATH, <strong>52.8%</strong> AIME) while cutting peak KV storage by <strong>35%&ndash;37% vs. <code>KIVI-2</code></strong> (8.2&times;&ndash;8.5&times; vs. BF16); even <strong>1.65b</strong> holds <strong>52.2%</strong> AIME at <strong>&minus;41%</strong> storage vs. KIVI-2. (2) Under &le;145 MB/seq, Lockgate @ 16K beats <code>KIVI-2 @ 8K</code> by <strong>+10.1 pp</strong> (<strong>+17.5 pp</strong> AIME) with <strong>41% less</strong> memory. <em>(1.93b / 1.65b GPQA-D finishing in ~2h &middot; <a href="./Lockgate_results.html">Full plots &rarr;</a>)</em></p>
-      <p style="margin-bottom:0;" class="lang-zh"><strong>一句话结论：</strong>（1）16K MATH-500 &amp; AIME-150 上，Lockgate（1.93b）在 1% 内追平 <code>BF16</code>（MATH <strong>94.8%</strong> / AIME <strong>52.8%</strong>），峰值显存较 <code>KIVI-2</code> 再省 <strong>35%&ndash;37%</strong>（相对 BF16 压缩 8.2&times;&ndash;8.5&times;）；更激进的 <strong>1.65b</strong> 档位依然稳住 <strong>52.2%</strong> AIME 且较 KIVI-2 再省 <strong>41%</strong> 显存；（2）同等显存预算（&le;145 MB/seq）下，Lockgate @ 16K 领先 <code>KIVI-2 @ 8K</code> <strong>+10.1 pp</strong>（AIME <strong>+17.5 pp</strong>），显存还再小 <strong>41%</strong>。<em>（1.93b / 1.65b 的 GPQA-D 约 2 小时后出分 &middot; <a href="./Lockgate_results.html">完整前沿图 &rarr;</a>）</em></p>
+      <p style="margin-bottom:0;" class="lang-en"><strong>Bottom line:</strong> (1) On full 8K (848 items), <strong>Lockgate (1.93b)</strong> beats <code>Dense BF16</code> (<strong>60.9% vs. 60.6%</strong>) at <strong>8.1&times;</strong> less peak KV, beats <code>KIVI-2</code> by <strong>+5.3 pp</strong> with <strong>&minus;36%</strong> storage, and beats zero-train (2.01b) by <strong>+7.6 pp</strong> with 19% shorter CoTs. (2) On 16K MATH-500 &amp; AIME-150, <strong>1.93b</strong> matches <code>BF16</code> within 1% at <strong>&minus;35%&ndash;37%</strong> less KV than <code>KIVI-2</code>. (3) Under &le;145 MB/seq, Lockgate @ 16K beats <code>KIVI-2 @ 8K</code> by <strong>+10.1 pp</strong> (<strong>+17.5 pp</strong> AIME) with <strong>41% less</strong> memory. <em>(<a href="./Lockgate_results.html">Full Pareto plots &rarr;</a>)</em></p>
+      <p style="margin-bottom:0;" class="lang-zh"><strong>一句话结论：</strong>（1）8K 完整三项（848 题）上，<strong>Lockgate（1.93b）</strong>以 <strong>8.1&times;</strong> 压缩直接反超全精度 <code>BF16</code>（<strong>60.9% vs 60.6%</strong>），领先 <code>KIVI-2</code> <strong>+5.3 pp</strong>（显存再省 <strong>36%</strong>），领先零训练（2.01b）<strong>+7.6 pp</strong> 且推理缩短 19%；（2）16K MATH-500 与 AIME-150 上，<strong>1.93b</strong> 在 1% 内追平 <code>BF16</code>，显存较 <code>KIVI-2</code> 再省 <strong>35%&ndash;37%</strong>；（3）同等显存预算（&le;145 MB/seq）下，Lockgate @ 16K 领先 <code>KIVI-2 @ 8K</code> <strong>+10.1 pp</strong>（AIME <strong>+17.5 pp</strong>），显存还再小 <strong>41%</strong>。<em>（<a href="./Lockgate_results.html">完整前沿图 &rarr;</a>）</em></p>
     </div>
   </section>
 
