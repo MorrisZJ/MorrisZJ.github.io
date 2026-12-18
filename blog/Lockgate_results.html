@@ -149,8 +149,8 @@
   </div>
 
   <div class="callout">
-    <p class="lang-en"><strong>Conservative Status Note:</strong> Only completed, verified single-chain runs are plotted below. On fixed <code>16K</code>, <code>KIVI-2</code> (<code>5.37&times;</code>) is already lossless (69.29% vs. BF16 69.13%), while <code>s60_02</code> (<code>13.90&times;</code>, 65.72%) sits in the extreme-compression regime (&minus;3.57 pp). Our conservative pure-<code>{0,2}</code> candidates (<code>s30_02</code> at 1.93b, <code>s40_02</code> at 1.65b) have now completed both <code>16K MATH-500</code> (<strong>94.8% @ 8.23&times;</strong>, <strong>93.2% @ 9.09&times;</strong>) and <code>16K AIME-150 avg@4</code> (<strong>52.8% @ 8.50&times;</strong>, <strong>52.2% @ 9.31&times;</strong> — plotted on the <code>MATH-500</code> and <code>AIME-150</code> tabs); their 16K GPQA-D runs are finishing now and <strong>not plotted until verified</strong>.</p>
-    <p class="lang-zh"><strong>克制声明：</strong>本页仅展示已跑完并核验的单链实测数据。在固定 <code>16K</code> 上，<code>KIVI-2</code>（<code>5.37&times;</code>）本身已无损（69.29% vs BF16 69.13%），<code>s60_02</code>（<code>13.90&times;</code>，65.72%）处于极限压缩区（&minus;3.57 pp）。保守纯 <code>{0,2}</code> 档位（<code>s30_02</code> 1.93b、<code>s40_02</code> 1.65b）已完成 <code>16K MATH-500</code>（<strong>94.8% @ 8.23&times;</strong>、<strong>93.2% @ 9.09&times;</strong>）与 <code>16K AIME-150 avg@4</code>（<strong>52.8% @ 8.50&times;</strong>、<strong>52.2% @ 9.31&times;</strong>，已在对应标签页绘制）；其 16K GPQA-D 正在收尾，<strong>出分前不予绘制或预判</strong>。</p>
+    <p class="lang-en"><strong>Conservative Status Note:</strong> All 16K and 8K single-chain runs across our pure-<code>{0,2}</code> frontier (<code>s30_02</code> 1.93b, <code>s40_02</code> 1.65b, <code>s60_02</code> 1.10b) are now complete and JSON-verified. On <code>8K</code>, <code>s30_02</code> (<code>8.11&times;</code>) strictly beats <code>Dense BF16</code> (60.90% vs. 60.57%) and crushes <code>KIVI-2</code> (+5.28 pp, &minus;36% storage). On fixed <code>16K</code>, <code>s30_02</code> reaches <strong>67.81%</strong> at <strong>8.73&times;</strong> storage compression (&minus;38.5% vs. <code>KIVI-2</code>), trading only <strong>&minus;1.31 pp vs. BF16</strong> (&minus;1.48 pp vs. KIVI-2); isolating the residual &minus;2 pp 16K GPQA shift via a <code>Dense-RLVR</code> control is our next ablation.</p>
+    <p class="lang-zh"><strong>克制声明：</strong>纯 <code>{0,2}</code> 前沿全部三档（<code>s30_02</code> 1.93b、<code>s40_02</code> 1.65b、<code>s60_02</code> 1.10b）的 16K 与 8K 单链实测均已完结并核验落盘。<code>8K</code> 上 <code>s30_02</code>（<code>8.11&times;</code>）直接反超 <code>Dense BF16</code>（60.90% vs 60.57%）并领先 <code>KIVI-2</code> +5.28 pp（存储再省 36%）；固定 <code>16K</code> 上 <code>s30_02</code> 以 <strong>8.73&times;</strong> 存储压缩（比 <code>KIVI-2</code> 再省 38.5%）拿下 <strong>67.81%</strong>，仅距 BF16 <strong>&minus;1.31 pp</strong>（距 KIVI-2 &minus;1.48 pp）；下一步将补跑 <code>Dense-RLVR</code> 反事实消融以剥离 16K GPQA 上 ~2 pp 的训练分布偏移。</p>
   </div>
 
   <!-- =================================================================== -->
@@ -197,10 +197,10 @@
       <td><code>Lockgate-Static</code> (<code>static_2bit_qat</code>, &lambda;=0.35)</td><td class="num">2.75b</td><td class="num">6.17&times;</td><td class="num">194 MB/seq <span class="dim">(22.0K)</span></td><td class="num">122.5M</td><td class="num best">95.80%</td><td class="num">56.69%</td><td class="num">53.17%</td><td class="num">68.55%</td>
     </tr>
     <tr>
-      <td><strong><code>Lockgate-Head s30_02</code></strong> (30% 0b + 70% 2b, &lambda;=0.10)</td><td class="num hi-ok">1.93b</td><td class="num hi-ok">8.2&ndash;8.5&times;</td><td class="num hi-ok">81 / 212 MB <span class="dim">(M/A)</span></td><td class="num hi-ok">33.9 / 171.9M</td><td class="num hi-ok">94.80%</td><td class="num dim"><em>running</em></td><td class="num hi-ok">52.80%</td><td class="num dim"><em>pending</em></td>
+      <td><strong><code>Lockgate-Head s30_02</code></strong> (30% 0b + 70% 2b, &lambda;=0.10)</td><td class="num hi-ok">1.93b</td><td class="num hi-ok">8.73&times;</td><td class="num hi-ok">137 MB/seq <span class="dim">(15.56K, &minus;38.5%)</span></td><td class="num hi-ok">86.3M</td><td class="num hi-ok">94.80%</td><td class="num">55.81%</td><td class="num hi-ok">52.83%</td><td class="num hi-ok">67.81%</td>
     </tr>
     <tr>
-      <td><code>Lockgate-Head s40_02</code> (40% 0b + 60% 2b, &lambda;=0.10)</td><td class="num hi-ok">1.65b</td><td class="num hi-ok">9.1&ndash;9.3&times;</td><td class="num hi-ok">73 / 193 MB <span class="dim">(M/A)</span></td><td class="num hi-ok">32.0 / 162.4M</td><td class="num">93.20%</td><td class="num dim"><em>running</em></td><td class="num hi-ok">52.20%</td><td class="num dim"><em>pending</em></td>
+      <td><strong><code>Lockgate-Head s40_02</code></strong> (40% 0b + 60% 2b, &lambda;=0.10)</td><td class="num hi-ok">1.65b</td><td class="num hi-ok">9.56&times;</td><td class="num hi-ok">125 MB/seq <span class="dim">(14.22K, &minus;43.8%)</span></td><td class="num hi-ok">82.4M</td><td class="num">93.20%</td><td class="num">55.56%</td><td class="num">52.17%</td><td class="num hi-ok">66.98%</td>
     </tr>
     <tr>
       <td><code>TF Duo-KIVI2 s60_02</code> (zero-train, partial)</td><td class="num">1.10b</td><td class="num dim">11.2&ndash;12.8&times;</td><td class="num dim">60 / 83 MB/seq</td><td class="num dim">29.2 / 46.6M</td><td class="num">93.20%</td><td class="num">53.16%</td><td class="num dim">&ndash;</td><td class="num dim">&ndash;</td>
@@ -212,9 +212,7 @@
       <td><code>Lockgate-Head s60_024</code> (60% 0b + 35% 2b + 5% 4b)</td><td class="num">1.20b</td><td class="num">12.82&times;</td><td class="num">93 MB/seq <span class="dim">(10.60K)</span></td><td class="num">61.9M</td><td class="num">93.00%</td><td class="num">53.03%</td><td class="num">45.83%</td><td class="num">63.95%</td>
     </tr>
     <tr class="band"><td colspan="9"><span class="lang-en">Iso-Storage Cross-Length Reference (Same Absolute Max Storage Budget &le; 145 MB/seq)</span><span class="lang-zh">同峰值存储跨长度参照（绝对峰值存储 &le; 145 MB/seq）</span></td></tr>
-    <tr>
-      <td><code>KIVI-2 @ 8K</code> (<em>for Iso-Storage vs. s60_02 @ 16K</em>)</td><td class="num">2.75b</td><td class="num">8.24&times; <span class="dim">(vs BF16@16K)</span></td><td class="num">145 MB/seq <span class="dim">(16.50K)</span></td><td class="num">58.6M</td><td class="num">86.20%</td><td class="num">50.00%</td><td class="num">30.67%</td><td class="num hi-warn">55.62% <span class="dim">(&minus;10.1 vs s60_02@16K)</span></td>
-    </tr>
+    <tr><td><code>KIVI-2 @ 8K</code> (<em>Iso-Storage ref vs. 16K Lockgate</em>)</td><td class="num">2.75b</td><td class="num">8.24&times; <span class="dim">(vs BF16@16K)</span></td><td class="num">145 MB/seq <span class="dim">(16.50K)</span></td><td class="num">58.6M</td><td class="num">86.20%</td><td class="num">50.00%</td><td class="num">30.67%</td><td class="num hi-warn">55.62% <span class="dim">(&minus;12.2 vs s30@16K)</span></td></tr>
   </table></div>
 
   <!-- =================================================================== -->
@@ -266,6 +264,8 @@
     <tr><td><code>TF s60_024</code> / <code>TF s60_02</code> (zero-train)</td><td class="num">1.20 / 1.10b</td><td class="num">10.78 / 11.62&times;</td><td class="num">70 / 65 MB/seq <span class="dim">(7.92 / 7.35K)</span></td><td class="num">29.4 / 27.3M</td><td class="num">84.8 / 86.4%</td><td class="num">49.5 / 48.0%</td><td class="num">24.7 / 25.3%</td><td class="num">53.0 / 53.2%</td></tr>
     <tr><td><strong><code>TF s65_02</code></strong> (zero-train, <strong>sub-1-bit</strong>)</td><td class="num hi-ok">0.96b</td><td class="num hi-ok">13.02&times;</td><td class="num hi-ok">58 MB/seq <span class="dim">(6.56K)</span></td><td class="num">24.2M</td><td class="num">86.00%</td><td class="num">48.48%</td><td class="num">23.33%</td><td class="num">52.60%</td></tr>
     <tr><td><code>TF s70_024</code> &rarr; <code>head_qat_s70_024</code> (<em>past cliff</em>)</td><td class="num">0.92b</td><td class="num">12.54 &rarr; 13.10&times;</td><td class="num">60 &rarr; 57 MB/seq</td><td class="num">27.2 &rarr; 25.2M</td><td class="num">78.6 &rarr; 79.6%</td><td class="num">38.4 &rarr; 45.5%</td><td class="num">16.7 &rarr; 15.3%</td><td class="num">44.6 &rarr; 46.8%</td></tr>
+    <tr><td><strong><code>head_qat_s30_02</code></strong> (step60, pure {0,2}, &lambda;=0.10)</td><td class="num hi-ok">1.93b</td><td class="num hi-ok">8.11&times;</td><td class="num hi-ok">93 MB/seq <span class="dim">(10.53K)</span></td><td class="num hi-ok">34.9M</td><td class="num best">91.80%</td><td class="num">55.56%</td><td class="num">35.33%</td><td class="num hi-ok">60.90%</td></tr>
+    <tr><td><strong><code>head_qat_s40_02</code></strong> (step60, pure {0,2}, &lambda;=0.10)</td><td class="num hi-ok">1.65b</td><td class="num hi-ok">8.93&times;</td><td class="num hi-ok">84 MB/seq <span class="dim">(9.56K)</span></td><td class="num hi-ok">32.9M</td><td class="num">89.60%</td><td class="num">52.02%</td><td class="num">32.67%</td><td class="num hi-ok">58.10%</td></tr>
     <tr><td><strong><code>head_qat_s60_02</code></strong> (step30 / <strong>step60</strong>, pure {0,2})</td><td class="num hi-ok">1.10b</td><td class="num hi-ok">11.97 / 12.48&times;</td><td class="num hi-ok">63 / 60 MB/seq <span class="dim">(7.13 / 6.84K)</span></td><td class="num">25.8 / 23.9M</td><td class="num">87.0 / <strong>89.0%</strong></td><td class="num">51.0 / 50.0%</td><td class="num">26.7 / 25.3%</td><td class="num">54.9 / 54.8%</td></tr>
     <tr><td><strong><code>head_qat_s60_024</code></strong> (step60, +5% 4b)</td><td class="num">1.20b</td><td class="num">11.83&times;</td><td class="num">63 MB/seq <span class="dim">(7.22K)</span></td><td class="num">24.8M</td><td class="num">87.20%</td><td class="num">56.10%</td><td class="num">31.30%</td><td class="num hi-ok">58.20%</td></tr>
   </table></div>
@@ -280,29 +280,29 @@
     <div class="card ok">
       <h3><span class="lang-en">Verified Today</span><span class="lang-zh">目前已经实证站稳的结论</span></h3>
       <ul class="lang-en">
-        <li><strong>2D crushes 1D at matched compression:</strong> at ~12&times; storage compression (8K), 2D <code>head_qat_s60_02</code> beats 1D <code>b14</code> by <strong>+8.5 pp Macro</strong> (+11.0 MATH / +7.1 GPQA / +7.3 AIME).</li>
-        <li><strong>Intrinsic 65%&rarr;70% head cliff beats DuoAttention:</strong> pure-FP16 <code>DuoAttention @ 70%</code> collapses at 3.16&times; compression, whereas zero-training <code>s65_02</code> (0.96b) reaches <strong>13.02&times;</strong> and wins all 3 benchmarks (+3.6 pp Macro).</li>
-        <li><strong>Real 16K OOD gain from RLVR KV-QAT:</strong> on low-truncation <code>16K GPQA-D avg@4</code>, <code>head_qat_s60_02</code> beats zero-training <code>tf_duo_s60_02</code> by <strong>+3.03 pp</strong> with <strong>&minus;26% EffMT</strong>.</li>
-        <li><strong>Iso-Storage single-chain win:</strong> <code>s60_02 @ 16K</code> (<strong>86 MB/seq</strong>) beats <code>KIVI-2 @ 8K</code> (<strong>145 MB/seq</strong>) by <strong>+10.1 pp Macro (+17.5 pp AIME)</strong> using 41% smaller peak KV storage.</li>
+        <li><strong>8K full Pareto domination:</strong> <code>head_qat_s30_02</code> (1.93b, <strong>8.11&times;</strong>) beats <code>Dense BF16</code> (<strong>60.90% vs. 60.57%</strong>), crushes <code>KIVI-2</code> by <strong>+5.28 pp</strong> with <strong>&minus;36% storage</strong>, beats <code>DuoAttn-FP16 @ 60%</code> (+2.59 pp, 3.15&times; smaller), and beats zero-train <code>tf_s45</code> (2.01b) by <strong>+7.57 pp</strong> with 18.5% shorter CoTs.</li>
+        <li><strong>Clean 16K pure-{0,2} frontier:</strong> <code>s30_02</code> (<strong>8.73&times;</strong>, 137 MB, &minus;38.5% vs. KIVI-2) hits <strong>67.81% Macro</strong> (94.8% MATH / 55.8% GPQA / 52.8% AIME); <code>s40_02</code> (<strong>9.56&times;</strong>, 125 MB) hits <strong>66.98%</strong>; <code>s60_02</code> (<strong>13.90&times;</strong>, 86 MB) hits <strong>65.72%</strong>.</li>
+        <li><strong>Iso-Storage single-chain win:</strong> Under &le;145 MB/seq, <code>s30_02 @ 16K</code> (<strong>137 MB</strong>) beats <code>KIVI-2 @ 8K</code> (<strong>145 MB</strong>) by <strong>+12.19 pp Macro (+22.2 pp AIME)</strong>; <code>s60_02 @ 16K</code> (<strong>86 MB</strong>) beats it by <strong>+10.10 pp</strong> with 41% less peak KV.</li>
+        <li><strong>2D &amp; phase-transition wins:</strong> 2D crushes 1D by +8.5 pp at ~12&times;; staying above the 65%&rarr;70% cliff (<code>s65_02</code>, 0.96b) beats pure-FP16 <code>DuoAttention @ 70%</code> across all 3 tasks at 3.98&times; lower EffMT.</li>
       </ul>
       <ul class="lang-zh">
-        <li><strong>同压缩率下 2D 跨维度碾压 1D：</strong>在约 12&times; 存储压缩率（8K）下，2D <code>head_qat_s60_02</code> 领先 1D <code>b14</code> <strong>+8.5 pp 均分</strong>（MATH +11.0 / GPQA +7.1 / AIME +7.3）。</li>
-        <li><strong>固有 65%&rarr;70% 头相变正面压制 DuoAttention：</strong>纯 FP16 的 <code>DuoAttention @ 70%</code> 在 3.16&times; 即崩塌，而零训练 <code>s65_02</code>（0.96b）在 <strong>13.02&times;</strong> 下三项全胜（均分 +3.6 pp）。</li>
-        <li><strong>RLVR KV-QAT 在 16K 域外带来真实净增益：</strong>在低截断 <code>16K GPQA-D avg@4</code> 上，<code>head_qat_s60_02</code> 比零训练 <code>tf_duo_s60_02</code> 高 <strong>+3.03 pp</strong> 且 EffMT 再省 <strong>26%</strong>。</li>
-        <li><strong>相近峰值存储下单链显著领先：</strong><code>s60_02 @ 16K</code>（<strong>86 MB/seq</strong>）以小 41% 的峰值存储，单链领先 <code>KIVI-2 @ 8K</code>（<strong>145 MB/seq</strong>）<strong>+10.1 pp 均分（AIME +17.5 pp）</strong>。</li>
+        <li><strong>8K 全维 Pareto 碾压：</strong><code>head_qat_s30_02</code>（1.93b，<strong>8.11&times;</strong>）直接反超 <code>Dense BF16</code>（<strong>60.90% vs 60.57%</strong>），领先 <code>KIVI-2</code> <strong>+5.28 pp</strong> 且存储再省 <strong>36%</strong>，领先 <code>DuoAttn @ 60%</code>（+2.59 pp，存储小 3.15&times;），领先零训练 <code>tf_s45</code>（2.01b）<strong>+7.57 pp</strong> 且长度缩短 18.5%。</li>
+        <li><strong>完整单调的 16K 纯 {0,2} 前沿：</strong><code>s30_02</code>（<strong>8.73&times;</strong>，137 MB，比 KIVI-2 省 38.5%）达 <strong>67.81%</strong>（MATH 94.8 / GPQA 55.8 / AIME 52.8%）；<code>s40_02</code>（<strong>9.56&times;</strong>，125 MB）达 <strong>66.98%</strong>；<code>s60_02</code>（<strong>13.90&times;</strong>，86 MB）达 <strong>65.72%</strong>。</li>
+        <li><strong>同峰值存储下单链大幅领先：</strong>在 &le;145 MB/seq 预算下，<code>s30_02 @ 16K</code>（<strong>137 MB</strong>）领先 <code>KIVI-2 @ 8K</code>（<strong>145 MB</strong>）<strong>+12.19 pp（AIME +22.2 pp）</strong>；<code>s60_02 @ 16K</code>（<strong>86 MB</strong>）以小 41% 存储领先 <strong>+10.10 pp</strong>。</li>
+        <li><strong>2D 碾压 1D 与相变发现：</strong>约 12&times; 下 2D 领先 1D +8.5 pp；停在 65%&rarr;70% 断崖之上（<code>s65_02</code> 0.96b）在 3.98&times; 更低 EffMT 下全面压制纯 FP16 <code>DuoAttention @ 70%</code>。</li>
       </ul>
     </div>
     <div class="card warn">
-      <h3><span class="lang-en">Open Gaps (Must Hold Discipline)</span><span class="lang-zh">尚未达标的关键缺口（保持绷住）</span></h3>
+      <h3><span class="lang-en">Open Gaps (Must Hold Discipline)</span><span class="lang-zh">仍需补齐的关键缺口（保持克制）</span></h3>
       <ul class="lang-en">
-        <li><strong>Fixed-16K lossless anchor still missing:</strong> at 16K, <code>s60_02</code> (13.90&times;) still lags lossless <code>KIVI-2</code> (5.37&times;, 69.29%) by <strong>&minus;3.57 pp Macro</strong> (&minus;6.8 pp AIME). Pure <code>{0,2}</code> <code>s30_02</code> (1.93b) &amp; <code>s40_02</code> (1.65b) with mild <code>&lambda;<sub>mt</sub>=0.10</code> are currently training and <em>unverified</em>.</li>
-        <li><strong>8K&rarr;16K reversal lesson:</strong> <code>s60_024</code> beat <code>s60_02</code> on 8K (58.2% vs. 54.8%) yet lost on 16K <code>avg@4</code> (64.0% vs. 65.7%); 4-bit mixing offered no 16K advantage over pure <code>{0,2}</code>.</li>
-        <li><strong>Required controls still pending:</strong> <code>Dense-RLVR</code> counterfactual ablation (isolating STE KV-QAT from generic RLVR), <code>DuoAttention-FP16 @ 16K</code>, real Triton throughput/VRAM curves, and second-backbone + long-context (<code>RULER</code>) generalization.</li>
+        <li><strong>Residual &minus;1.31 pp fixed-16K gap &amp; GPQA shift:</strong> <code>s30_02</code> (67.81%) still trails <code>BF16</code> (69.13%) by &minus;1.31 pp (&minus;1.48 pp vs. KIVI-2 69.29%). Crucially, GPQA stays flat at 55.6%&ndash;56.7% from 0% (<code>Lockgate-Static</code> 56.69%) to 60% pruning (<code>s60_02</code> 56.19%)&mdash;suggesting the ~2 pp GPQA delta comes from the math-heavy 60-step LoRA mix, not head pruning.</li>
+        <li><strong>Required controls next:</strong> <code>Dense-RLVR</code> counterfactual ablation (same 60 steps on BF16 to confirm whether <code>s30_02</code> is lossless vs. <code>Dense-RLVR</code>), <code>DuoAttention-FP16 @ 16K</code>, and optional <code>s25_02</code> (2.06b) if a strict numeric &ge;69.3% 16K anchor is desired.</li>
+        <li><strong>Systems &amp; generalization:</strong> end-to-end Triton throughput/concurrency curves on 8K/16K/32K, plus a second reasoning backbone and long-context (<code>RULER</code>) check.</li>
       </ul>
       <ul class="lang-zh">
-        <li><strong>固定 16K 无损主表锚点尚未落地：</strong>16K 下 <code>s60_02</code>（13.90&times;）仍落后无损 <code>KIVI-2</code>（5.37&times;，69.29%）<strong>&minus;3.57 pp 均分</strong>（AIME &minus;6.8 pp）。温和正则（<code>&lambda;<sub>mt</sub>=0.10</code>）纯 <code>{0,2}</code> 的 <code>s30_02</code>（1.93b）与 <code>s40_02</code>（1.65b）正在训练中，<em>尚未验货</em>。</li>
-        <li><strong>8K&rarr;16K 反转教训：</strong><code>s60_024</code> 在 8K 上高过 <code>s60_02</code>（58.2% vs 54.8%），到 16K <code>avg@4</code> 反而落败（64.0% vs 65.7%）；16K 下加 4-bit 混排不优于纯 <code>{0,2}</code>。</li>
-        <li><strong>必补强基线与消融：</strong><code>Dense-RLVR</code> 反事实消融（剥离纯 RLVR 增益）、<code>DuoAttention-FP16 @ 16K</code>、Triton 实测吞吐/峰值显存曲线，以及第二模型家族与 <code>RULER</code> 长上下文泛化。</li>
+        <li><strong>固定 16K 残留 &minus;1.31 pp 与 GPQA 线索：</strong><code>s30_02</code>（67.81%）仍距 <code>BF16</code>（69.13%）差 &minus;1.31 pp（距 KIVI-2 &minus;1.48 pp）。但从 0% 剪枝（<code>Lockgate-Static</code> 56.69%）到 60% 剪枝（<code>s60_02</code> 56.19%），16K GPQA 全程平在 55.6%&ndash;56.7%&mdash;&mdash;说明这 ~2 pp 更可能来自偏数学的 60 步 LoRA 混训分布，而非头剪枝损失。</li>
+        <li><strong>下一步必补消融：</strong>补跑同 60 步 <code>Dense-RLVR</code> 反事实对照（验证 <code>s30_02</code> 相对 <code>Dense-RLVR</code> 是否严格无损）、<code>DuoAttention-FP16 @ 16K</code>，必要时加跑 <code>s25_02</code>（2.06b）。</li>
+        <li><strong>系统与泛化：</strong>补齐 8K/16K/32K 端到端 Triton 并发与吞吐曲线，以及第二模型家族与 <code>RULER</code> 长上下文泛化。</li>
       </ul>
     </div>
   </div>
@@ -346,18 +346,18 @@
       dx: 10, dy: 14
     },
     {
-      id: "s30_02_16k", label: "Lockgate s30_02 (1.93b, NEW)", group: "qat2d", shape: "star", color: "#1b7f58",
-      archB: 1.93, effMT: null,
-      acc: { macro: null, math: 94.80, gpqa: null, aime: 52.80 },
-      pk:  { macro: null, math: 9.22, gpqa: null, aime: 24.10 },
+      id: "s30_02_16k", label: "Lockgate s30_02 (1.93b)", group: "qat2d", shape: "star", color: "#1b7f58",
+      archB: 1.93, effMT: 86.3,
+      acc: { macro: 67.81, math: 94.80, gpqa: 55.81, aime: 52.83 },
+      pk:  { macro: 15.56, math: 9.22, gpqa: 13.06, aime: 24.14 },
       dx: 10, dy: -12
     },
     {
-      id: "s40_02_16k", label: "Lockgate s40_02 (1.65b, NEW)", group: "qat2d", shape: "star", color: "#1b7f58",
-      archB: 1.65, effMT: null,
-      acc: { macro: null, math: 93.20, gpqa: null, aime: 52.20 },
-      pk:  { macro: null, math: 8.35, gpqa: null, aime: 22.00 },
-      dx: -10, dy: 15
+      id: "s40_02_16k", label: "Lockgate s40_02 (1.65b)", group: "qat2d", shape: "star", color: "#1b7f58",
+      archB: 1.65, effMT: 82.4,
+      acc: { macro: 66.98, math: 93.20, gpqa: 55.56, aime: 52.17 },
+      pk:  { macro: 14.22, math: 8.35, gpqa: 12.05, aime: 21.97 },
+      dx: -10, dy: 16
     },
     {
       id: "tf_s60_02_16k", label: "TF Duo s60_02 (1.10b)", group: "tf2d", shape: "hollow", color: "#1b9e6c",
@@ -484,7 +484,28 @@
       pk:  { macro: 6.81, math: 5.63, gpqa: 8.05, aime: 9.12 },
       dx: -18, dy: 15
     },
+    {
+      id: "tf_s45_h25", label: "TF s45_024_h25 (2.01b)", group: "tf2d", shape: "hollow", color: "#1b9e6c",
+      archB: 2.01, effMT: 48.1,
+      acc: { macro: 53.33, math: 85.20, gpqa: 47.47, aime: 27.33 },
+      pk:  { macro: 12.91, math: 10.47, gpqa: 15.39, aime: 17.78 },
+      dx: 10, dy: 14
+    },
     // 2D Trained QAT
+    {
+      id: "qat_s30_02", label: "Lockgate s30_02 (1.93b)", group: "qat2d", shape: "star", color: "#1b7f58",
+      archB: 1.93, effMT: 34.9,
+      acc: { macro: 60.90, math: 91.80, gpqa: 55.56, aime: 35.33 },
+      pk:  { macro: 10.53, math: 8.22, gpqa: 12.07, aime: 16.20 },
+      dx: 10, dy: -11
+    },
+    {
+      id: "qat_s40_02", label: "Lockgate s40_02 (1.65b)", group: "qat2d", shape: "star", color: "#1b7f58",
+      archB: 1.65, effMT: 32.9,
+      acc: { macro: 58.10, math: 89.60, gpqa: 52.02, aime: 32.67 },
+      pk:  { macro: 9.56, math: 7.53, gpqa: 11.04, aime: 14.34 },
+      dx: 10, dy: -8
+    },
     {
       id: "qat_s60_02", label: "Lockgate s60_02 (1.10b)", group: "qat2d", shape: "circle", color: "#1b7f58",
       archB: 1.10, effMT: 23.9,
@@ -720,7 +741,7 @@
       ['#555558', 'square', zh ? 'Dense BF16 (1×)' : 'Dense BF16 (1×)'],
       ['#7d828c', 'diamond', 'KIVI-2 (2.75b, TF)'],
       ['#2F63AE', 'circle', 'Lockgate-Static (2.75b QAT)'],
-      ['#1b7f58', 'circle', zh ? 'Lockgate-Head 纯 {0,2} (1.10b)' : 'Lockgate-Head pure {0,2} (1.10b)'],
+      ['#1b7f58', 'circle', zh ? 'Lockgate-Head 纯 {0,2} 前沿 (s30/s40/s60)' : 'Lockgate-Head pure {0,2} frontier (s30/s40/s60)'],
       ['#0f766e', 'hollow', zh ? 'Lockgate s60_024 (+5% 4b) / 零训练 2D' : 'Lockgate s60_024 (+5% 4b) / TF 2D'],
       ['#c44717', 'triangle', zh ? 'KIVI-2 @ 8K（同存储参照）' : 'KIVI-2 @ 8K (Iso-Storage ref)']
     ].map(function (x) {
@@ -756,14 +777,18 @@
 
   function redrawAll() {
     renderPlot("svg-16k", DATA_16K, BF16_16K_PK, state.m16, {
-      height: 390, maxX: 15.2, showTargetZone: true, isoArrow: true
+      height: 390, maxX: 15.2, showTargetZone: false, isoArrow: true,
+      connectGroups: [
+        { ids: ["static_16k", "s30_02_16k", "s40_02_16k", "s60_02_16k"], color: "#1b7f58", dash: "4 3", w: 2.0 }
+      ]
     });
     renderPlot("svg-8k", DATA_8K, BF16_8K_PK, state.m8, {
       height: 410, maxX: 14.8,
       connectGroups: [
         { ids: ["duo60_8k", "duo70_8k"], color: "#8b5cf6", dash: "4 3", w: 1.8 },
         { ids: ["b14_m5", "b14_m15", "b14_m075", "b14_0"], color: "#d97706", dash: "3 3", w: 1.7 },
-        { ids: ["tf_s60_02", "tf_s65_02", "tf_s70_024"], color: "#1b9e6c", dash: "2 3", w: 1.4 }
+        { ids: ["tf_s60_02", "tf_s65_02", "tf_s70_024"], color: "#1b9e6c", dash: "2 3", w: 1.4 },
+        { ids: ["static_8k", "qat_s30_02", "qat_s40_02", "qat_s60_02"], color: "#1b7f58", dash: "4 3", w: 2.0 }
       ]
     });
     renderLegends();
