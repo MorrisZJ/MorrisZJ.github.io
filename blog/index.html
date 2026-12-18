@@ -111,22 +111,26 @@
   <ul class="post-list">
     <li class="post-item">
       <div class="post-head">
-        <a class="post-title" href="./Lockgate.html">Lockgate</a>
+        <a class="post-title" href="./Lockgate_hub.html">Lockgate</a>
         <div class="tags">
-          <span class="tag accent">KV Cache &middot; Bit-GRPO</span>
+          <span class="tag accent">2D KV Compression &middot; RLVR KV-QAT</span>
           <span class="tag">EN / 中文</span>
         </div>
       </div>
-      <p class="post-sub lang-en">A learned lock at the KV window exit: evict, coarsen, or keep sharp.</p>
-      <p class="post-sub lang-zh">在 KV 滑窗出口装一道学会决策的闸门：排空、粗化，还是保真。</p>
-      <p class="post-desc lang-en">Per-page <code>{0, 2, 4}</code>-bit KV cache precision trained end to end with Bit-GRPO under a decode memory-time bill, using Exact Disjoint 2-Way Attention. Reaches 68.0% pass@1 at 14.78M effective bit-steps on held-out MATH-500 (R1-Distill-Qwen-1.5B): +8.7 pts above bf16 at 5.7&times; lower memory-time and +2.7 pts above controlled static 2-bit QAT-GRPO.</p>
-      <p class="post-desc lang-zh">在统一的解码 memory-time 成本下用 Bit-GRPO 端到端学习逐页 <code>{0, 2, 4}</code>-bit KV 精度，配合两路互不相交的 Exact Disjoint 2-Way Attention 实现零训练&ndash;推理错位。在 R1-Distill-Qwen-1.5B 的 150 题 MATH-500 留出集上达到 68.0% pass@1（14.78M 有效 bit-steps）：比 bf16 高 +8.7 个点且 memory-time 降 5.7&times;，并超过静态 2-bit QAT-GRPO 对照组 +2.7 个点。</p>
+      <p class="post-sub lang-en">Breaking below the 2-bit KV-cache floor for generation-heavy reasoning LLMs.</p>
+      <p class="post-sub lang-zh">面向长思维链推理模型的 2D 逐头 KV 压缩与在线 RLVR KV-QAT。</p>
+      <p class="post-desc lang-en">Learned 2D per-KV-head <code>{0, 2}</code>-bit sparsity-quantization co-trained with Exact Disjoint 2-Way Attention (STE) and online RLVR (Bit-GRPO LoRA) on <code>Qwen/Qwen3-8B</code>. Includes the visual <strong>Dec 18 Project Update</strong> (with live interactive demo), the concise <strong>Valid Results Dashboard</strong>, and the <strong>Full Research Log</strong>.</p>
+      <p class="post-desc lang-zh">基于 2.6 分钟可微头探针与 Exact Disjoint 2-Way Attention（STE）的 2D 逐 KV-Head <code>{0, 2}</code> 压缩及在线 RLVR KV-QAT（<code>Qwen/Qwen3-8B</code>）。内含可视化 <strong>12 月 18 日项目汇报页（含交互演示）</strong>、精简<strong>有效实验看板</strong>与<strong>完整研究日志</strong>。</p>
       <div class="post-meta">
         <span><span class="lang-en">December 2026</span><span class="lang-zh">2026 年 12 月</span></span>
         <span>&middot;</span>
-        <span>DeepSeek-R1-Distill-Qwen-1.5B &middot; MATH-500</span>
+        <a href="./Lockgate_hub.html"><span class="lang-en">Project Hub &rarr;</span><span class="lang-zh">项目索引页 &rarr;</span></a>
         <span>&middot;</span>
-        <a href="./Lockgate.html"><span class="lang-en">Read &rarr;</span><span class="lang-zh">阅读全文 &rarr;</span></a>
+        <a href="./Dec_18_project_update.html"><span class="lang-en">Dec 18 Update</span><span class="lang-zh">12/18 汇报页</span></a>
+        <span>&middot;</span>
+        <a href="./Lockgate_results.html"><span class="lang-en">Valid Results</span><span class="lang-zh">有效结果看板</span></a>
+        <span>&middot;</span>
+        <a href="./Lockgate.html"><span class="lang-en">Full Log</span><span class="lang-zh">完整日志</span></a>
       </div>
     </li>
 

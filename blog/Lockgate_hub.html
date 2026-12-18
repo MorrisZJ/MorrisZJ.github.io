@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="robots" content="noindex, nofollow">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lockgate &mdash; Project Hub</title>
+  <script>(function () {
+    var t = null, l = null;
+    try { t = localStorage.getItem('theme'); l = localStorage.getItem('lockgate_lang'); } catch (e) {}
+    if (t !== 'dark' && t !== 'light') { t = (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light'; }
+    if (l !== 'en' && l !== 'zh') { l = 'en'; }
+    document.documentElement.setAttribute('data-theme', t);
+    document.documentElement.setAttribute('data-lang', l);
+    document.documentElement.setAttribute('lang', l === 'zh' ? 'zh-CN' : 'en');
+  })();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #ffffff; --text: #1c1c1e; --text-secondary: #555; --text-light: #888;
+      --accent: #2F63AE; --accent-soft: #eef3fa; --ok: #1b7f58; --ok-soft: #ebf7f1;
+      --border: #e2e2e2; --surface: #f6f7f9; --rule: #222;
+      color-scheme: light;
+    }
+    :root[data-theme="dark"] {
+      --bg: #161618; --text: #ececec; --text-secondary: #b4b4b8; --text-light: #8a8a8e;
+      --accent: #6ea0e8; --accent-soft: #1b2b42; --ok: #4ec494; --ok-soft: #172f25;
+      --border: #333336; --surface: #222326; --rule: #c8c8cc;
+      color-scheme: dark;
+    }
+    :root[data-lang="en"] .lang-zh { display: none !important; }
+    :root[data-lang="zh"] .lang-en { display: none !important; }
+
+    body {
+      font-family: 'Inter', -apple-system, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+      color: var(--text); background: var(--bg); font-size: 14.5px; line-height: 1.75;
+      min-height: 100vh; display: flex; flex-direction: column;
+    }
+    .container { max-width: 860px; width: 100%; margin: 0 auto; padding: 0 26px; }
+    header { border-bottom: 1px solid var(--border); padding: 12px 0; font-size: 12px; color: var(--text-secondary); }
+    .hdr { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .crumb { display: inline-flex; align-items: center; gap: 8px; }
+    .crumb a { color: var(--text-secondary); text-decoration: none; }
+    .crumb a:hover { color: var(--accent); text-decoration: underline; }
+    .hdr-btns { display: inline-flex; align-items: center; gap: 8px; }
+    .hdr-btn {
+      display: inline-flex; align-items: center; gap: 6px; font: inherit; font-size: 12px; color: var(--text-secondary);
+      background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 4px 12px; cursor: pointer;
+    }
+    .hdr-btn:hover { color: var(--text); border-color: var(--text-light); }
+
+    main { flex: 1; }
+    .hero { padding: 54px 0 30px; border-bottom: 1.5px solid var(--rule); }
+    .hero h1 { font-family: 'Source Serif 4', Georgia, 'PingFang SC', serif; font-size: 2.55rem; font-weight: 600; letter-spacing: -0.03em; margin-bottom: 10px; }
+    .hero .sub { font-size: 15.5px; color: var(--text-secondary); max-width: 680px; }
+    .meta-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    .pill { font-size: 11.5px; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); color: var(--text-secondary); }
+    .pill.accent { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+
+    .sec-title { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-light); margin: 30px 0 14px; }
+
+    .cards { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    .card {
+      display: block; text-decoration: none; color: inherit;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+      padding: 20px 22px; transition: border-color 0.15s, transform 0.12s, box-shadow 0.15s;
+    }
+    .card:hover { border-color: var(--accent); transform: translateY(-1px); box-shadow: 0 6px 20px rgba(0,0,0,0.06); text-decoration: none; }
+    .card.featured { border-left: 4px solid var(--accent); background: var(--bg); }
+    .card-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+    .card-title { font-family: 'Source Serif 4', Georgia, 'PingFang SC', serif; font-size: 1.32rem; font-weight: 600; color: var(--text); }
+    .card:hover .card-title { color: var(--accent); }
+    .badge { font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 999px; }
+    .badge.new { background: var(--accent); color: #fff; }
+    .badge.ok { background: var(--ok-soft); color: var(--ok); border: 1px solid var(--ok); }
+    .badge.muted { background: var(--surface); color: var(--text-secondary); border: 1px solid var(--border); }
+    .card-desc { font-size: 13.8px; color: var(--text-secondary); margin-bottom: 10px; }
+    .card-foot { font-size: 12px; color: var(--accent); font-weight: 600; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+    .card-foot .hint { color: var(--text-light); font-weight: 400; }
+
+    footer { border-top: 1px solid var(--border); padding: 22px 0; text-align: center; font-size: 12px; color: var(--text-light); margin-top: 52px; }
+    @media (max-width: 600px) { .container { padding: 0 16px; } .hero h1 { font-size: 2rem; } }
+  </style>
+</head>
+<body>
+
+<header><div class="container hdr">
+  <span class="crumb">
+    <a href="./">&larr; <span class="lang-en">blog</span><span class="lang-zh">实验日志</span></a>
+    <span aria-hidden="true">&middot;</span>
+    <span><strong>Lockgate</strong> &middot; <span class="lang-en">Project Hub</span><span class="lang-zh">项目索引页</span></span>
+  </span>
+  <div class="hdr-btns">
+    <button id="lang-toggle" class="hdr-btn" type="button"><span aria-hidden="true">&#25991;</span><span class="l-label">中文</span></button>
+    <button id="theme-toggle" class="hdr-btn" type="button"><span aria-hidden="true">&#9680;</span><span class="t-label">Dark</span></button>
+  </div>
+</div></header>
+
+<main><div class="container">
+  <div class="hero">
+    <h1>Lockgate</h1>
+    <p class="sub lang-en">Learned 2D per-KV-head compression and Online RLVR KV-QAT for generation-heavy reasoning LLMs&mdash;breaking below the lossless 2-bit KV storage floor purely on-GPU.</p>
+    <p class="sub lang-zh">面向长思维链推理模型的 2D 逐 KV-Head 压缩与在线 RLVR KV-QAT&mdash;&mdash;纯 GPU、零 CPU 卸载，打破无损 2-bit KV 存储地板。</p>
+    <div class="meta-pills">
+      <span class="pill accent">Qwen/Qwen3-8B &middot; 16K &amp; 8K LightEval</span>
+      <span class="pill">MATH-500 &middot; GPQA-Diamond &middot; AIME-150</span>
+      <span class="pill">Triton GQA 0-bit Decode Kernel</span>
+    </div>
+  </div>
+
+  <div class="sec-title"><span class="lang-en">Project Updates &amp; Visual Briefings</span><span class="lang-zh">阶段汇报与可视化演示</span></div>
+  <div class="cards">
+    <a class="card featured" href="./Dec_18_project_update.html">
+      <div class="card-top">
+        <span class="card-title"><span class="lang-en">Dec 18, 2026 &mdash; Project Update (Visual Briefing &amp; Live Demo)</span><span class="lang-zh">2026 年 12 月 18 日 &mdash; 项目汇报页（图解 + 公式 + 交互演示）</span></span>
+        <span class="badge new"><span class="lang-en">Presentation View</span><span class="lang-zh">汇报演示版</span></span>
+      </div>
+      <p class="card-desc lang-en">A clean, self-contained paper-style walkthrough built for a 10&ndash;15 min presentation: generation-heavy vs. prefill-heavy motivation, Window-Exit inference pipeline (with live Hidden-State &rarr; Compare &rarr; MLP demo), Exact Disjoint 2-Way Attention (live stepper demo), Bit-GRPO co-training, and KV-aware data curation.</p>
+      <p class="card-desc lang-zh">按论文逻辑编排的自包含 10&ndash;15 分钟汇报页：生成密集型 vs 预填充密集型研究动机、核心出窗推理管线（含实时“取隐状态 &rarr; 特征比较 &rarr; MLP 决策”交互演示）、Exact Disjoint 2-Way Attention（交互步进演示）、Bit-GRPO 联合训练与压缩感知数据构建。</p>
+      <div class="card-foot">
+        <span><span class="lang-en">Open Dec 18 Update &rarr;</span><span class="lang-zh">打开 12 月 18 日汇报页 &rarr;</span></span>
+        <span class="hint">5 Core Sections &middot; 2 Interactive Demos</span>
+      </div>
+    </a>
+
+    <a class="card" href="./Lockgate_results.html">
+      <div class="card-top">
+        <span class="card-title"><span class="lang-en">Valid Results &amp; Compression Frontier Dashboard</span><span class="lang-zh">有效实验总览与压缩率前沿看板</span></span>
+        <span class="badge ok"><span class="lang-en">30s Digest</span><span class="lang-zh">30 秒速览</span></span>
+      </div>
+      <p class="card-desc lang-en">Interactive <code>Accuracy vs. Max Storage Compression Ratio</code> plots (switchable across 3-Task Macro, MATH-500, GPQA-D, AIME-150) paired with complete verified 16K &amp; 8K LightEval tables. Verified data only, strictly conservative.</p>
+      <p class="card-desc lang-zh">交互式 <code>准确率 vs. Max Storage 存储压缩率</code> 前沿图（支持一键切换三项均分 / MATH-500 / GPQA-D / AIME-150）与全部有效 16K / 8K LightEval 实测表。仅收录已核验数据，严守克制。</p>
+      <div class="card-foot">
+        <span><span class="lang-en">Open Results Dashboard &rarr;</span><span class="lang-zh">打开有效结果看板 &rarr;</span></span>
+        <span class="hint">Interactive SVG Plots &middot; Verified JSON Only</span>
+      </div>
+    </a>
+  </div>
+
+  <div class="sec-title"><span class="lang-en">Complete Archive</span><span class="lang-zh">完整研究档案</span></div>
+  <div class="cards">
+    <a class="card" href="./Lockgate.html">
+      <div class="card-top">
+        <span class="card-title"><span class="lang-en">Full Living Research &amp; Engineering Log</span><span class="lang-zh">完整研究与工程排坑全记录</span></span>
+        <span class="badge muted"><span class="lang-en">Deep Dive</span><span class="lang-zh">完整长文</span></span>
+      </div>
+      <p class="card-desc lang-en">The complete end-to-end research log: Phase 1&ndash;3 (1.5B), Bit-GRPO algorithm derivations, 5-stage KV-aware dataset curation &amp; calibration gate, four controlled 1D falsifications, 2D pivot, Triton decode kernel (13.3&times;), and LightEval audit appendix.</p>
+      <p class="card-desc lang-zh">完整端到端项目档案：包含 Phase 1&ndash;3（1.5B）、Bit-GRPO 算法推导、五阶段压缩感知数据构建与校准门、1D 四次受控证伪、升级 2D Lockgate-Head、Triton 解码核（13.3&times;）及 LightEval 自检附录。</p>
+      <div class="card-foot">
+        <span><span class="lang-en">Read Full Research Log &rarr;</span><span class="lang-zh">阅读完整研究日志 &rarr;</span></span>
+        <span class="hint">All Sections &amp; Appendices A&ndash;E</span>
+      </div>
+    </a>
+  </div>
+</div></main>
+
+<footer><div class="container"><span class="lang-en">Lockgate &middot; Project Hub</span><span class="lang-zh">Lockgate &middot; 项目索引页</span></div></footer>
+<script>
+(function () {
+  var root = document.documentElement;
+  var themeBtn = document.getElementById('theme-toggle');
+  var langBtn = document.getElementById('lang-toggle');
+  function sync() {
+    var d = root.getAttribute('data-theme') === 'dark';
+    var zh = root.getAttribute('data-lang') === 'zh';
+    themeBtn.querySelector('.t-label').textContent = zh ? (d ? '浅色' : '深色') : (d ? 'Light' : 'Dark');
+    langBtn.querySelector('.l-label').textContent = zh ? 'EN' : '中文';
+    root.setAttribute('lang', zh ? 'zh-CN' : 'en');
+  }
+  themeBtn.addEventListener('click', function () {
+    var t = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', t); try { localStorage.setItem('theme', t); } catch (e) {} sync();
+  });
+  langBtn.addEventListener('click', function () {
+    var l = root.getAttribute('data-lang') === 'zh' ? 'en' : 'zh';
+    root.setAttribute('data-lang', l); try { localStorage.setItem('lockgate_lang', l); } catch (e) {} sync();
+  });
+  sync();
+})();
+</script>
+</body>
+</html>
