@@ -362,6 +362,7 @@ html[data-theme="dark"] .visitor-map img {
 // frame on the thumbnail. Dark ink on gold keeps contrast in both themes.
 $pub-award-gold: #f2c230;
 $pub-award-ink: #3a2800;
+$pub-frame-silver: #a8b1be;
 
 .publications {
   .pub-award {
@@ -386,6 +387,11 @@ $pub-award-ink: #3a2800;
 
   .pub-awarded .preview {
     box-shadow: 0 0 0 3px $pub-award-gold !important;
+  }
+
+  // Silver frame for a flagship paper without an award (bib field frame={silver}).
+  .pub-framed-silver .preview {
+    box-shadow: 0 0 0 3px $pub-frame-silver !important;
   }
 }
 
