@@ -123,10 +123,12 @@
 <header>
   <div class="hdr-wrap">
     <div class="hdr-left">
-      <a href="./Lockgate.html" class="hdr-btn back">&larr; <span class="lang-en">Full Research Log</span><span class="lang-zh">返回完整研究日志</span></a>
+      <a href="./Lockgate_hub.html" class="hdr-btn back">&larr; <span class="lang-en">Lockgate Hub</span><span class="lang-zh">返回项目索引</span></a>
+      <a href="./Dec_18_project_update.html" class="hdr-btn"><span class="lang-en">Dec 18 Update</span><span class="lang-zh">12/18 汇报页</span></a>
+      <a href="./Lockgate.html" class="hdr-btn"><span class="lang-en">Full Log</span><span class="lang-zh">完整日志</span></a>
       <span aria-hidden="true">&middot;</span>
-      <span class="lang-en"><strong>Lockgate</strong> &middot; Valid Results Dashboard (<code>Qwen/Qwen3-8B</code>)</span>
-      <span class="lang-zh"><strong>Lockgate</strong> &middot; 有效实验总览看板（<code>Qwen/Qwen3-8B</code>）</span>
+      <span class="lang-en"><strong>Valid Results</strong> (<code>Qwen/Qwen3-8B</code>)</span>
+      <span class="lang-zh"><strong>有效实验看板</strong>（<code>Qwen/Qwen3-8B</code>）</span>
     </div>
     <div class="hdr-btns">
       <button id="lang-toggle" class="hdr-btn" type="button"><span aria-hidden="true">&#25991;</span><span class="l-label">中文</span></button>
@@ -147,8 +149,8 @@
   </div>
 
   <div class="callout">
-    <p class="lang-en"><strong>Conservative Status Note:</strong> Only completed, verified single-chain runs are plotted below. On fixed <code>16K</code>, <code>KIVI-2</code> (<code>5.37&times;</code>) is already lossless (69.29% vs. BF16 69.13%), while our current 2D points (<code>s60_02</code> at <code>13.90&times;</code>, 65.72%) sit in the extreme-compression regime (&minus;3.57 pp). The conservative pure-<code>{0,2}</code> candidates targeting the lossless/dominating anchor (<code>s30_02</code> at 1.93b, <code>s40_02</code> at 1.65b) are currently training and <strong>not plotted until verified</strong>.</p>
-    <p class="lang-zh"><strong>克制声明：</strong>本页仅展示已跑完并核验的单链实测数据。在固定 <code>16K</code> 上，<code>KIVI-2</code>（<code>5.37&times;</code>）本身已无损（69.29% vs BF16 69.13%），目前落盘的 2D 档位（<code>s60_02</code> <code>13.90&times;</code>，65.72%）处于极限压缩区（&minus;3.57 pp）。瞄准“无损/反超 KIVI-2”锚点的纯 <code>{0,2}</code> 档位（<code>s30_02</code> 1.93b、<code>s40_02</code> 1.65b）仍在训练中，<strong>未实测落盘前不予绘制或预判</strong>。</p>
+    <p class="lang-en"><strong>Conservative Status Note:</strong> Only completed, verified single-chain runs are plotted below. On fixed <code>16K</code>, <code>KIVI-2</code> (<code>5.37&times;</code>) is already lossless (69.29% vs. BF16 69.13%), while <code>s60_02</code> (<code>13.90&times;</code>, 65.72%) sits in the extreme-compression regime (&minus;3.57 pp). Our conservative pure-<code>{0,2}</code> candidates (<code>s30_02</code> at 1.93b, <code>s40_02</code> at 1.65b) just completed <code>16K MATH-500</code> (<strong>94.8% @ 8.23&times;</strong> and <strong>93.2% @ 9.09&times;</strong>, plotted on the <code>MATH-500</code> tab); their 16K GPQA-D &amp; AIME-150 runs are still in progress and <strong>not plotted until verified</strong>.</p>
+    <p class="lang-zh"><strong>克制声明：</strong>本页仅展示已跑完并核验的单链实测数据。在固定 <code>16K</code> 上，<code>KIVI-2</code>（<code>5.37&times;</code>）本身已无损（69.29% vs BF16 69.13%），<code>s60_02</code>（<code>13.90&times;</code>，65.72%）处于极限压缩区（&minus;3.57 pp）。保守纯 <code>{0,2}</code> 档位（<code>s30_02</code> 1.93b、<code>s40_02</code> 1.65b）已率先跑完 <code>16K MATH-500</code>（<strong>94.8% @ 8.23&times;</strong> 与 <strong>93.2% @ 9.09&times;</strong>，已在 <code>MATH-500</code> 标签页绘制）；其 16K GPQA-D 与 AIME-150 仍在跑，<strong>出分前不予绘制或预判</strong>。</p>
   </div>
 
   <!-- =================================================================== -->
@@ -193,6 +195,12 @@
     </tr>
     <tr>
       <td><code>Lockgate-Static</code> (<code>static_2bit_qat</code>, &lambda;=0.35)</td><td class="num">2.75b</td><td class="num">6.17&times;</td><td class="num">194 MB/seq <span class="dim">(22.0K)</span></td><td class="num">122.5M</td><td class="num best">95.80%</td><td class="num">56.69%</td><td class="num">53.17%</td><td class="num">68.55%</td>
+    </tr>
+    <tr>
+      <td><strong><code>Lockgate-Head s30_02</code></strong> (30% 0b + 70% 2b, &lambda;=0.10)</td><td class="num hi-ok">1.93b</td><td class="num hi-ok">8.23&times; <span class="dim">(MATH)</span></td><td class="num hi-ok">81 MB/seq <span class="dim">(9.22K)</span></td><td class="num hi-ok">33.9M <span class="dim">(MATH)</span></td><td class="num hi-ok">94.80% <span class="dim">(avg@1 95.0)</span></td><td class="num dim"><em>running</em></td><td class="num dim"><em>running</em></td><td class="num dim"><em>pending</em></td>
+    </tr>
+    <tr>
+      <td><code>Lockgate-Head s40_02</code> (40% 0b + 60% 2b, &lambda;=0.10)</td><td class="num hi-ok">1.65b</td><td class="num hi-ok">9.09&times; <span class="dim">(MATH)</span></td><td class="num hi-ok">73 MB/seq <span class="dim">(8.35K)</span></td><td class="num hi-ok">32.0M <span class="dim">(MATH)</span></td><td class="num">93.20% <span class="dim">(avg@1 93.6)</span></td><td class="num dim"><em>running</em></td><td class="num dim"><em>running</em></td><td class="num dim"><em>pending</em></td>
     </tr>
     <tr>
       <td><code>TF Duo-KIVI2 s60_02</code> (zero-train, partial)</td><td class="num">1.10b</td><td class="num dim">11.2&ndash;12.8&times;</td><td class="num dim">60 / 83 MB/seq</td><td class="num dim">29.2 / 46.6M</td><td class="num">93.20%</td><td class="num">53.16%</td><td class="num dim">&ndash;</td><td class="num dim">&ndash;</td>
@@ -336,6 +344,20 @@
       acc: { macro: 68.55, math: 95.80, gpqa: 56.69, aime: 53.17 },
       pk:  { macro: 22.03, math: 12.46, gpqa: 18.61, aime: 34.52 },
       dx: 10, dy: 14
+    },
+    {
+      id: "s30_02_16k", label: "Lockgate s30_02 (1.93b, NEW)", group: "qat2d", shape: "star", color: "#1b7f58",
+      archB: 1.93, effMT: 33.9,
+      acc: { macro: null, math: 94.80, gpqa: null, aime: null },
+      pk:  { macro: null, math: 9.22, gpqa: null, aime: null },
+      dx: 10, dy: -12
+    },
+    {
+      id: "s40_02_16k", label: "Lockgate s40_02 (1.65b, NEW)", group: "qat2d", shape: "star", color: "#1b7f58",
+      archB: 1.65, effMT: 32.0,
+      acc: { macro: null, math: 93.20, gpqa: null, aime: null },
+      pk:  { macro: null, math: 8.35, gpqa: null, aime: null },
+      dx: -10, dy: 15
     },
     {
       id: "tf_s60_02_16k", label: "TF Duo s60_02 (1.10b)", group: "tf2d", shape: "hollow", color: "#1b9e6c",
@@ -548,6 +570,14 @@
       g.appendChild(el("polygon", { points: tpts, fill: color, stroke: bg, "stroke-width": 1.5 }));
     } else if (shape === "hollow") {
       g.appendChild(el("circle", { cx: x, cy: y, r: r, fill: bg, stroke: color, "stroke-width": 2.4 }));
+    } else if (shape === "star") {
+      var spts = [];
+      for (var si = 0; si < 10; si++) {
+        var sang = -Math.PI / 2 + si * Math.PI / 5;
+        var srad = (si % 2 === 0) ? r + 2.4 : (r + 2.4) * 0.45;
+        spts.push((x + Math.cos(sang) * srad).toFixed(1) + "," + (y + Math.sin(sang) * srad).toFixed(1));
+      }
+      g.appendChild(el("polygon", { points: spts.join(" "), fill: color, stroke: bg, "stroke-width": 1.3 }));
     } else {
       g.appendChild(el("circle", { cx: x, cy: y, r: r + 0.4, fill: color, stroke: bg, "stroke-width": 1.6 }));
     }
@@ -616,8 +646,8 @@
         "Dense BF16 (" + bfPt.yVal.toFixed(1) + "%)"));
     }
 
-    // Target zone (unverified) on 16K plot only
-    if (opts.showTargetZone && bfPt) {
+    // Target zone (unverified) on 16K Macro/GPQA/AIME (MATH-500 already plots s30_02 & s40_02)
+    if (opts.showTargetZone && metric !== "math" && bfPt) {
       var kiviPt = pts.find(function (p) { return p.d.group === "kivi"; });
       var refY = kiviPt ? Math.max(bfPt.yVal, kiviPt.yVal) : bfPt.yVal;
       var tx1 = sx(7.5), tx2 = sx(11.2), ty1 = sy(Math.min(yMax - 0.5, refY + 1.4)), ty2 = sy(Math.max(yMin + 1, refY - 1.2));
@@ -626,7 +656,7 @@
         fill: okC, "fill-opacity": 0.08, stroke: okC, "stroke-dasharray": "4 3", "stroke-width": 1.2
       }));
       svg.appendChild(el("text", { x: (tx1 + tx2) / 2, y: ty1 - 5, "text-anchor": "middle", "font-size": 10.3, fill: okC, "font-weight": 600 },
-        zh ? "目标无损锚点区 (s30_02 / s40_02 训练待验)" : "Target Lossless Zone (s30_02 / s40_02 training, unverified)"));
+        zh ? "目标无损锚点区 (s30_02 / s40_02 正在评测，未出分不绘制)" : "Target Lossless Zone (s30_02 / s40_02 running, unverified)"));
     }
 
     // Optional connecting lines (1D sweep, DuoAttention cliff, Iso-Storage arrow)
@@ -654,17 +684,27 @@
       }
     }
 
-    // Plot points + labels
+    // Plot points + labels (with simple vertical de-collision)
+    var placedBoxes = [];
     pts.forEach(function (p) {
       var cx = sx(p.xVal), cy = sy(p.yVal);
       var g = el("g", { style: "cursor:pointer" });
       drawMarker(g, p.d.shape, cx, cy, p.d.color, bgC);
 
-      var anchor = (p.d.dx < 0 || cx > W - 150) ? "end" : "start";
+      var anchor = (p.d.dx < 0 || cx > W - 165) ? "end" : "start";
       var lx = cx + (anchor === "end" ? -10 : 10);
       var ly = cy + (p.d.dy || -9);
       if (ly < pad.t + 12) ly = cy + 16;
       if (ly > H - pad.b - 6) ly = cy - 10;
+      var estW = p.d.label.length * 5.9;
+      var x0 = anchor === "end" ? lx - estW : lx;
+      var x1 = anchor === "end" ? lx : lx + estW;
+      for (var tries = 0; tries < 4; tries++) {
+        var hit = placedBoxes.some(function (b) { return !(x1 < b.x0 || x0 > b.x1) && Math.abs(ly - b.y) < 13; });
+        if (!hit) break;
+        ly = (ly + 14 <= H - pad.b - 6) ? (ly + 14) : (ly - 14);
+      }
+      placedBoxes.push({ x0: x0, x1: x1, y: ly });
 
       g.appendChild(el("text", { x: lx, y: ly, "text-anchor": anchor, "font-size": 10.6, "font-weight": (p.d.group === "qat2d" ? 700 : 500), fill: p.d.group === "qat2d" ? okC : textC }, p.d.label));
       g.appendChild(el("circle", { cx: cx, cy: cy, r: 12, fill: "transparent" }));
