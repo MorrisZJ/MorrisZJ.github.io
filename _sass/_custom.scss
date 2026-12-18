@@ -362,7 +362,6 @@ html[data-theme="dark"] .visitor-map img {
 // frame on the thumbnail. Dark ink on gold keeps contrast in both themes.
 $pub-award-gold: #f2c230;
 $pub-award-ink: #3a2800;
-$pub-frame-silver: #a8b1be;
 
 .publications {
   .pub-award {
@@ -389,9 +388,15 @@ $pub-frame-silver: #a8b1be;
     box-shadow: 0 0 0 3px $pub-award-gold !important;
   }
 
-  // Silver frame for a flagship paper without an award (bib field frame={silver}).
-  .pub-framed-silver .preview {
-    box-shadow: 0 0 0 3px $pub-frame-silver !important;
+  // Frame in the theme colour (same as the venue badge) for a flagship paper
+  // without an award (bib field frame={accent}). Follows light/dark mode.
+  // The frame takes the EMNLP thumbnail's 800x443 shape so the two featured
+  // papers line up; a wider figure sits centred on white inside it.
+  .pub-framed-accent .preview {
+    box-shadow: 0 0 0 3px var(--global-theme-color) !important;
+    aspect-ratio: 800 / 443;
+    object-fit: contain;
+    background: #fff;
   }
 }
 
