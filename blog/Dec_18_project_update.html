@@ -998,56 +998,78 @@
       </tr>
     </table></div>
 
-    <!-- Table B: Fixed 16K MATH-500 & AIME-150 -->
-    <h3><span class="lang-en">6.2 Scaling to 16K Long-CoT (MATH-500 &amp; AIME-150; GPQA-D ~1h Left)</span><span class="lang-zh">6.2 扩展至 16K 长思维链（MATH-500 &amp; AIME-150；GPQA-D 约 1 小时后出分）</span></h3>
+    <!-- Table B: Complete Official 16K 3-Task Table -->
+    <h3><span class="lang-en">6.2 Scaling to 16K Long-CoT (Complete 3-Task Official Table, 1,892 Gens)</span><span class="lang-zh">6.2 扩展至 16K 长思维链（完整三项官方主表，1,892 条采样）</span></h3>
     <div class="table-wrap"><table>
       <tr>
-        <th><span class="lang-en">Method (<code>Qwen/Qwen3-8B</code>, 16K Budget)</span><span class="lang-zh">方法（<code>Qwen/Qwen3-8B</code>，16K 上限）</span></th>
-        <th class="num"><span class="lang-en">Eff. Bits $\bar{b}$</span><span class="lang-zh">有效位宽 $\bar{b}$</span></th>
+        <th><span class="lang-en">Method (<code>Qwen/Qwen3-8B</code>, 16K)</span><span class="lang-zh">方法（<code>Qwen/Qwen3-8B</code>，16K 上限）</span></th>
+        <th class="num"><span class="lang-en">Eff. Bits $\bar{b}$</span><span class="lang-zh">位宽 $\bar{b}$</span></th>
+        <th class="num"><span class="lang-en">Max Storage</span><span class="lang-zh">峰值存储</span></th>
+        <th class="num"><code>EffMT</code></th>
         <th class="num">MATH-500</th>
-        <th class="num"><span class="lang-en">MATH Storage</span><span class="lang-zh">MATH 峰值存储</span></th>
-        <th class="num">AIME-150 <span class="dim">(avg@4)</span></th>
-        <th class="num"><span class="lang-en">AIME Storage</span><span class="lang-zh">AIME 峰值存储</span></th>
+        <th class="num">GPQA-D</th>
+        <th class="num">AIME-150</th>
+        <th class="num"><span class="lang-en">3-Task Avg</span><span class="lang-zh">三项均分</span></th>
       </tr>
       <tr>
         <td>Dense BF16</td>
         <td class="num">16.00b</td>
+        <td class="num">1,194 MB <span class="dim">(1.0&times;)</span></td>
+        <td class="num">790.8M</td>
         <td class="num">95.0%</td>
-        <td class="num">667 MB <span class="dim">(1.0&times;)</span></td>
+        <td class="num">58.7%</td>
         <td class="num">53.7%</td>
-        <td class="num">1,800 MB <span class="dim">(1.0&times;)</span></td>
+        <td class="num">69.1%</td>
       </tr>
       <tr>
-        <td>Uniform 2-bit (<code>KIVI-2</code>, frozen)</td>
+        <td><code>KIVI-2</code> (uniform 2b, frozen)</td>
         <td class="num">2.75b</td>
+        <td class="num">222 MB <span class="dim">(5.4&times;)</span></td>
+        <td class="num">150.4M</td>
         <td class="num">94.8%</td>
-        <td class="num">129 MB <span class="dim">(5.2&times;)</span></td>
+        <td class="num">58.1%</td>
         <td class="num">55.0%</td>
-        <td class="num">328 MB <span class="dim">(5.5&times;)</span></td>
+        <td class="num">69.3%</td>
       </tr>
       <tr>
         <td>Lockgate-Static (2b + online QAT)</td>
         <td class="num">2.75b</td>
+        <td class="num">194 MB <span class="dim">(6.2&times;)</span></td>
+        <td class="num">122.5M</td>
         <td class="num best">95.8%</td>
-        <td class="num">110 MB <span class="dim">(6.1&times;)</span></td>
+        <td class="num">56.7%</td>
         <td class="num">53.2%</td>
-        <td class="num">303 MB <span class="dim">(5.9&times;)</span></td>
+        <td class="num">68.6%</td>
       </tr>
       <tr>
         <td><strong>Lockgate (1.93b, per-head <code>{0,2}</code> + QAT)</strong></td>
         <td class="num best">1.93b</td>
+        <td class="num best">137 MB (8.7&times;)</td>
+        <td class="num best">86.3M</td>
         <td class="num best">94.8%</td>
-        <td class="num best">81 MB (8.2&times;)</td>
+        <td class="num">55.8%</td>
         <td class="num best">52.8%</td>
-        <td class="num best">212 MB (8.5&times;)</td>
+        <td class="num best">67.8%</td>
       </tr>
       <tr>
         <td><strong>Lockgate (1.65b, per-head <code>{0,2}</code> + QAT)</strong></td>
         <td class="num best">1.65b</td>
+        <td class="num best">125 MB (9.6&times;)</td>
+        <td class="num best">82.4M</td>
         <td class="num">93.2%</td>
-        <td class="num best">73 MB (9.1&times;)</td>
-        <td class="num best">52.2%</td>
-        <td class="num best">193 MB (9.3&times;)</td>
+        <td class="num">55.6%</td>
+        <td class="num">52.2%</td>
+        <td class="num best">67.0%</td>
+      </tr>
+      <tr>
+        <td><strong>Lockgate (1.10b, per-head <code>{0,2}</code> + QAT)</strong></td>
+        <td class="num best">1.10b</td>
+        <td class="num best">86 MB (13.9&times;)</td>
+        <td class="num best">56.8M</td>
+        <td class="num">92.8%</td>
+        <td class="num">56.2%</td>
+        <td class="num">48.2%</td>
+        <td class="num">65.7%</td>
       </tr>
     </table></div>
 
@@ -1057,7 +1079,6 @@
       <tr>
         <th><span class="lang-en">Single-Chain Method (Peak KV &le; 145 MB/seq)</span><span class="lang-zh">单链方法对比（峰值 KV 均 &le; 145 MB/seq）</span></th>
         <th class="num"><span class="lang-en">Max Storage</span><span class="lang-zh">峰值存储</span></th>
-        <th class="num"><code>EffMT</code></th>
         <th class="num">MATH-500</th>
         <th class="num">GPQA-D</th>
         <th class="num">AIME-150</th>
@@ -1066,36 +1087,32 @@
       <tr>
         <td><code>KIVI-2</code> @ 8K (2.75b, frozen)</td>
         <td class="num">145 MB/seq</td>
-        <td class="num">58.6M</td>
         <td class="num">86.2%</td>
         <td class="num">50.0%</td>
         <td class="num">30.7%</td>
         <td class="num">55.6%</td>
       </tr>
       <tr>
+        <td><strong>Lockgate @ 16K (1.93b, per-head <code>{0,2}</code> + QAT)</strong></td>
+        <td class="num best">137 MB/seq (&minus;6%)</td>
+        <td class="num best">94.8% (+8.6)</td>
+        <td class="num best">55.8% (+5.8)</td>
+        <td class="num best">52.8% (+22.2)</td>
+        <td class="num best">67.8% (+12.2 pp)</td>
+      </tr>
+      <tr>
         <td><strong>Lockgate @ 16K (1.10b, per-head <code>{0,2}</code> + QAT)</strong></td>
         <td class="num best">86 MB/seq (&minus;41%)</td>
-        <td class="num best">56.8M</td>
         <td class="num best">92.8% (+6.6)</td>
         <td class="num best">56.2% (+6.2)</td>
         <td class="num best">48.2% (+17.5)</td>
         <td class="num best">65.7% (+10.1 pp)</td>
       </tr>
-      <tr class="band"><td colspan="7"><span class="lang-en">Uncompressed / Higher-Memory 16K References</span><span class="lang-zh">高显存 16K 参照基线</span></td></tr>
-      <tr>
-        <td class="dim">Dense BF16 @ 16K (16.00b) / <code>KIVI-2</code> @ 16K (2.75b)</td>
-        <td class="num dim">1,194 / 222 MB</td>
-        <td class="num dim">791 / 150M</td>
-        <td class="num dim">95.0 / 94.8%</td>
-        <td class="num dim">58.7 / 58.1%</td>
-        <td class="num dim">53.7 / 55.0%</td>
-        <td class="num dim">69.1 / 69.3%</td>
-      </tr>
     </table></div>
 
     <div class="note">
-      <p style="margin-bottom:0;" class="lang-en"><strong>Bottom line:</strong> (1) On full 8K (848 items), <strong>Lockgate (1.93b)</strong> beats <code>Dense BF16</code> (<strong>60.9% vs. 60.6%</strong>) at <strong>8.1&times;</strong> less peak KV, beats <code>KIVI-2</code> by <strong>+5.3 pp</strong> with <strong>&minus;36%</strong> storage, and beats zero-train (2.01b) by <strong>+7.6 pp</strong> with 19% shorter CoTs. (2) On 16K MATH-500 &amp; AIME-150, <strong>1.93b</strong> matches <code>BF16</code> within 1% at <strong>&minus;35%&ndash;37%</strong> less KV than <code>KIVI-2</code>. (3) Under &le;145 MB/seq, Lockgate @ 16K beats <code>KIVI-2 @ 8K</code> by <strong>+10.1 pp</strong> (<strong>+17.5 pp</strong> AIME) with <strong>41% less</strong> memory. <em>(<a href="./Lockgate_results.html">Full Pareto plots &rarr;</a>)</em></p>
-      <p style="margin-bottom:0;" class="lang-zh"><strong>一句话结论：</strong>（1）8K 完整三项（848 题）上，<strong>Lockgate（1.93b）</strong>以 <strong>8.1&times;</strong> 压缩直接反超全精度 <code>BF16</code>（<strong>60.9% vs 60.6%</strong>），领先 <code>KIVI-2</code> <strong>+5.3 pp</strong>（显存再省 <strong>36%</strong>），领先零训练（2.01b）<strong>+7.6 pp</strong> 且推理缩短 19%；（2）16K MATH-500 与 AIME-150 上，<strong>1.93b</strong> 在 1% 内追平 <code>BF16</code>，显存较 <code>KIVI-2</code> 再省 <strong>35%&ndash;37%</strong>；（3）同等显存预算（&le;145 MB/seq）下，Lockgate @ 16K 领先 <code>KIVI-2 @ 8K</code> <strong>+10.1 pp</strong>（AIME <strong>+17.5 pp</strong>），显存还再小 <strong>41%</strong>。<em>（<a href="./Lockgate_results.html">完整前沿图 &rarr;</a>）</em></p>
+      <p style="margin-bottom:0;" class="lang-en"><strong>Bottom line:</strong> (1) On full 8K (848 items), <strong>Lockgate (1.93b)</strong> beats <code>Dense BF16</code> (<strong>60.9% vs. 60.6%</strong>) at <strong>8.1&times;</strong> less peak KV, crushes <code>KIVI-2</code> by <strong>+5.3 pp</strong> (&minus;36% storage), and beats zero-train (2.01b) by <strong>+7.6 pp</strong> with 19% shorter CoTs. (2) On full 16K (1,892 gens), <strong>1.93b</strong> reaches <strong>67.8%</strong> (&minus;1.3 pp vs. BF16) while cutting peak KV by <strong>39%</strong> and HBM traffic by <strong>43% vs. <code>KIVI-2</code></strong> (8.7&times; vs. BF16). (3) Under &le;145 MB/seq, Lockgate @ 16K beats <code>KIVI-2 @ 8K</code> by <strong>+12.2 pp</strong> (<strong>+22.2 pp</strong> AIME) with smaller peak KV. <em>(<a href="./Lockgate_results.html">Interactive 16K &amp; 8K Pareto plots &rarr;</a>)</em></p>
+      <p style="margin-bottom:0;" class="lang-zh"><strong>一句话结论：</strong>（1）8K 完整三项（848 题）上，<strong>Lockgate（1.93b）</strong>以 <strong>8.1&times;</strong> 压缩直接反超全精度 <code>BF16</code>（<strong>60.9% vs 60.6%</strong>），领先 <code>KIVI-2</code> <strong>+5.3 pp</strong>（显存省 36%），领先零训练（2.01b）<strong>+7.6 pp</strong> 且长度缩短 19%；（2）16K 完整三项（1,892 条）上，<strong>1.93b</strong> 达 <strong>67.8%</strong>（仅距 BF16 &minus;1.3 pp），峰值显存较 <code>KIVI-2</code> 再省 <strong>39%</strong>、搬运量降 <strong>43%</strong>（相对 BF16 压缩 8.7&times;）；（3）同等显存预算（&le;145 MB/seq）下，Lockgate @ 16K 领先 <code>KIVI-2 @ 8K</code> <strong>+12.2 pp</strong>（AIME <strong>+22.2 pp</strong>）且显存更小。<em>（<a href="./Lockgate_results.html">完整 16K/8K 交互前沿图 &rarr;</a>）</em></p>
     </div>
   </section>
 
