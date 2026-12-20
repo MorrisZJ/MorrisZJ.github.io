@@ -533,6 +533,7 @@
         <div class="btn-row" id="alloc-models">
           <button class="pill-btn active" data-model="llama31" type="button">Llama-3.1-8B</button>
           <button class="pill-btn" data-model="qwen25" type="button">Qwen2.5-7B</button>
+          <button class="pill-btn" data-model="qwen3" type="button">Qwen3-8B-Base</button>
         </div>
       </div>
       <div class="btn-row" id="alloc-tiers" style="margin-bottom:14px;">
@@ -550,7 +551,7 @@
   <!-- SECTION 5: MAIN RESULTS                                             -->
   <!-- =================================================================== -->
   <section id="s5">
-    <h2><span class="lang-en">5. Main Experimental Results (Table 1A &amp; 1B)</span><span class="lang-zh">5. 主实验结果（Table 1A &amp; 1B）</span></h2>
+    <h2><span class="lang-en">5. Main Experimental Results (Table 1A, 1B &amp; 1C)</span><span class="lang-zh">5. 主实验结果（Table 1A、1B &amp; 1C）</span></h2>
 
     <p class="lang-en">All methods share the identical 128&times;2048 Pile validation calibration set (seed 0), BF16 dequantized evaluation path, DictLLM <code>eval_plain</code> WikiText-2 PPL (seq 2048), and full 5-task <code>lm_eval</code> (<code>bs=64</code>, 0-shot). Every ratio is strictly metadata-inclusive. For interactive task-by-task curves, open the <a href="./CommonRail_results.html">30s Results Dashboard &rarr;</a>.</p>
     <p class="lang-zh">全部方法使用完全相同的 128&times;2048 Pile 校准集（seed 0）、统一反量化 BF16 评测链路、DictLLM <code>eval_plain</code> WikiText-2 PPL（seq 2048）与完整 5-task <code>lm_eval</code>（<code>bs=64</code>，0-shot）。所有压缩率均为严格全口径计费。查看交互式分任务曲线请访问 <a href="./CommonRail_results.html">30 秒结果看板 &rarr;</a>。</p>
@@ -604,6 +605,31 @@
         </tbody>
       </table>
     </div>
+
+    <h3>5.3 <code>Qwen3-8B-Base</code> (36 Layers, QK-Norm &mdash; Identical Frozen Recipe)</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Tier</th><th>Method</th><th class="num">Comp.</th><th class="num">bpw</th><th class="num">WT2 PPL &darr;</th><th class="num">ARC-E</th><th class="num">ARC-C</th><th class="num">HS</th><th class="num">PIQA</th><th class="num">WG</th><th class="num"><strong>ZS Avg &uarr;</strong></th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Dense</td><td>BF16</td><td class="num">1.00&times;</td><td class="num">16.00</td><td class="num">7.09</td><td class="num">79.84</td><td class="num">57.08</td><td class="num">78.58</td><td class="num">79.65</td><td class="num">71.90</td><td class="num best">73.41</td></tr>
+          <tr class="band"><td colspan="11">~4&times; (3.85&times; &middot; 4.16 bpw)</td></tr>
+          <tr><td>~4&times;</td><td>AWQ (W4g128)</td><td class="num">3.85&times;</td><td class="num">4.16</td><td class="num">7.35</td><td class="num best">81.48</td><td class="num best">57.34</td><td class="num">77.65</td><td class="num">79.87</td><td class="num best">72.30</td><td class="num best">73.73</td></tr>
+          <tr><td>~4&times;</td><td>GPTQ (W4g128)</td><td class="num">3.85&times;</td><td class="num">4.16</td><td class="num">7.35</td><td class="num">79.29</td><td class="num">56.91</td><td class="num">77.57</td><td class="num best">80.03</td><td class="num">71.51</td><td class="num">73.06</td></tr>
+          <tr class="ours"><td>~4&times;</td><td><strong>CommonRail v2 (Ours)</strong></td><td class="num">3.85&times;</td><td class="num">4.16</td><td class="num hi-ok">7.18</td><td class="num">79.63</td><td class="num">55.03</td><td class="num best">77.95</td><td class="num">79.71</td><td class="num">72.14</td><td class="num">72.89</td></tr>
+          <tr class="band"><td colspan="11">~5&times; (5.08&times; &middot; 3.15 bpw) &mdash; +2.96 over AWQ W3, +4.21 over GPTQ W3</td></tr>
+          <tr><td>~5&times;</td><td>AWQ (W3g128)</td><td class="num">5.08&times;</td><td class="num">3.15</td><td class="num">8.45</td><td class="num">76.81</td><td class="num">50.34</td><td class="num">75.18</td><td class="num">78.29</td><td class="num">69.14</td><td class="num">69.95</td></tr>
+          <tr><td>~5&times;</td><td>GPTQ (W3g128)</td><td class="num">5.08&times;</td><td class="num">3.15</td><td class="num">8.25</td><td class="num">73.99</td><td class="num">48.46</td><td class="num">74.56</td><td class="num">77.58</td><td class="num">68.90</td><td class="num">68.70</td></tr>
+          <tr class="ours"><td>~5&times;</td><td><strong>CommonRail v2 (Ours)</strong></td><td class="num">5.08&times;</td><td class="num">3.15</td><td class="num hi-ok">7.55</td><td class="num best">81.14</td><td class="num best">56.14</td><td class="num best">75.90</td><td class="num best">79.54</td><td class="num best">71.82</td><td class="num hi-ok">72.91</td></tr>
+          <tr class="band"><td colspan="11">~6&times; (6.00&times; &middot; 2.67 bpw) &mdash; Beats BOTH 3-Bit AWQ &amp; GPTQ on PPL &amp; ZS (+2.73/+3.98) with 18% Less Memory!</td></tr>
+          <tr class="ours"><td>~6&times;</td><td><strong>CommonRail v2 (Ours)</strong></td><td class="num">6.00&times;</td><td class="num">2.67</td><td class="num hi-ok">8.11</td><td class="num best">82.07</td><td class="num best">58.28</td><td class="num">73.47</td><td class="num">78.24</td><td class="num">71.35</td><td class="num hi-ok">72.68</td></tr>
+          <tr class="band"><td colspan="11">~7.5&times; (7.47&times; &middot; 2.14 bpw) &mdash; +19.47 Zero-Shot Points Over GPTQ W2</td></tr>
+          <tr><td>~7.5&times;</td><td>GPTQ (W2g128)</td><td class="num">7.47&times;</td><td class="num">2.14</td><td class="num hi-warn">23.98</td><td class="num">46.00</td><td class="num">24.57</td><td class="num">47.76</td><td class="num">63.71</td><td class="num">57.38</td><td class="num hi-warn">47.88</td></tr>
+          <tr class="ours"><td>~7.5&times;</td><td><strong>CommonRail v2 (Ours)</strong></td><td class="num">7.47&times;</td><td class="num">2.14</td><td class="num hi-ok">10.69</td><td class="num best">77.61</td><td class="num best">49.57</td><td class="num best">64.94</td><td class="num best">75.79</td><td class="num best">68.82</td><td class="num hi-ok">67.35</td></tr>
+        </tbody>
+      </table>
+    </div>
   </section>
 
   <!-- =================================================================== -->
@@ -636,8 +662,7 @@
 
     <h3><span class="lang-en">Paper Experimental Roadmap</span><span class="lang-zh">论文实验推进路线</span></h3>
     <ul>
-      <li><span class="lang-en"><strong>Table 1A &amp; 1B (Base LM + 5-Task Zero-Shot):</strong> <span class="hi-ok">Complete &amp; synced locally</span> (<code>Llama-3.1-8B</code> &amp; <code>Qwen2.5-7B</code>).</span><span class="lang-zh"><strong>Table 1A &amp; 1B（基础模型语言建模 + 零样本常识）：</strong><span class="hi-ok">已完成并同步本地</span>（<code>Llama-3.1-8B</code> 与 <code>Qwen2.5-7B</code>）。</span></li>
-      <li><span class="lang-en"><strong>Table 1C (<code>Qwen3-8B-Base</code>):</strong> Currently running on H100 (<code>459778</code>)&mdash;validates our frozen recipe on a third, newer QK-Norm architecture.</span><span class="lang-zh"><strong>Table 1C（<code>Qwen3-8B-Base</code>）：</strong>正在 H100（<code>459778</code>）全套跑测中，验证冻版算法在含 QK-Norm 的新一代基座架构上的普适性。</span></li>
+      <li><span class="lang-en"><strong>Table 1A, 1B &amp; 1C (Base LM + 5-Task Zero-Shot):</strong> <span class="hi-ok">Complete &amp; synced locally across all 3 families</span> (<code>Llama-3.1-8B</code>, <code>Qwen2.5-7B</code>, and <code>Qwen3-8B-Base</code>).</span><span class="lang-zh"><strong>Table 1A、1B &amp; 1C（基础模型语言建模 + 零样本常识）：</strong><span class="hi-ok">全部三个家族已完成并同步本地</span>（<code>Llama-3.1-8B</code>、<code>Qwen2.5-7B</code> 与 <code>Qwen3-8B-Base</code>）。</span></li>
       <li><span class="lang-en"><strong>Table 2 (Instruct Knowledge Retention):</strong> 5-shot <code>MMLU</code> &amp; <code>MMLU-Pro</code> on <code>Llama-3.1-8B-Instruct</code>, <code>Qwen2.5-7B-Instruct</code>, and <code>Qwen3-8B</code>.</span><span class="lang-zh"><strong>Table 2（Instruct 知识保持）：</strong>在 <code>Llama-3.1-8B-Instruct</code>、<code>Qwen2.5-7B-Instruct</code>、<code>Qwen3-8B</code> 上测 5-shot <code>MMLU / MMLU-Pro</code>。</span></li>
       <li><span class="lang-en"><strong>Table 3 (Long-CoT Reasoning &amp; Error Accumulation):</strong> <code>DeepSeek-R1-Distill-Qwen-1.5B/7B/32B</code> on <code>MATH-500 (avg@3)</code>, <code>GPQA-D (avg@4)</code>, and <code>AIME-120 (avg@8)</code>.</span><span class="lang-zh"><strong>Table 3（长思维链推理抗误差累积）：</strong>在 <code>DeepSeek-R1-Distill-Qwen-1.5B/7B/32B</code> 上测 <code>MATH-500 / GPQA-D / AIME-120</code>。</span></li>
     </ul>
@@ -733,6 +758,15 @@
         '5.08x': { bpw: 3.1484, ppl: 7.39, zs: 69.97, lmin: 3.13, lmax: 3.13, p: { v: 5.74, k: 4.45, o: 3.96, down: 3.23, up: 3.08, gate: 2.91, q: 2.77 } },
         '6.00x': { bpw: 2.6667, ppl: 7.89, zs: 71.78, lmin: 2.65, lmax: 2.65, p: { v: 5.17, k: 3.94, o: 3.45, down: 2.72, up: 2.60, gate: 2.45, q: 2.27 } },
         '7.47x': { bpw: 2.1406, ppl: 9.89, zs: 66.60, lmin: 2.13, lmax: 2.13, p: { v: 4.63, k: 3.40, o: 2.86, down: 2.22, up: 2.08, gate: 1.91, q: 1.75 } }
+      }
+    },
+    qwen3: {
+      basis: 0.0182, layers: 36,
+      tiers: {
+        '3.85x': { bpw: 4.1562, ppl: 7.18, zs: 72.89, lmin: 4.14, lmax: 4.14, p: { v: 6.05, k: 5.47, o: 4.43, down: 4.21, up: 4.08, gate: 3.83, q: 3.92 } },
+        '5.08x': { bpw: 3.1484, ppl: 7.55, zs: 72.91, lmin: 3.13, lmax: 3.13, p: { v: 5.04, k: 4.44, o: 3.46, down: 3.25, up: 3.04, gate: 2.79, q: 2.92 } },
+        '6.00x': { bpw: 2.6667, ppl: 8.11, zs: 72.68, lmin: 2.65, lmax: 2.65, p: { v: 4.52, k: 3.95, o: 2.93, down: 2.76, up: 2.58, gate: 2.32, q: 2.43 } },
+        '7.47x': { bpw: 2.1406, ppl: 10.69, zs: 67.35, lmin: 2.12, lmax: 2.12, p: { v: 3.98, k: 3.40, o: 2.40, down: 2.26, up: 2.05, gate: 1.78, q: 1.91 } }
       }
     }
   };
