@@ -293,27 +293,92 @@
   </div>
 
   <!-- =================================================================== -->
-  <!-- SECTION 3: VERIFIED VS OPEN GAPS                                    -->
+  <!-- SECTION 3: QWEN3-8B-BASE (36 LAYERS, QK-NORM)                       -->
   <!-- =================================================================== -->
   <h2>
-    <span><span class="lang-en">3. Audit Summary: Verified Today vs. Queued Next</span><span class="lang-zh">3. 严谨核对：已站稳结论 vs. 待补实验</span></span>
+    <span><span class="lang-en">3. Qwen3-8B-Base &mdash; Compression Frontier</span><span class="lang-zh">3. Qwen3-8B-Base &mdash; 压缩率前沿曲线</span></span>
+    <span class="sec-tag">36 Layers &middot; QK-Norm &middot; Identical Frozen Recipe</span>
+  </h2>
+
+  <div class="plot-card">
+    <div class="plot-bar">
+      <div class="tabs" id="tabs-qwen3">
+        <button class="tab active" data-metric="zs"><span class="lang-en">5-Task ZS Avg &uarr;</span><span class="lang-zh">5-Task 均分 &uarr;</span></button>
+        <button class="tab" data-metric="ppl"><span class="lang-en">WikiText-2 PPL &darr;</span><span class="lang-zh">WikiText-2 PPL &darr;</span></button>
+        <button class="tab" data-metric="ae">ARC-E</button>
+        <button class="tab" data-metric="ac">ARC-C</button>
+        <button class="tab" data-metric="hs">HellaSwag</button>
+        <button class="tab" data-metric="pi">PIQA</button>
+        <button class="tab" data-metric="wg">WinoGrande</button>
+      </div>
+      <span class="plot-hint"><span class="lang-en">X = Real Compression Ratio (&times;), hover points for breakdown</span><span class="lang-zh">横轴 = 真实压缩率（&times;），悬停数据点查看明细</span></span>
+    </div>
+    <svg id="svg-qwen3" class="plot-svg" viewBox="0 0 900 370" role="img" aria-label="Qwen3-8B-Base compression frontier"></svg>
+    <div class="legend">
+      <span class="legend-item"><span class="sw-line" style="background:#1b7f58;"></span><strong>CommonRail v2 (Ours)</strong></span>
+      <span class="legend-item"><span class="sw-line" style="background:#c44717;"></span>GPTQ (g128)</span>
+      <span class="legend-item"><span class="sw-line" style="background:#7c3aed;"></span>AWQ (g128)</span>
+      <span class="legend-item"><span class="sw-line" style="background:#6b7280; border-top:2px dashed #6b7280; height:0;"></span>Dense BF16 (1.00&times;)</span>
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th><span class="lang-en">Tier</span><span class="lang-zh">档位</span></th>
+          <th><span class="lang-en">Method</span><span class="lang-zh">方法</span></th>
+          <th class="num"><span class="lang-en">Real Comp.</span><span class="lang-zh">真实压缩率</span></th>
+          <th class="num"><span class="lang-en">Avg bpw</span><span class="lang-zh">平均 bit</span></th>
+          <th class="num">WT2 PPL &darr;</th>
+          <th class="num">ARC-E &uarr;</th>
+          <th class="num">ARC-C &uarr;</th>
+          <th class="num">HellaSwag &uarr;</th>
+          <th class="num">PIQA &uarr;</th>
+          <th class="num">WinoGrande &uarr;</th>
+          <th class="num"><strong>ZS Avg &uarr;</strong></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Dense</td><td>BF16 Reference</td><td class="num">1.00&times;</td><td class="num">16.00</td><td class="num">7.09</td><td class="num">79.84</td><td class="num">57.08</td><td class="num">78.58</td><td class="num">79.65</td><td class="num">71.90</td><td class="num best">73.41</td></tr>
+        <tr class="band"><td colspan="11">~4&times; Compression (3.85&times; &middot; 4.16 bpw)</td></tr>
+        <tr><td>~4&times;</td><td>AWQ (<code>W4g128</code>)</td><td class="num">3.85&times;</td><td class="num">4.16</td><td class="num">7.35</td><td class="num best">81.48</td><td class="num best">57.34</td><td class="num">77.65</td><td class="num">79.87</td><td class="num best">72.30</td><td class="num best">73.73</td></tr>
+        <tr><td>~4&times;</td><td>GPTQ (<code>W4g128</code>)</td><td class="num">3.85&times;</td><td class="num">4.16</td><td class="num">7.35</td><td class="num">79.29</td><td class="num">56.91</td><td class="num">77.57</td><td class="num best">80.03</td><td class="num">71.51</td><td class="num">73.06</td></tr>
+        <tr class="ours"><td>~4&times;</td><td><strong>CommonRail v2 (Ours)</strong></td><td class="num best">3.85&times;</td><td class="num best">4.16</td><td class="num hi-ok">7.18</td><td class="num">79.63</td><td class="num">55.03</td><td class="num best">77.95</td><td class="num">79.71</td><td class="num">72.14</td><td class="num">72.89</td></tr>
+        <tr class="band"><td colspan="11">~5&times; Compression (5.08&times; &middot; 3.15 bpw) &mdash; +2.96 over AWQ W3, +4.21 over GPTQ W3</td></tr>
+        <tr><td>~5&times;</td><td>AWQ (<code>W3g128</code>)</td><td class="num">5.08&times;</td><td class="num">3.15</td><td class="num">8.45</td><td class="num">76.81</td><td class="num">50.34</td><td class="num">75.18</td><td class="num">78.29</td><td class="num">69.14</td><td class="num">69.95</td></tr>
+        <tr><td>~5&times;</td><td>GPTQ (<code>W3g128</code>)</td><td class="num">5.08&times;</td><td class="num">3.15</td><td class="num">8.25</td><td class="num">73.99</td><td class="num">48.46</td><td class="num">74.56</td><td class="num">77.58</td><td class="num">68.90</td><td class="num">68.70</td></tr>
+        <tr class="ours"><td>~5&times;</td><td><strong>CommonRail v2 (Ours)</strong></td><td class="num best">5.08&times;</td><td class="num best">3.15</td><td class="num hi-ok">7.55</td><td class="num best">81.14</td><td class="num best">56.14</td><td class="num best">75.90</td><td class="num best">79.54</td><td class="num best">71.82</td><td class="num hi-ok">72.91</td></tr>
+        <tr class="band"><td colspan="11">~6&times; Compression (6.00&times; &middot; 2.67 bpw) &mdash; Beats BOTH 3-Bit AWQ &amp; GPTQ on PPL &amp; ZS (+2.73/+3.98) with 18% Less Memory!</td></tr>
+        <tr class="ours"><td>~6&times;</td><td><strong>CommonRail v2 (Ours)</strong></td><td class="num best">6.00&times;</td><td class="num best">2.67</td><td class="num hi-ok">8.11</td><td class="num best">82.07</td><td class="num best">58.28</td><td class="num">73.47</td><td class="num">78.24</td><td class="num">71.35</td><td class="num hi-ok">72.68</td></tr>
+        <tr class="band"><td colspan="11">~7.5&times; Compression (7.47&times; &middot; 2.14 bpw) &mdash; +19.47 Zero-Shot Points Over GPTQ W2</td></tr>
+        <tr><td>~7.5&times;</td><td>GPTQ (<code>W2g128</code>)</td><td class="num">7.47&times;</td><td class="num">2.14</td><td class="num hi-warn">23.98</td><td class="num">46.00</td><td class="num">24.57</td><td class="num">47.76</td><td class="num">63.71</td><td class="num">57.38</td><td class="num hi-warn">47.88</td></tr>
+        <tr class="ours"><td>~7.5&times;</td><td><strong>CommonRail v2 (Ours)</strong></td><td class="num best">7.47&times;</td><td class="num best">2.14</td><td class="num hi-ok">10.69</td><td class="num best">77.61</td><td class="num best">49.57</td><td class="num best">64.94</td><td class="num best">75.79</td><td class="num best">68.82</td><td class="num hi-ok">67.35</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- SECTION 4: VERIFIED VS OPEN GAPS                                    -->
+  <!-- =================================================================== -->
+  <h2>
+    <span><span class="lang-en">4. Audit Summary: Verified Today vs. Queued Next</span><span class="lang-zh">4. 严谨核对：已站稳结论 vs. 待补实验</span></span>
     <span class="sec-tag">Strict Reporting Discipline</span>
   </h2>
 
   <div class="grid-2">
     <div class="card ok">
-      <h3><span class="lang-en">Verified Today</span><span class="lang-zh">目前已实证站稳的结论</span></h3>
+      <h3><span class="lang-en">Verified Today (All 3 Base Families Complete)</span><span class="lang-zh">目前已实证站稳的结论（三大基座家族全齐）</span></h3>
       <ul>
-        <li><span class="lang-en"><strong>Pareto dominance across 3.85&times;&ndash;7.47&times;:</strong> CommonRail v2 beats AWQ &amp; GPTQ on WikiText-2 PPL at every single ratio on both Llama-3.1-8B and Qwen2.5-7B, with zero model-specific hyperparameter tuning.</span><span class="lang-zh"><strong>3.85&times;&ndash;7.47&times; 全档帕累托占优：</strong>同一套零超参配置在 Llama-3.1-8B 和 Qwen2.5-7B 上每个压缩档位的 WikiText-2 PPL 全部领先 AWQ 与 GPTQ。</span></li>
-        <li><span class="lang-en"><strong>6.00&times; beats 5.08&times; (3-bit) baselines:</strong> On both model families, CommonRail v2 at <code>2.67 bpw</code> outperforms <code>AWQ W3</code> &amp; <code>GPTQ W3</code> (<code>3.15 bpw</code>) on PPL while cutting weight size by another 18%.</span><span class="lang-zh"><strong>6.00&times; 跨级打赢 3-bit（5.08&times;）基线：</strong>双模型上 <code>2.67 bpw</code> 的 PPL 同时超越 <code>3.15 bpw</code> 的 AWQ/GPTQ W3，权重体积再省 18%。</span></li>
-        <li><span class="lang-en"><strong>7&times; cliff eliminated:</strong> At <code>7.47&times;</code> (<code>2.14 bpw</code>), ZS Avg beats <code>GPTQ W2</code> by <strong>+18.38 pts</strong> (Llama-3.1-8B) and <strong>+8.85 pts</strong> (Qwen2.5-7B, PPL <code>9.89</code>).</span><span class="lang-zh"><strong>彻底抹平 7&times; 断崖：</strong><code>7.47&times;</code> 下 ZS 均分领先 GPTQ W2 <strong>+18.38 分</strong>（Llama-3.1-8B）与 <strong>+8.85 分</strong>（Qwen2.5-7B，PPL 仅 <code>9.89</code>）。</span></li>
+        <li><span class="lang-en"><strong>Pareto dominance across 3.85&times;&ndash;7.47&times;:</strong> CommonRail v2 beats AWQ &amp; GPTQ on WikiText-2 PPL at every single ratio across all three families (<code>Llama-3.1-8B</code>, <code>Qwen2.5-7B</code>, <code>Qwen3-8B-Base</code>) with zero model-specific hyperparameter tuning.</span><span class="lang-zh"><strong>3.85&times;&ndash;7.47&times; 全档帕累托占优：</strong>同一套零超参配置在 <code>Llama-3.1-8B</code>、<code>Qwen2.5-7B</code> 与 <code>Qwen3-8B-Base</code> 全部三个架构的每个档位 PPL 均领先 AWQ 与 GPTQ。</span></li>
+        <li><span class="lang-en"><strong>6.00&times; beats 5.08&times; (3-bit) baselines:</strong> Across all three families, CommonRail v2 at <code>2.67 bpw</code> outperforms <code>AWQ W3</code> &amp; <code>GPTQ W3</code> (<code>3.15 bpw</code>) on PPL&mdash;and on Qwen2.5-7B &amp; Qwen3-8B-Base also beats both on ZS Avg by up to <strong>+3.98 pts</strong> using 18% less memory.</span><span class="lang-zh"><strong>6.00&times; 跨级打赢 3-bit（5.08&times;）基线：</strong>全部三个模型上 <code>2.67 bpw</code> 的 PPL 同时超越 <code>3.15 bpw</code> 的 AWQ/GPTQ W3，在 Qwen2.5/Qwen3 上连 ZS 均分也反超多达 <strong>+3.98 分</strong>且少用 18% 显存。</span></li>
+        <li><span class="lang-en"><strong>7&times; cliff eliminated:</strong> At <code>7.47&times;</code> (<code>2.14 bpw</code>), ZS Avg beats <code>GPTQ W2</code> by <strong>+18.38 pts</strong> (Llama-3.1-8B), <strong>+8.85 pts</strong> (Qwen2.5-7B, PPL <code>9.89</code>), and <strong>+19.47 pts</strong> (Qwen3-8B-Base, <code>67.35%</code> vs. <code>47.88%</code>).</span><span class="lang-zh"><strong>彻底抹平 7&times; 断崖：</strong><code>7.47&times;</code> 下 ZS 均分领先 GPTQ W2 <strong>+18.38 分</strong>（Llama-3.1-8B）、<strong>+8.85 分</strong>（Qwen2.5-7B，PPL 仅 <code>9.89</code>）与 <strong>+19.47 分</strong>（Qwen3-8B-Base）。</span></li>
         <li><span class="lang-en"><strong>Monotonic ablation ladder verified:</strong> Every component (<code>Lloyd-Max &rarr; UINT8 &rarr; Fisher &rarr; 4D/2D VQ &rarr; layer_all F_chan</code>) is independently ablated and bit-accounted.</span><span class="lang-zh"><strong>单调消融阶梯闭环：</strong>每个组件（Lloyd-Max、UINT8、Fisher、4D/2D VQ、逐通道层均衡）均独立消融且严格计费。</span></li>
       </ul>
     </div>
     <div class="card warn">
       <h3><span class="lang-en">Queued Next (Not Yet Claimed)</span><span class="lang-zh">下一步待补齐（暂不提前宣称）</span></h3>
       <ul>
-        <li><span class="lang-en"><strong>Table 1C (<code>Qwen3-8B-Base</code>):</strong> Currently running on H100 (<code>459778</code>)&mdash;adds a 2025/2026 third architecture family with QK-Norm.</span><span class="lang-zh"><strong>Table 1C（<code>Qwen3-8B-Base</code>）：</strong>正在 H100（<code>459778</code>）全套跑测中，补齐含 QK-Norm 的新一代基座模型。</span></li>
         <li><span class="lang-en"><strong>Table 2 (Instruct Models):</strong> 5-shot <code>MMLU</code> &amp; <code>MMLU-Pro</code> on Llama-3.1-8B-Instruct, Qwen2.5-7B-Instruct, and Qwen3-8B.</span><span class="lang-zh"><strong>Table 2（Instruct 知识保持）：</strong>补齐 <code>MMLU</code> 与 <code>MMLU-Pro</code>（5-shot）评测。</span></li>
         <li><span class="lang-en"><strong>Table 3 (Long-CoT Reasoning):</strong> <code>MATH-500</code>, <code>GPQA-D</code>, and <code>AIME-120</code> on <code>DeepSeek-R1-Distill-Qwen</code> to verify resistance to multi-thousand-token error accumulation.</span><span class="lang-zh"><strong>Table 3（长链推理抗误差累积）：</strong>在 <code>DeepSeek-R1-Distill-Qwen</code> 上跑 <code>MATH-500 / GPQA-D / AIME-120</code>。</span></li>
         <li><span class="lang-en"><strong>Stronger Baselines &amp; Kernel Timing:</strong> Add <code>DictLLM NVFP4</code>, <code>Basis Sharing</code> / <code>QTIP</code>, plus an L1/shared-memory 4D VQ LUT decode microbenchmark.</span><span class="lang-zh"><strong>更强基线与解码核实测：</strong>补 <code>DictLLM NVFP4</code>、<code>Basis Sharing / QTIP</code> 基线以及 12.7 KB 码本放 L1/shared memory 的解量化延迟实测。</span></li>
@@ -395,6 +460,36 @@
         pts: [
           { tag: "W4g128", ratio: 3.85, bpw: 4.16, ppl: 7.19, zs: 70.35, ae: 73.70, ac: 48.29, hs: 78.05, pi: 79.49, wg: 72.22 },
           { tag: "W3g128", ratio: 5.08, bpw: 3.15, ppl: 8.23, zs: 69.02, ae: 76.39, ac: 48.21, hs: 75.22, pi: 78.84, wg: 66.46 }
+        ]
+      }
+    ]
+  };
+
+  var SERIES_QWEN3 = {
+    dense: { label: "Dense BF16", ratio: 1.00, bpw: 16.00, ppl: 7.09, zs: 73.41, ae: 79.84, ac: 57.08, hs: 78.58, pi: 79.65, wg: 71.90 },
+    lines: [
+      {
+        id: "crv2", name: "CommonRail v2 (Ours)", color: "#1b7f58", width: 3.0, dash: "", shape: "circle",
+        pts: [
+          { tag: "3.85x", ratio: 3.85, bpw: 4.16, ppl: 7.18, zs: 72.89, ae: 79.63, ac: 55.03, hs: 77.95, pi: 79.71, wg: 72.14 },
+          { tag: "5.08x", ratio: 5.08, bpw: 3.15, ppl: 7.55, zs: 72.91, ae: 81.14, ac: 56.14, hs: 75.90, pi: 79.54, wg: 71.82 },
+          { tag: "6.00x", ratio: 6.00, bpw: 2.67, ppl: 8.11, zs: 72.68, ae: 82.07, ac: 58.28, hs: 73.47, pi: 78.24, wg: 71.35 },
+          { tag: "7.47x", ratio: 7.47, bpw: 2.14, ppl: 10.69, zs: 67.35, ae: 77.61, ac: 49.57, hs: 64.94, pi: 75.79, wg: 68.82 }
+        ]
+      },
+      {
+        id: "gptq", name: "GPTQ (g128)", color: "#c44717", width: 2.2, dash: "5,4", shape: "triangle",
+        pts: [
+          { tag: "W4g128", ratio: 3.85, bpw: 4.16, ppl: 7.35, zs: 73.06, ae: 79.29, ac: 56.91, hs: 77.57, pi: 80.03, wg: 71.51 },
+          { tag: "W3g128", ratio: 5.08, bpw: 3.15, ppl: 8.25, zs: 68.70, ae: 73.99, ac: 48.46, hs: 74.56, pi: 77.58, wg: 68.90 },
+          { tag: "W2g128", ratio: 7.47, bpw: 2.14, ppl: 23.98, zs: 47.88, ae: 46.00, ac: 24.57, hs: 47.76, pi: 63.71, wg: 57.38 }
+        ]
+      },
+      {
+        id: "awq", name: "AWQ (g128)", color: "#7c3aed", width: 2.2, dash: "2,3", shape: "diamond",
+        pts: [
+          { tag: "W4g128", ratio: 3.85, bpw: 4.16, ppl: 7.35, zs: 73.73, ae: 81.48, ac: 57.34, hs: 77.65, pi: 79.87, wg: 72.30 },
+          { tag: "W3g128", ratio: 5.08, bpw: 3.15, ppl: 8.45, zs: 69.95, ae: 76.81, ac: 50.34, hs: 75.18, pi: 78.29, wg: 69.14 }
         ]
       }
     ]
@@ -545,10 +640,11 @@
     });
   }
 
-  var curMetric = { llama: 'zs', qwen: 'zs' };
+  var curMetric = { llama: 'zs', qwen: 'zs', qwen3: 'zs' };
   function redrawAll() {
     drawPlot('svg-llama', SERIES_LLAMA, curMetric.llama);
     drawPlot('svg-qwen',  SERIES_QWEN,  curMetric.qwen);
+    drawPlot('svg-qwen3', SERIES_QWEN3, curMetric.qwen3);
   }
 
   function bindTabs(containerId, key) {
@@ -564,6 +660,7 @@
   }
   bindTabs('tabs-llama', 'llama');
   bindTabs('tabs-qwen',  'qwen');
+  bindTabs('tabs-qwen3', 'qwen3');
 
   var root = document.documentElement;
   var themeBtn = document.getElementById('theme-toggle');
