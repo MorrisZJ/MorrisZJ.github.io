@@ -232,7 +232,7 @@
         <button class="tab" data-metric="aime">AIME-150</button>
       </div>
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-        <button id="toggle-1bit" class="tab" type="button"><span class="lang-en">Zoom Frontier (Hide 1-bit)</span><span class="lang-zh">放大前沿（隐藏 1-bit 崩盘点）</span></button>
+        <button id="toggle-1bit" class="tab" type="button"><span class="lang-en">Show 1-bit Collapses (KIVI-1 / Turbo-1)</span><span class="lang-zh">显示 1-bit 崩盘点 (KIVI-1 / Turbo-1)</span></button>
         <span class="plot-hint"><span class="lang-en">All adapted from official codebases &middot; Hover for EffMT &amp; length</span><span class="lang-zh">全部改编自官方源码 &middot; 悬停看 EffMT 与长度</span></span>
       </div>
     </div>
@@ -455,65 +455,65 @@
   // Official 8K Baselines Pareto Comparison (Lockgate vs. 5 Published Paradigms, 15/16 complete)
   var DATA_8K_OFFICIAL = [
     {
-      id: "off_bf16", label: "Dense BF16", group: "ref", shape: "square", color: "#555558",
+      id: "off_bf16", label: "Dense BF16", shortLabel: "Dense BF16", group: "ref", shape: "square", color: "#555558",
       archB: 16.00, effMT: 287.9, len: 4542, trunc: 25.4,
       acc: { macro: 60.57, math: 89.80, gpqa: 56.57, aime: 35.33 },
       pk:  { macro: 85.38, math: 66.10, gpqa: 103.20, aime: 126.14 },
-      dx: 10, dy: -8
+      dx: 10, dy: -9
     },
-    // Lockgate (Ours)
+    // Lockgate (Ours: pure {0,2} frontier + s60_024 +5% 4b variant)
     {
-      id: "off_static", label: "Lockgate-Static (2.75b)", group: "qat2d", shape: "circle", color: "#1b7f58",
+      id: "off_static", label: "Lockgate-Static (2.75b)", shortLabel: "Lockgate-Static", group: "qat2d", shape: "circle", color: "#1b7f58",
       archB: 2.75, effMT: 47.7,
       acc: { macro: 61.15, math: 91.60, gpqa: 52.53, aime: 39.33 },
       pk:  { macro: 14.46, math: 11.21, gpqa: 16.56, aime: 22.51 },
       dx: -10, dy: -11
     },
     {
-      id: "off_s30", label: "Lockgate s30_02 (1.93b)", group: "qat2d", shape: "star", color: "#1b7f58",
+      id: "off_s30", label: "Lockgate s30_02 (1.93b)", shortLabel: "Lockgate s30_02", group: "qat2d", shape: "star", color: "#1b7f58",
       archB: 1.93, effMT: 34.86, len: 4444, trunc: 23.6,
       acc: { macro: 60.90, math: 91.80, gpqa: 55.56, aime: 35.33 },
       pk:  { macro: 10.53, math: 8.22, gpqa: 12.07, aime: 16.20 },
       dx: 10, dy: -11
     },
     {
-      id: "off_s40", label: "Lockgate s40_02 (1.65b)", group: "qat2d", shape: "star", color: "#1b7f58",
+      id: "off_s40", label: "Lockgate s40_02 (1.65b)", shortLabel: "s40_02 (1.65b)", group: "qat2d", shape: "star", color: "#1b7f58",
       archB: 1.65, effMT: 32.90, len: 4610, trunc: 26.7,
       acc: { macro: 58.10, math: 89.60, gpqa: 52.02, aime: 32.67 },
       pk:  { macro: 9.56, math: 7.53, gpqa: 11.04, aime: 14.34 },
       dx: 10, dy: 14
     },
     {
-      id: "off_s60_024", label: "Lockgate s60_024 (1.20b)", group: "qat2d", shape: "star", color: "#0f766e",
+      id: "off_s60_024", label: "Lockgate s60_024 (1.20b, +5% 4b)", shortLabel: "s60_024 (+4b)", group: "qat2d_alt", shape: "star", color: "#0f766e",
       archB: 1.20, effMT: 24.84, len: 4444, trunc: 23.7,
       acc: { macro: 58.20, math: 87.20, gpqa: 56.06, aime: 31.33 },
       pk:  { macro: 7.22, math: 5.76, gpqa: 8.19, aime: 10.76 },
-      dx: -12, dy: -11
+      dx: -10, dy: -11
     },
     {
-      id: "off_s60_02", label: "Lockgate s60_02 (1.10b)", group: "qat2d", shape: "circle", color: "#1b7f58",
+      id: "off_s60_02", label: "Lockgate s60_02 (1.10b)", shortLabel: "s60_02 (1.10b)", group: "qat2d", shape: "circle", color: "#1b7f58",
       archB: 1.10, effMT: 23.91,
       acc: { macro: 54.78, math: 89.00, gpqa: 50.00, aime: 25.33 },
       pk:  { macro: 6.84, math: 5.53, gpqa: 7.66, aime: 10.12 },
-      dx: -12, dy: 15
+      dx: 10, dy: 14
     },
     // BreadthKV-2b (arXiv:2610.05685: SnapKV-D + KIVI-2b)
     {
-      id: "off_bkv_1024", label: "BreadthKV b1024", group: "bkv", shape: "diamond", color: "#2563eb",
+      id: "off_bkv_1024", label: "BreadthKV-2b (b1024)", shortLabel: "BreadthKV b1024", group: "bkv", shape: "diamond", color: "#2563eb",
       archB: 3.03, effMT: 53.78, len: 5084, trunc: 32.0,
       acc: { macro: 55.90, math: 87.20, gpqa: 50.51, aime: 30.00 },
       pk:  { macro: 13.66, math: 11.90, gpqa: 15.52, aime: 17.09 },
-      dx: 10, dy: -8
+      dx: 10, dy: -9
     },
     {
-      id: "off_bkv_768", label: "BreadthKV b768", group: "bkv", shape: "diamond", color: "#2563eb",
+      id: "off_bkv_768", label: "BreadthKV-2b (b768)", shortLabel: "b768", group: "bkv", shape: "diamond", color: "#2563eb",
       archB: 2.73, effMT: 48.52, len: 5131, trunc: 34.3,
       acc: { macro: 54.82, math: 87.60, gpqa: 51.52, aime: 25.33 },
       pk:  { macro: 11.52, math: 10.55, gpqa: 12.66, aime: 13.23 },
-      dx: 10, dy: 14
+      dx: 10, dy: -9
     },
     {
-      id: "off_bkv_512", label: "BreadthKV b512", group: "bkv", shape: "diamond", color: "#2563eb",
+      id: "off_bkv_512", label: "BreadthKV-2b (b512)", shortLabel: "b512", group: "bkv", shape: "diamond", color: "#2563eb",
       archB: 2.26, effMT: 39.52, len: 5255, trunc: 36.9,
       acc: { macro: 51.31, math: 86.00, gpqa: 43.94, aime: 24.00 },
       pk:  { macro: 8.87, math: 8.57, gpqa: 9.32, aime: 9.26 },
@@ -521,21 +521,21 @@
     },
     // TurboQuant (ICLR'26)
     {
-      id: "off_turbo3", label: "TurboQuant-3 (3.13b)", group: "turbo", shape: "triangle", color: "#d97706",
+      id: "off_turbo3", label: "TurboQuant-3 (3.13b)", shortLabel: "Turbo-3", group: "turbo", shape: "triangle", color: "#d97706",
       archB: 3.12, effMT: 62.31, len: 4916, trunc: 31.5,
       acc: { macro: 56.82, math: 88.60, gpqa: 52.53, aime: 29.33 },
       pk:  { macro: 17.99, math: 13.96, gpqa: 21.83, aime: 26.33 },
       dx: -10, dy: -10
     },
     {
-      id: "off_turbo2", label: "TurboQuant-2 (2.13b)", group: "turbo", shape: "triangle", color: "#d97706",
+      id: "off_turbo2", label: "TurboQuant-2 (2.13b)", shortLabel: "Turbo-2", group: "turbo", shape: "triangle", color: "#d97706",
       archB: 2.12, effMT: 52.15, len: 5269, trunc: 46.1,
       acc: { macro: 43.58, math: 77.00, gpqa: 42.42, aime: 11.33 },
       pk:  { macro: 13.81, math: 11.20, gpqa: 16.38, aime: 19.14 },
-      dx: 10, dy: -6
+      dx: 10, dy: -8
     },
     {
-      id: "off_turbo1", label: "TurboQuant-1 (1.13b)", group: "turbo", shape: "triangle", color: "#d97706",
+      id: "off_turbo1", label: "TurboQuant-1 (1.13b)", shortLabel: "Turbo-1", group: "turbo", shape: "triangle", color: "#d97706",
       is1bit: true, archB: 1.12, effMT: 55.60, len: 8018, trunc: 96.1,
       acc: { macro: 6.22, math: 4.00, gpqa: 14.65, aime: 0.00 },
       pk:  { macro: 11.65, math: 11.62, gpqa: 11.65, aime: 11.72 },
@@ -543,14 +543,14 @@
     },
     // KIVI (ICML'24)
     {
-      id: "off_kivi2", label: "KIVI-2 (2.75b)", group: "kivi", shape: "diamond", color: "#64748b",
+      id: "off_kivi2", label: "KIVI-2 (2.75b)", shortLabel: "KIVI-2", group: "kivi", shape: "diamond", color: "#94a3b8",
       archB: 2.75, effMT: 58.60, len: 5075, trunc: 33.4,
       acc: { macro: 55.62, math: 86.20, gpqa: 50.00, aime: 30.67 },
       pk:  { macro: 16.50, math: 13.13, gpqa: 19.70, aime: 23.47 },
-      dx: -10, dy: 15
+      dx: -10, dy: 14
     },
     {
-      id: "off_kivi1", label: "KIVI-1 (1.75b)", group: "kivi", shape: "diamond", color: "#64748b",
+      id: "off_kivi1", label: "KIVI-1 (1.75b)", shortLabel: "KIVI-1", group: "kivi", shape: "diamond", color: "#94a3b8",
       is1bit: true, archB: 1.75, effMT: 49.44, len: 6213, trunc: 39.6,
       acc: { macro: 11.32, math: 8.20, gpqa: 25.76, aime: 0.00 },
       pk:  { macro: 12.81, math: 13.15, gpqa: 9.99, aime: 15.38 },
@@ -558,14 +558,14 @@
     },
     // DuoAttention-FP16 (Official ICLR'25)
     {
-      id: "off_duo60", label: "DuoAttn s60", group: "duo", shape: "square", color: "#8b5cf6",
+      id: "off_duo60", label: "DuoAttention s60 (FP16)", shortLabel: "Duo s60", group: "duo", shape: "square", color: "#8b5cf6",
       archB: 6.39, effMT: 141.85, len: 5300, trunc: 40.0,
       acc: { macro: 53.81, math: 84.40, gpqa: 53.03, aime: 24.00 },
       pk:  { macro: 38.73, math: 31.18, gpqa: 45.49, aime: 54.98 },
-      dx: 10, dy: -8
+      dx: 10, dy: -9
     },
     {
-      id: "off_duo70", label: "DuoAttn s70", group: "duo", shape: "square", color: "#8b5cf6",
+      id: "off_duo70", label: "DuoAttention s70 (FP16)", shortLabel: "Duo s70", group: "duo", shape: "square", color: "#8b5cf6",
       archB: 4.83, effMT: 114.02, len: 5241, trunc: 41.5,
       acc: { macro: 51.71, math: 83.60, gpqa: 51.52, aime: 20.00 },
       pk:  { macro: 30.51, math: 24.53, gpqa: 36.18, aime: 42.96 },
@@ -573,21 +573,21 @@
     },
     // R-KV (Official NeurIPS'25)
     {
-      id: "off_rkv1024", label: "R-KV b1024", group: "rkv", shape: "circle", color: "#dc2626",
+      id: "off_rkv1024", label: "R-KV (b1024)", shortLabel: "R-KV b1024", group: "rkv", shape: "circle", color: "#dc2626",
       archB: 4.88, effMT: 91.94, len: 5660, trunc: 50.8,
       acc: { macro: 45.08, math: 76.60, gpqa: 45.96, aime: 12.67 },
       pk:  { macro: 18.44, math: 18.41, gpqa: 18.54, aime: 18.43 },
       dx: -10, dy: -9
     },
     {
-      id: "off_rkv768", label: "R-KV b768", group: "rkv", shape: "circle", color: "#dc2626",
+      id: "off_rkv768", label: "R-KV (b768)", shortLabel: "b768", group: "rkv", shape: "circle", color: "#dc2626",
       archB: 3.75, effMT: 73.32, len: 5764, trunc: 53.4,
       acc: { macro: 41.96, math: 70.60, gpqa: 45.96, aime: 9.33 },
       pk:  { macro: 14.37, math: 14.34, gpqa: 14.49, aime: 14.34 },
       dx: -10, dy: 14
     },
     {
-      id: "off_rkv512", label: "R-KV b512", group: "rkv", shape: "circle", color: "#dc2626",
+      id: "off_rkv512", label: "R-KV (b512)", shortLabel: "b512", group: "rkv", shape: "circle", color: "#dc2626",
       archB: 2.66, effMT: 53.17, len: 5906, trunc: 56.0,
       acc: { macro: 34.68, math: 60.80, gpqa: 39.90, aime: 3.33 },
       pk:  { macro: 10.30, math: 10.26, gpqa: 10.45, aime: 10.27 },
@@ -595,7 +595,7 @@
     },
     // StreamingLLM (Official ICLR'24)
     {
-      id: "off_stream1024", label: "StreamingLLM b1024", group: "stream", shape: "hollow", color: "#0d9488",
+      id: "off_stream1024", label: "StreamingLLM (b1024)", shortLabel: "StreamingLLM b1024", group: "stream", shape: "hollow", color: "#0d9488",
       archB: 5.47, effMT: 58.99, len: 3948, trunc: 12.4,
       acc: { macro: 32.69, math: 66.60, gpqa: 28.79, aime: 2.67 },
       pk:  { macro: 16.43, math: 16.39, gpqa: 16.55, aime: 16.40 },
@@ -836,7 +836,8 @@
         return { d: d, xVal: bf16Pk / d.pk[metric], yVal: d.acc[metric] };
       });
 
-    var maxX = opts.maxX || 15.5;
+    var maxPtX = Math.max.apply(null, pts.map(function (p) { return p.xVal; }));
+    var maxX = Math.max(opts.maxX || 14.5, Math.ceil((maxPtX + 0.9) * 2) / 2);
     var yVals = pts.map(function (p) { return p.yVal; });
     var rawMin = Math.min.apply(null, yVals), rawMax = Math.max.apply(null, yVals);
     var span = Math.max(8, rawMax - rawMin);
@@ -854,9 +855,9 @@
       svg.appendChild(el("line", { x1: pad.l, y1: yy, x2: W - pad.r, y2: yy, stroke: gridC, "stroke-width": 1 }));
       svg.appendChild(el("text", { x: pad.l - 9, y: yy + 4, "text-anchor": "end", "font-size": 11, fill: lightC }, yv + "%"));
     }
-    var xTicks = [1, 2, 4, 6, 8, 10, 12, 14];
+    var xTicks = [1, 2, 4, 6, 8, 10, 12, 14, 16];
     xTicks.forEach(function (xv) {
-      if (xv > maxX) return;
+      if (xv > maxX + 0.01) return;
       var xx = sx(xv);
       svg.appendChild(el("line", { x1: xx, y1: pad.t, x2: xx, y2: H - pad.b, stroke: gridC, "stroke-width": 1 }));
       svg.appendChild(el("text", { x: xx, y: H - pad.b + 17, "text-anchor": "middle", "font-size": 11, fill: lightC }, xv + "×"));
@@ -873,36 +874,45 @@
       METRIC_META[metric][zh ? "zh" : "en"]);
     svg.appendChild(yLbl);
 
-    // BF16 & KIVI-2 horizontal reference lines
+    var placedBoxes = [];
+    var segs = [];
+    var bfY = null;
+
+    // BF16 horizontal reference line
     var bfPt = pts.find(function (p) { return p.d.group === "ref"; });
     if (bfPt) {
-      var by = sy(bfPt.yVal);
-      svg.appendChild(el("line", { x1: pad.l, y1: by, x2: W - pad.r, y2: by, stroke: lightC, "stroke-dasharray": "5 4", "stroke-width": 1.2 }));
-      svg.appendChild(el("text", { x: W - pad.r - 4, y: by - 5, "text-anchor": "end", "font-size": 10.5, fill: lightC },
-        "Dense BF16 (" + bfPt.yVal.toFixed(1) + "%)"));
+      bfY = sy(bfPt.yVal);
+      svg.appendChild(el("line", { x1: pad.l, y1: bfY, x2: W - pad.r, y2: bfY, stroke: lightC, "stroke-dasharray": "5 4", "stroke-width": 1.2 }));
+      var bfLblText = "Dense BF16 (" + bfPt.yVal.toFixed(1) + "%)";
+      svg.appendChild(el("text", { x: W - pad.r - 4, y: bfY - 5, "text-anchor": "end", "font-size": 10.5, fill: lightC }, bfLblText));
+      placedBoxes.push({ x0: W - pad.r - bfLblText.length * 6.0 - 8, y0: bfY - 17, x1: W - pad.r, y1: bfY - 2 });
     }
 
-    // Target zone (unverified) on 16K Macro/GPQA (MATH-500 & AIME-150 already plot s30_02 & s40_02)
-    if (opts.showTargetZone && metric !== "math" && metric !== "aime" && bfPt) {
-      var kiviPt = pts.find(function (p) { return p.d.group === "kivi"; });
-      var refY = kiviPt ? Math.max(bfPt.yVal, kiviPt.yVal) : bfPt.yVal;
-      var tx1 = sx(7.5), tx2 = sx(11.2), ty1 = sy(Math.min(yMax - 0.5, refY + 1.4)), ty2 = sy(Math.max(yMin + 1, refY - 1.2));
-      svg.appendChild(el("rect", {
-        x: tx1, y: ty1, width: tx2 - tx1, height: Math.max(18, ty2 - ty1), rx: 5,
-        fill: okC, "fill-opacity": 0.08, stroke: okC, "stroke-dasharray": "4 3", "stroke-width": 1.2
-      }));
-      svg.appendChild(el("text", { x: (tx1 + tx2) / 2, y: ty1 - 5, "text-anchor": "middle", "font-size": 10.3, fill: okC, "font-weight": 600 },
-        zh ? "目标无损锚点区 (s30_02 / s40_02 正在评测，未出分不绘制)" : "Target Lossless Zone (s30_02 / s40_02 running, unverified)"));
+    // Optional footnote inside zoomed frontier chart when 1-bit collapses are hidden
+    if (opts.hiddenNote) {
+      var noteY = H - pad.b - 10;
+      svg.appendChild(el("text", { x: pad.l + 8, y: noteY, "text-anchor": "start", "font-size": 10.3, fill: lightC, "font-style": "italic" }, opts.hiddenNote));
+      placedBoxes.push({ x0: pad.l + 4, y0: noteY - 12, x1: pad.l + opts.hiddenNote.length * 5.6 + 12, y1: noteY + 3 });
     }
 
-    // Optional connecting lines (1D sweep, DuoAttention cliff, Iso-Storage arrow)
+    // Connecting lines in EXACT hyperparameter order (never re-sorted by xVal, preventing broken V-zigzags on collapse!)
+    var gLines = el("g", {});
+    svg.appendChild(gLines);
     if (opts.connectGroups) {
       opts.connectGroups.forEach(function (cg) {
-        var gpts = pts.filter(function (p) { return cg.ids.indexOf(p.d.id) !== -1; })
-          .sort(function (a, b) { return a.xVal - b.xVal; });
+        var gpts = cg.ids.map(function (id) {
+          return pts.find(function (p) { return p.d.id === id; });
+        }).filter(Boolean);
         if (gpts.length >= 2) {
           var dStr = gpts.map(function (p, i) { return (i === 0 ? "M" : "L") + sx(p.xVal).toFixed(1) + "," + sy(p.yVal).toFixed(1); }).join(" ");
-          svg.appendChild(el("path", { d: dStr, fill: "none", stroke: cg.color, "stroke-width": cg.w || 1.8, "stroke-dasharray": cg.dash || "", opacity: 0.75 }));
+          gLines.appendChild(el("path", {
+            d: dStr, fill: "none", stroke: cg.color, "stroke-width": cg.w || 1.8,
+            "stroke-dasharray": cg.dash || "", "stroke-linecap": "round", "stroke-linejoin": "round",
+            opacity: cg.opacity !== undefined ? cg.opacity : 0.82
+          }));
+          for (var si = 0; si < gpts.length - 1; si++) {
+            segs.push({ x1: sx(gpts[si].xVal), y1: sy(gpts[si].yVal), x2: sx(gpts[si + 1].xVal), y2: sy(gpts[si + 1].yVal) });
+          }
         }
       });
     }
@@ -913,40 +923,108 @@
       var pTo = pts.find(function (p) { return p.d.id === "s60_02_16k"; });
       if (pFrom && pTo) {
         var x1 = sx(pFrom.xVal), y1 = sy(pFrom.yVal), x2 = sx(pTo.xVal), y2 = sy(pTo.yVal);
-        svg.appendChild(el("line", { x1: x1 + 8, y1: y1 - 5, x2: x2 - 8, y2: y2 + 6, stroke: okC, "stroke-dasharray": "4 3", "stroke-width": 1.4, opacity: 0.75 }));
+        gLines.appendChild(el("line", { x1: x1 + 8, y1: y1 - 5, x2: x2 - 8, y2: y2 + 6, stroke: okC, "stroke-dasharray": "4 3", "stroke-width": 1.4, opacity: 0.75 }));
         var diff = (pTo.yVal - pFrom.yVal).toFixed(1);
-        svg.appendChild(el("text", { x: (x1 + x2) / 2 + 8, y: (y1 + y2) / 2 + 12, "text-anchor": "middle", "font-size": 10.5, fill: okC, "font-weight": 600 },
-          (diff >= 0 ? "+" : "") + diff + " pp & −41% storage"));
+        var isoTxt = (diff >= 0 ? "+" : "") + diff + " pp & −41% storage";
+        var ix = (x1 + x2) / 2 + 8, iy = (y1 + y2) / 2 + 12;
+        gLines.appendChild(el("text", { x: ix, y: iy, "text-anchor": "middle", "font-size": 10.5, fill: okC, "font-weight": 600 }, isoTxt));
+        placedBoxes.push({ x0: ix - isoTxt.length * 3.1, y0: iy - 11, x1: ix + isoTxt.length * 3.1, y1: iy + 3 });
       }
     }
 
-    // Plot points + labels (with simple vertical de-collision)
-    var placedBoxes = [];
-    pts.forEach(function (p) {
-      var cx = sx(p.xVal), cy = sy(p.yVal);
-      var g = el("g", { style: "cursor:pointer" });
-      drawMarker(g, p.d.shape, cx, cy, p.d.color, bgC);
+    // Layer separation: markers first, then collision-aware labels with halo, then transparent hover targets
+    var gMarkers = el("g", {});
+    var gLabels = el("g", {});
+    var gHits = el("g", {});
+    svg.appendChild(gMarkers);
+    svg.appendChild(gLabels);
+    svg.appendChild(gHits);
 
-      var anchor = (p.d.dx < 0 || cx > W - 165) ? "end" : "start";
-      var lx = cx + (anchor === "end" ? -10 : 10);
-      var ly = cy + (p.d.dy || -9);
-      if (ly < pad.t + 12) ly = cy + 16;
-      if (ly > H - pad.b - 6) ly = cy - 10;
-      var estW = p.d.label.length * 5.9;
-      var x0 = anchor === "end" ? lx - estW : lx;
-      var x1 = anchor === "end" ? lx : lx + estW;
-      for (var tries = 0; tries < 4; tries++) {
-        var hit = placedBoxes.some(function (b) { return !(x1 < b.x0 || x0 > b.x1) && Math.abs(ly - b.y) < 13; });
-        if (!hit) break;
-        ly = (ly + 14 <= H - pad.b - 6) ? (ly + 14) : (ly - 14);
+    var markerCoords = pts.map(function (p) { return { x: sx(p.xVal), y: sy(p.yVal) }; });
+
+    function boxHitsBox(a, b, margin) {
+      return !(a.x1 + margin < b.x0 || a.x0 - margin > b.x1 || a.y1 + margin < b.y0 || a.y0 - margin > b.y1);
+    }
+    function boxHitsCircle(box, cx, cy, r) {
+      var nx = Math.max(box.x0, Math.min(cx, box.x1));
+      var ny = Math.max(box.y0, Math.min(cy, box.y1));
+      var dx = cx - nx, dy = cy - ny;
+      return (dx * dx + dy * dy) < (r * r);
+    }
+    function segHitsBox(s, box) {
+      var steps = 8;
+      for (var k = 1; k < steps; k++) {
+        var t = k / steps;
+        var px = s.x1 + (s.x2 - s.x1) * t, py = s.y1 + (s.y2 - s.y1) * t;
+        if (px >= box.x0 - 2 && px <= box.x1 + 2 && py >= box.y0 - 2 && py <= box.y1 + 2) return true;
       }
-      placedBoxes.push({ x0: x0, x1: x1, y: ly });
+      return false;
+    }
 
-      g.appendChild(el("text", { x: lx, y: ly, "text-anchor": anchor, "font-size": 10.6, "font-weight": (p.d.group === "qat2d" ? 700 : 500), fill: p.d.group === "qat2d" ? okC : textC }, p.d.label));
-      g.appendChild(el("circle", { cx: cx, cy: cy, r: 12, fill: "transparent" }));
-      g.addEventListener("mousemove", function (ev) { showTip(ev, p.d, metric, bf16Pk); });
-      g.addEventListener("mouseleave", hideTip);
-      svg.appendChild(g);
+    pts.forEach(function (p, idx) {
+      var cx = markerCoords[idx].x, cy = markerCoords[idx].y;
+      drawMarker(gMarkers, p.d.shape, cx, cy, p.d.color, bgC);
+
+      var txt = p.d.shortLabel || p.d.label;
+      var estW = txt.length * 6.05;
+      var h = 11.5;
+
+      var prefAnchor = (p.d.dx < 0) ? "end" : "start";
+      var cands = [
+        { ox: p.d.dx || 10, oy: p.d.dy || -10, a: prefAnchor, pref: true },
+        { ox: 10, oy: -10, a: "start" },
+        { ox: -10, oy: -10, a: "end" },
+        { ox: 10, oy: 15, a: "start" },
+        { ox: -10, oy: 15, a: "end" },
+        { ox: 0, oy: -13, a: "middle" },
+        { ox: 0, oy: 20, a: "middle" },
+        { ox: 12, oy: 4, a: "start" },
+        { ox: -12, oy: 4, a: "end" },
+        { ox: 12, oy: -20, a: "start" },
+        { ox: -12, oy: -20, a: "end" },
+        { ox: 12, oy: 24, a: "start" },
+        { ox: -12, oy: 24, a: "end" },
+        { ox: 0, oy: -24, a: "middle" },
+        { ox: 0, oy: 30, a: "middle" }
+      ];
+
+      var best = null, bestScore = 1e12;
+      cands.forEach(function (c) {
+        var lx = cx + c.ox, ly = cy + c.oy;
+        var x0 = c.a === "end" ? lx - estW : (c.a === "middle" ? lx - estW / 2 : lx);
+        var x1 = c.a === "end" ? lx : (c.a === "middle" ? lx + estW / 2 : lx + estW);
+        var box = { x0: x0, y0: ly - h, x1: x1, y1: ly + 2 };
+
+        var score = c.pref ? -6 : 0;
+        score += Math.hypot(c.ox, c.oy) * 0.25;
+        if (box.x0 < pad.l + 4 || box.x1 > W - pad.r - 4 || box.y0 < pad.t + 2 || box.y1 > H - pad.b - 3) score += 20000;
+        for (var bi = 0; bi < placedBoxes.length; bi++) {
+          if (boxHitsBox(box, placedBoxes[bi], 2.5)) score += 6000;
+        }
+        for (var mi = 0; mi < markerCoords.length; mi++) {
+          if (boxHitsCircle(box, markerCoords[mi].x, markerCoords[mi].y, mi === idx ? 8.5 : 11.0)) score += 4000;
+        }
+        for (var si = 0; si < segs.length; si++) {
+          if (segHitsBox(segs[si], box)) score += 140;
+        }
+        if (bfY !== null && bfY >= box.y0 - 2 && bfY <= box.y1 + 2) score += 45;
+
+        if (score < bestScore) { bestScore = score; best = { lx: lx, ly: ly, a: c.a, box: box }; }
+      });
+
+      placedBoxes.push(best.box);
+      var isLockgate = (p.d.group === "qat2d" || p.d.group === "qat2d_alt");
+      gLabels.appendChild(el("text", {
+        x: best.lx.toFixed(1), y: best.ly.toFixed(1), "text-anchor": best.a,
+        "font-size": 10.6, "font-weight": isLockgate ? 700 : 500,
+        fill: isLockgate ? okC : textC,
+        "paint-order": "stroke", stroke: bgC, "stroke-width": 3.6, "stroke-linejoin": "round"
+      }, txt));
+
+      var hit = el("circle", { cx: cx, cy: cy, r: 12, fill: "transparent", style: "cursor:pointer" });
+      hit.addEventListener("mousemove", function (ev) { showTip(ev, p.d, metric, bf16Pk); });
+      hit.addEventListener("mouseleave", hideTip);
+      gHits.appendChild(hit);
     });
   }
 
@@ -971,12 +1049,13 @@
 
     document.getElementById("leg-8k-off").innerHTML = [
       ['#555558', 'square', 'Dense BF16 (1×)'],
-      ['#1b7f58', 'circle', zh ? 'Lockgate (本文前沿：Static → s30/s40/s60)' : 'Lockgate (Ours: Static → s30/s40/s60)'],
+      ['#1b7f58', 'circle', zh ? 'Lockgate 纯 {0,2} (Static → s30/s40/s60)' : 'Lockgate pure {0,2} (Static → s30/s40/s60)'],
+      ['#0f766e', 'circle', zh ? 'Lockgate s60_024 (+5% 4b)' : 'Lockgate s60_024 (+5% 4b)'],
       ['#2563eb', 'diamond', 'BreadthKV-2b (b1024/768/512)'],
-      ['#d97706', 'triangle', 'TurboQuant (3b / 2b / 1b)'],
-      ['#64748b', 'diamond', 'KIVI (2b / 1b)'],
-      ['#8b5cf6', 'square', zh ? 'DuoAttention 官方 (s60 / s70)' : 'DuoAttention Official (s60 / s70)'],
-      ['#dc2626', 'circle', 'R-KV (b1024 / 768 / 512)'],
+      ['#d97706', 'triangle', state.hide1bit ? 'TurboQuant (3b → 2b)' : 'TurboQuant (3b → 2b → 1b)'],
+      ['#94a3b8', 'diamond', state.hide1bit ? 'KIVI-2 (2.75b)' : 'KIVI (2b → 1b)'],
+      ['#8b5cf6', 'square', zh ? 'DuoAttention 官方 (s60 → s70)' : 'DuoAttention Official (s60 → s70)'],
+      ['#dc2626', 'circle', 'R-KV (b1024 → 768 → 512)'],
       ['#0d9488', 'hollow', 'StreamingLLM (b1024)']
     ].map(function (x) {
       var style = x[1] === 'hollow'
@@ -1007,34 +1086,43 @@
     }).join("");
   }
 
-  var state = { m16: "macro", m8off: "macro", hide1bit: false, m8: "macro" };
+  var state = { m16: "macro", m8off: "macro", hide1bit: true, m8: "macro" };
 
   function redrawAll() {
     renderPlot("svg-16k", DATA_16K, BF16_16K_PK, state.m16, {
       height: 390, maxX: 15.2, showTargetZone: false, isoArrow: true,
       connectGroups: [
-        { ids: ["static_16k", "s30_02_16k", "s40_02_16k", "s60_02_16k"], color: "#1b7f58", dash: "4 3", w: 2.0 }
+        { ids: ["static_16k", "s30_02_16k", "s40_02_16k", "s60_02_16k"], color: "#1b7f58", dash: "", w: 2.4, opacity: 0.9 }
       ]
     });
     var offData = state.hide1bit ? DATA_8K_OFFICIAL.filter(function (d) { return !d.is1bit; }) : DATA_8K_OFFICIAL;
+    var k1 = DATA_8K_OFFICIAL.find(function (d) { return d.id === "off_kivi1"; });
+    var t1 = DATA_8K_OFFICIAL.find(function (d) { return d.id === "off_turbo1"; });
+    var zh = isZh();
+    var hiddenNote = state.hide1bit
+      ? (zh
+          ? "已隐藏 1-bit 崩盘点：KIVI-1 (" + k1.acc[state.m8off].toFixed(1) + "%)、Turbo-1 (" + t1.acc[state.m8off].toFixed(1) + "%) — 点击上方按钮展开"
+          : "1-bit collapses hidden: KIVI-1 (" + k1.acc[state.m8off].toFixed(1) + "%), Turbo-1 (" + t1.acc[state.m8off].toFixed(1) + "%) — toggle above to view")
+      : null;
     renderPlot("svg-8k-off", offData, BF16_8K_PK, state.m8off, {
-      height: 435, maxX: 13.8,
+      height: 435, maxX: 14.5, hiddenNote: hiddenNote,
       connectGroups: [
-        { ids: ["off_static", "off_s30", "off_s40", "off_s60_024", "off_s60_02"], color: "#1b7f58", dash: "", w: 2.5 },
-        { ids: ["off_bkv_1024", "off_bkv_768", "off_bkv_512"], color: "#2563eb", dash: "4 3", w: 1.9 },
-        { ids: ["off_turbo3", "off_turbo2", "off_turbo1"], color: "#d97706", dash: "4 3", w: 1.8 },
-        { ids: ["off_kivi2", "off_kivi1"], color: "#64748b", dash: "3 3", w: 1.7 },
-        { ids: ["off_duo60", "off_duo70"], color: "#8b5cf6", dash: "4 3", w: 1.8 },
-        { ids: ["off_rkv1024", "off_rkv768", "off_rkv512"], color: "#dc2626", dash: "4 3", w: 1.8 }
+        { ids: ["off_static", "off_s30", "off_s40", "off_s60_02"], color: "#1b7f58", dash: "", w: 2.6, opacity: 0.92 },
+        { ids: ["off_bkv_1024", "off_bkv_768", "off_bkv_512"], color: "#2563eb", dash: "5 3", w: 2.0 },
+        { ids: ["off_turbo3", "off_turbo2"], color: "#d97706", dash: "5 3", w: 2.0 },
+        { ids: ["off_turbo2", "off_turbo1"], color: "#d97706", dash: "2 4", w: 1.6, opacity: 0.65 },
+        { ids: ["off_kivi2", "off_kivi1"], color: "#94a3b8", dash: "2 4", w: 1.6, opacity: 0.65 },
+        { ids: ["off_duo60", "off_duo70"], color: "#8b5cf6", dash: "5 3", w: 2.0 },
+        { ids: ["off_rkv1024", "off_rkv768", "off_rkv512"], color: "#dc2626", dash: "5 3", w: 2.0 }
       ]
     });
     renderPlot("svg-8k", DATA_8K, BF16_8K_PK, state.m8, {
       height: 410, maxX: 14.8,
       connectGroups: [
-        { ids: ["duo60_8k", "duo70_8k"], color: "#8b5cf6", dash: "4 3", w: 1.8 },
-        { ids: ["b14_m5", "b14_m15", "b14_m075", "b14_0"], color: "#d97706", dash: "3 3", w: 1.7 },
-        { ids: ["tf_s60_02", "tf_s65_02", "tf_s70_024"], color: "#1b9e6c", dash: "2 3", w: 1.4 },
-        { ids: ["static_8k", "qat_s30_02", "qat_s40_02", "qat_s60_02"], color: "#1b7f58", dash: "4 3", w: 2.0 }
+        { ids: ["duo60_8k", "duo70_8k"], color: "#8b5cf6", dash: "5 3", w: 1.9 },
+        { ids: ["b14_m5", "b14_m15", "b14_m075", "b14_0"], color: "#d97706", dash: "4 3", w: 1.8 },
+        { ids: ["tf_s60_02", "tf_s65_02", "tf_s70_024"], color: "#1b9e6c", dash: "2 3", w: 1.6 },
+        { ids: ["static_8k", "qat_s30_02", "qat_s40_02", "qat_s60_02"], color: "#1b7f58", dash: "", w: 2.4, opacity: 0.9 }
       ]
     });
     renderLegends();
@@ -1061,7 +1149,7 @@
   var toggle1bBtn = document.getElementById("toggle-1bit");
   toggle1bBtn.addEventListener("click", function () {
     state.hide1bit = !state.hide1bit;
-    toggle1bBtn.classList.toggle("active", state.hide1bit);
+    toggle1bBtn.classList.toggle("active", !state.hide1bit);
     redrawAll();
   });
 
