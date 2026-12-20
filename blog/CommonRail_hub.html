@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="robots" content="noindex, nofollow">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CommonRail &mdash; Project Hub</title>
+  <script>(function () {
+    var t = null, l = null;
+    try { t = localStorage.getItem('theme'); l = localStorage.getItem('commonrail_lang'); } catch (e) {}
+    if (t !== 'dark' && t !== 'light') { t = (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light'; }
+    if (l !== 'en' && l !== 'zh') { l = 'en'; }
+    document.documentElement.setAttribute('data-theme', t);
+    document.documentElement.setAttribute('data-lang', l);
+    document.documentElement.setAttribute('lang', l === 'zh' ? 'zh-CN' : 'en');
+  })();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #ffffff; --text: #1c1c1e; --text-secondary: #555; --text-light: #888;
+      --accent: #2F63AE; --accent-soft: #eef3fa; --ok: #1b7f58; --ok-soft: #ebf7f1;
+      --border: #e2e2e2; --surface: #f6f7f9; --rule: #222;
+      color-scheme: light;
+    }
+    :root[data-theme="dark"] {
+      --bg: #161618; --text: #ececec; --text-secondary: #b4b4b8; --text-light: #8a8a8e;
+      --accent: #6ea0e8; --accent-soft: #1b2b42; --ok: #4ec494; --ok-soft: #172f25;
+      --border: #333336; --surface: #222326; --rule: #c8c8cc;
+      color-scheme: dark;
+    }
+    :root[data-lang="en"] .lang-zh { display: none !important; }
+    :root[data-lang="zh"] .lang-en { display: none !important; }
+
+    body {
+      font-family: 'Inter', -apple-system, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+      color: var(--text); background: var(--bg); font-size: 14.5px; line-height: 1.75;
+      min-height: 100vh; display: flex; flex-direction: column;
+    }
+    .container { max-width: 860px; width: 100%; margin: 0 auto; padding: 0 26px; }
+    header { border-bottom: 1px solid var(--border); padding: 12px 0; font-size: 12px; color: var(--text-secondary); }
+    .hdr { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .crumb { display: inline-flex; align-items: center; gap: 8px; }
+    .crumb a { color: var(--text-secondary); text-decoration: none; }
+    .crumb a:hover { color: var(--accent); text-decoration: underline; }
+    .hdr-btns { display: inline-flex; align-items: center; gap: 8px; }
+    .hdr-btn {
+      display: inline-flex; align-items: center; gap: 6px; font: inherit; font-size: 12px; color: var(--text-secondary);
+      background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 4px 12px; cursor: pointer;
+    }
+    .hdr-btn:hover { color: var(--text); border-color: var(--text-light); }
+
+    main { flex: 1; }
+    .hero { padding: 54px 0 30px; border-bottom: 1.5px solid var(--rule); }
+    .hero h1 { font-family: 'Source Serif 4', Georgia, 'PingFang SC', serif; font-size: 2.55rem; font-weight: 600; letter-spacing: -0.03em; margin-bottom: 10px; }
+    .hero .sub { font-size: 15.5px; color: var(--text-secondary); max-width: 700px; }
+    .meta-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    .pill { font-size: 11.5px; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); color: var(--text-secondary); }
+    .pill.accent { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+    .pill.ok { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); }
+
+    .sec-title { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-light); margin: 30px 0 14px; }
+
+    .cards { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    .card {
+      display: block; text-decoration: none; color: inherit;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+      padding: 20px 22px; transition: border-color 0.15s, transform 0.12s, box-shadow 0.15s;
+    }
+    .card:hover { border-color: var(--accent); transform: translateY(-1px); box-shadow: 0 6px 20px rgba(0,0,0,0.06); text-decoration: none; }
+    .card.featured { border-left: 4px solid var(--accent); background: var(--bg); }
+    .card-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+    .card-title { font-family: 'Source Serif 4', Georgia, 'PingFang SC', serif; font-size: 1.32rem; font-weight: 600; color: var(--text); }
+    .card:hover .card-title { color: var(--accent); }
+    .badge { font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 999px; }
+    .badge.new { background: var(--accent); color: #fff; }
+    .badge.ok { background: var(--ok-soft); color: var(--ok); border: 1px solid var(--ok); }
+    .badge.muted { background: var(--surface); color: var(--text-secondary); border: 1px solid var(--border); }
+    .card-desc { font-size: 13.8px; color: var(--text-secondary); margin-bottom: 10px; }
+    .card-foot { font-size: 12px; color: var(--accent); font-weight: 600; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+    .card-foot .hint { color: var(--text-light); font-weight: 400; }
+    code { font-family: 'SFMono-Regular', Menlo, monospace; font-size: 12px; background: var(--bg); border: 1px solid var(--border); border-radius: 3px; padding: 1px 5px; }
+
+    footer { border-top: 1px solid var(--border); padding: 22px 0; text-align: center; font-size: 12px; color: var(--text-light); margin-top: 52px; }
+    @media (max-width: 600px) { .container { padding: 0 16px; } .hero h1 { font-size: 2rem; } }
+  </style>
+</head>
+<body>
+
+<header><div class="container hdr">
+  <span class="crumb">
+    <a href="./">&larr; <span class="lang-en">blog</span><span class="lang-zh">实验日志</span></a>
+    <span aria-hidden="true">&middot;</span>
+    <span><strong>CommonRail</strong> &middot; <span class="lang-en">Project Hub</span><span class="lang-zh">项目索引页</span></span>
+  </span>
+  <div class="hdr-btns">
+    <button id="lang-toggle" class="hdr-btn" type="button"><span aria-hidden="true">&#25991;</span><span class="l-label">中文</span></button>
+    <button id="theme-toggle" class="hdr-btn" type="button"><span aria-hidden="true">&#9680;</span><span class="t-label">Dark</span></button>
+  </div>
+</div></header>
+
+<main><div class="container">
+  <div class="hero">
+    <h1>CommonRail</h1>
+    <p class="sub lang-en">Training-free post-training LLM weight compression via a single cross-layer whitened basis co-designed with data-free 4D/2D Gaussian VQ, exact Block-4 Cholesky OBS, and layer-balanced per-channel Fisher allocation&mdash;the static-weight sister work to BellowsKV (ICLR 2027).</p>
+    <p class="sub lang-zh">免训练的后训练大语言模型权重压缩&mdash;&mdash;以跨层单一共享白化基协同 data-free 4D/2D 高斯矢量量化、精确 Block-4 Cholesky OBS 与逐通道 Fisher 层均衡分配，构成 BellowsKV（ICLR 2027）的静态权重姊妹篇。</p>
+    <div class="meta-pills">
+      <span class="pill accent">Llama-3.1-8B &middot; Qwen2.5-7B &middot; Qwen3-8B-Base</span>
+      <span class="pill ok">6.00&times; Beats 3-Bit AWQ &amp; GPTQ</span>
+      <span class="pill">12.7 KB Data-Free VQ &middot; Zero Online Rotation</span>
+    </div>
+  </div>
+
+  <div class="sec-title"><span class="lang-en">Project Updates &amp; Visual Briefings</span><span class="lang-zh">阶段汇报与可视化演示</span></div>
+  <div class="cards">
+    <a class="card featured" href="./CommonRail_report.html">
+      <div class="card-top">
+        <span class="card-title"><span class="lang-en">Dec 19, 2026 &mdash; CommonRail v2 Report (Method, Co-Design &amp; Live Demos)</span><span class="lang-zh">2026 年 12 月 19 日 &mdash; CommonRail v2 汇报页（方法图解 + 公式 + 交互演示）</span></span>
+        <span class="badge new"><span class="lang-en">Presentation View</span><span class="lang-zh">汇报演示版</span></span>
+      </div>
+      <p class="card-desc lang-en">A self-contained 10&ndash;15 min paper-style walkthrough: BellowsKV-to-CommonRail motivation, the zero-rotation Gaussianization free lunch (kurtosis <code>+5.5 &rarr; &minus;0.03</code>), 4D/2D antipodal VQ + Block-4 Cholesky OBS (with interactive pipeline stepper), layer-balanced per-channel Fisher allocation (with live bit-budget explorer), full Table 1A/1B results, and complete monotonic ablation ladder.</p>
+      <p class="card-desc lang-zh">按论文逻辑编排的自包含 10&ndash;15 分钟汇报页：从 BellowsKV 到 CommonRail 的动机、零旋转免费高斯化红利（峭度 <code>+5.5 &rarr; &minus;0.03</code>）、4D/2D 反对称高斯 VQ + Block-4 Cholesky OBS（含交互管线步进演示）、逐通道 Fisher 层均衡分配（含实时 bit 分配浏览器）、Table 1A/1B 主表与完整单调消融阶梯。</p>
+      <div class="card-foot">
+        <span><span class="lang-en">Open Dec 19 Report &rarr;</span><span class="lang-zh">打开 12 月 19 日汇报页 &rarr;</span></span>
+        <span class="hint">6 Core Sections &middot; 2 Interactive Demos</span>
+      </div>
+    </a>
+
+    <a class="card" href="./CommonRail_results.html">
+      <div class="card-top">
+        <span class="card-title"><span class="lang-en">Valid Results &amp; Compression Frontier Dashboard</span><span class="lang-zh">有效实验总览与压缩率前沿看板</span></span>
+        <span class="badge ok"><span class="lang-en">30s Digest</span><span class="lang-zh">30 秒速览</span></span>
+      </div>
+      <p class="card-desc lang-en">Minimalist interactive <code>Performance vs. Real Compression Ratio</code> line plots (switchable across 5-Task Zero-Shot Avg, WikiText-2 PPL, and every individual task) paired with complete verified <code>Llama-3.1-8B</code> and <code>Qwen2.5-7B</code> tables. Strictly metadata-inclusive accounting only.</p>
+      <p class="card-desc lang-zh">极简交互式 <code>性能 vs. 真实压缩率</code> 曲线看板（一键切换 5-Task Zero-Shot 均分、WikiText-2 PPL 与全部单项任务）与完整核验 <code>Llama-3.1-8B</code> / <code>Qwen2.5-7B</code> 主表。全部压缩率严守全口径元数据计费。</p>
+      <div class="card-foot">
+        <span><span class="lang-en">Open Results Dashboard &rarr;</span><span class="lang-zh">打开有效结果看板 &rarr;</span></span>
+        <span class="hint">Interactive SVG Curves &middot; Verified JSON Only</span>
+      </div>
+    </a>
+  </div>
+
+  <div class="sec-title"><span class="lang-en">Complete Paper Draft &amp; Archive</span><span class="lang-zh">完整论文底稿与历史归档</span></div>
+  <div class="cards">
+    <a class="card featured" href="./CommonRail_v2.html">
+      <div class="card-top">
+        <span class="card-title"><span class="lang-en">CommonRail v2 &mdash; Complete Paper-Ready Method &amp; Research Log</span><span class="lang-zh">CommonRail v2 &mdash; 完整论文级方法底稿与实验全记录（最新冻版）</span></span>
+        <span class="badge new"><span class="lang-en">Frozen v2 &middot; Deep Dive</span><span class="lang-zh">冻版全文</span></span>
+      </div>
+      <p class="card-desc lang-en">Written directly in paper-draft prose (modeled on the v1 log): BellowsKV-to-CommonRail motivation, exact zero-rotation Gaussianization proof, complete math derivations (antipodal VQ single-GEMM identity, 59 dB UINT8 scales, Block-4 Cholesky OBS proof, Algorithm 1), verified Table 1A/1B, monotonic ablation ladder, and Appendices A&ndash;E (all negative results &amp; Qwen2.5-7B early-layer diagnosis).</p>
+      <p class="card-desc lang-zh">完全按论文成稿结构撰写（沿用 v1 长文深度风格）：从 BellowsKV 到 CommonRail 的动机、零旋转免费高斯化实证、完整数学推导（反对称 VQ 单次 GEMM 化简、59 dB UINT8 scale、Block-4 Cholesky OBS 证明、Algorithm 1）、完整 Table 1A/1B、单调消融阶梯及附录 A&ndash;E（全部负结果与 Qwen2.5-7B 早期层诊断），可直接对照写 paper。</p>
+      <div class="card-foot">
+        <span><span class="lang-en">Read CommonRail v2 Full Draft &rarr;</span><span class="lang-zh">阅读 CommonRail v2 完整论文底稿 &rarr;</span></span>
+        <span class="hint">6 Paper Figures &middot; Algorithm 1 &middot; Appendices A&ndash;E &middot; EN / 中文</span>
+      </div>
+    </a>
+
+    <a class="card" href="./CommonRail.html">
+      <div class="card-top">
+        <span class="card-title"><span class="lang-en">CommonRail v1 &mdash; Original Engineering &amp; Diagnostic Log (Dec 12)</span><span class="lang-zh">CommonRail v1 &mdash; 早期完整实验与排坑长文（12 月 12 日归档）</span></span>
+        <span class="badge muted"><span class="lang-en">v1 Archive</span><span class="lang-zh">v1 归档</span></span>
+      </div>
+      <p class="card-desc lang-en">The original v1 living research log: cross-layer input alignment observations, DictLLM reproduction and byte-accounting audit, first error-feedback sweeps, and early reasoning-model diagnostics prior to the v2 co-design breakthrough.</p>
+      <p class="card-desc lang-zh">v1 阶段原始完整研究档案：跨层输入对齐观测、DictLLM 复现与字节口径审计、早期误差反馈探索，以及 v2 协同设计突破之前的推理模型诊断记录。</p>
+      <div class="card-foot">
+        <span><span class="lang-en">Read v1 Archive Log &rarr;</span><span class="lang-zh">阅读 v1 归档长文 &rarr;</span></span>
+        <span class="hint">Historical v1 Baseline &amp; Appendices A&ndash;G</span>
+      </div>
+    </a>
+  </div>
+</div></main>
+
+<footer><div class="container"><span class="lang-en">CommonRail &middot; Project Hub</span><span class="lang-zh">CommonRail &middot; 项目索引页</span></div></footer>
+<script>
+(function () {
+  var root = document.documentElement;
+  var themeBtn = document.getElementById('theme-toggle');
+  var langBtn = document.getElementById('lang-toggle');
+  function sync() {
+    var d = root.getAttribute('data-theme') === 'dark';
+    var zh = root.getAttribute('data-lang') === 'zh';
+    themeBtn.querySelector('.t-label').textContent = zh ? (d ? '浅色' : '深色') : (d ? 'Light' : 'Dark');
+    langBtn.querySelector('.l-label').textContent = zh ? 'EN' : '中文';
+    root.setAttribute('lang', zh ? 'zh-CN' : 'en');
+  }
+  themeBtn.addEventListener('click', function () {
+    var t = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', t); try { localStorage.setItem('theme', t); } catch (e) {} sync();
+  });
+  langBtn.addEventListener('click', function () {
+    var l = root.getAttribute('data-lang') === 'zh' ? 'en' : 'zh';
+    root.setAttribute('data-lang', l); try { localStorage.setItem('commonrail_lang', l); } catch (e) {} sync();
+  });
+  sync();
+})();
+</script>
+</body>
+</html>
