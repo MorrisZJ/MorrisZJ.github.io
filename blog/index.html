@@ -136,22 +136,28 @@
 
     <li class="post-item">
       <div class="post-head">
-        <a class="post-title" href="./CommonRail.html">CommonRail</a>
+        <a class="post-title" href="./CommonRail_hub.html">CommonRail</a>
         <div class="tags">
-          <span class="tag accent"><span class="lang-en">Weights &middot; Quantization</span><span class="lang-zh">权重压缩 &middot; 量化</span></span>
+          <span class="tag accent"><span class="lang-en">Weights &middot; 4D/2D Gaussian VQ</span><span class="lang-zh">权重压缩 &middot; 4D/2D 高斯 VQ</span></span>
           <span class="tag">EN / 中文</span>
         </div>
       </div>
-      <p class="post-sub lang-en">One intake for many layers, bits where they count.</p>
-      <p class="post-sub lang-zh">多层共享同一输入基底，把比特花在刀刃上。</p>
-      <p class="post-desc lang-en">Closed-form cross-layer shared whitened basis for residual-stream readers with water-filled per-group bit allocation and GPTQ-style error feedback. Compresses all seven weight matrices of LLaMA-1 7B to 5.08&times; fewer bytes than fp16 at 6.14 WikiText-2 perplexity (vs. 10.35&ndash;11.78 for DictLLM at the same real packed size).</p>
-      <p class="post-desc lang-zh">针对读取残差流的权重矩阵构造免训练的跨层共享白化基底，结合注水法分组位宽分配与 GPTQ 误差反馈。将 LLaMA-1 7B 全部七组权重矩阵压至 fp16 的 5.08&times; 实占字节，WikiText-2 困惑度仅 6.14（同实占体积下 DictLLM 为 10.35&ndash;11.78）。</p>
+      <p class="post-sub lang-en">One shared whitened rail, Gaussianized for free, vector-quantized with exact block feedback.</p>
+      <p class="post-sub lang-zh">单一共享白化轨道、零开销高斯化、结合精确分块误差反馈的矢量量化。</p>
+      <p class="post-desc lang-en">Training-free post-training weight compression co-designing a single global FP8 whitened basis (K=1) with data-free 12.7 KB 4D/2D Gaussian VQ, 59 dB UINT8 scales, exact Block-<i>v</i> Cholesky OBS, and layer-balanced per-channel Fisher allocation. At <strong>6.00&times;</strong> (2.67 bpw), beats 3-bit AWQ &amp; GPTQ using 18% less memory; at <strong>7.47&times;</strong> (2.14 bpw), outperforms GPTQ W2 by +18.4 pts on Llama-3.1-8B and +8.9 pts on Qwen2.5-7B. Includes the <strong>v2 Full Paper Draft</strong>, visual <strong>Dec 19 Report</strong> (with live demos), minimalist <strong>Results Dashboard</strong>, and <strong>v1 Archive</strong>.</p>
+      <p class="post-desc lang-zh">免训练大模型权重压缩：将单一全局 FP8 白化基（K=1）与 12.7 KB 免数据 4D/2D 高斯 VQ、59 dB UINT8 缩放、精确 Block-<i>v</i> Cholesky OBS 及层均衡逐通道 Fisher 分配协同设计。<strong>6.00&times;</strong>（2.67 bpw）即可用少 18% 显存击败 3-bit AWQ/GPTQ；<strong>7.47&times;</strong>（2.14 bpw）在 Llama-3.1-8B 与 Qwen2.5-7B 上分别领先 GPTQ W2 达 +18.4 与 +8.9 个零样本百分点。内含 <strong>v2 完整论文版文档</strong>、可视化 <strong>12 月 19 日汇报页（含交互演示）</strong>、精简<strong>前沿结果看板</strong>与 <strong>v1 归档</strong>。</p>
       <div class="post-meta">
         <span><span class="lang-en">December 2026</span><span class="lang-zh">2026 年 12 月</span></span>
         <span>&middot;</span>
-        <span>Llama-3.1-8B-Instruct, LLaMA-1 7B, R1-Distill-Qwen 1.5B &amp; 7B</span>
+        <a href="./CommonRail_hub.html"><span class="lang-en">Project Hub &rarr;</span><span class="lang-zh">项目索引页 &rarr;</span></a>
         <span>&middot;</span>
-        <a href="./CommonRail.html"><span class="lang-en">Read &rarr;</span><span class="lang-zh">阅读全文 &rarr;</span></a>
+        <a href="./CommonRail_v2.html"><span class="lang-en">v2 Paper Draft</span><span class="lang-zh">v2 完整论文版</span></a>
+        <span>&middot;</span>
+        <a href="./CommonRail_report.html"><span class="lang-en">Dec 19 Report</span><span class="lang-zh">12/19 汇报页</span></a>
+        <span>&middot;</span>
+        <a href="./CommonRail_results.html"><span class="lang-en">Results Dashboard</span><span class="lang-zh">结果看板</span></a>
+        <span>&middot;</span>
+        <a href="./CommonRail.html"><span class="lang-en">v1 Archive</span><span class="lang-zh">v1 归档</span></a>
       </div>
     </li>
   </ul>
