@@ -108,7 +108,7 @@
     <p class="sub lang-zh">免训练的后训练大语言模型权重压缩&mdash;&mdash;以跨层单一共享白化基协同 data-free 4D/2D 高斯矢量量化、精确 Block-4 Cholesky OBS 与逐通道 Fisher 层均衡分配，构成 BellowsKV（ICLR 2027）的静态权重姊妹篇。</p>
     <div class="meta-pills">
       <span class="pill accent">Llama-3.1-8B &middot; Qwen2.5-7B &middot; Qwen3-8B-Base</span>
-      <span class="pill ok">6.00&times; Beats 3-Bit AWQ &amp; GPTQ</span>
+      <span class="pill ok">12/12 PPL First vs. AWQ &middot; GPTQ &middot; GPTAQ &middot; HIGGS</span>
       <span class="pill">12.7 KB Data-Free VQ &middot; Zero Online Rotation</span>
     </div>
   </div>
@@ -133,8 +133,8 @@
         <span class="card-title"><span class="lang-en">Valid Results &amp; Compression Frontier Dashboard</span><span class="lang-zh">有效实验总览与压缩率前沿看板</span></span>
         <span class="badge ok"><span class="lang-en">30s Digest</span><span class="lang-zh">30 秒速览</span></span>
       </div>
-      <p class="card-desc lang-en">Minimalist interactive <code>Performance vs. Real Compression Ratio</code> line plots (switchable across 5-Task Zero-Shot Avg, WikiText-2 PPL, and every individual task) paired with complete verified <code>Llama-3.1-8B</code>, <code>Qwen2.5-7B</code>, and <code>Qwen3-8B-Base</code> tables. Strictly metadata-inclusive accounting only.</p>
-      <p class="card-desc lang-zh">极简交互式 <code>性能 vs. 真实压缩率</code> 曲线看板（一键切换 5-Task Zero-Shot 均分、WikiText-2 PPL 与全部单项任务）与完整核验 <code>Llama-3.1-8B</code> / <code>Qwen2.5-7B</code> / <code>Qwen3-8B-Base</code> 三家族主表。全部压缩率严守全口径元数据计费。</p>
+      <p class="card-desc lang-en">Minimalist interactive <code>Performance vs. Real Compression Ratio</code> line plots comparing <strong>five PTQ methods</strong> (<code>CommonRail v2</code>, <code>GPTAQ</code> ICML&rsquo;25, <code>HIGGS</code> NAACL&rsquo;25, <code>GPTQ</code>, <code>AWQ</code>) across <code>Llama-3.1-8B</code>, <code>Qwen2.5-7B</code>, and <code>Qwen3-8B-Base</code> (switchable across ZS Avg, WT2 PPL, and all 5 tasks). Strictly metadata-inclusive accounting only.</p>
+      <p class="card-desc lang-zh">极简交互式 <code>性能 vs. 真实压缩率</code> 曲线看板，全面对比 <strong>5 种 PTQ 方法</strong>（<code>CommonRail v2</code>、<code>GPTAQ</code> ICML&rsquo;25、<code>HIGGS</code> NAACL&rsquo;25、<code>GPTQ</code>、<code>AWQ</code>）在 <code>Llama-3.1-8B</code> / <code>Qwen2.5-7B</code> / <code>Qwen3-8B-Base</code> 三家族主表上的表现（可切换 ZS 均分、PPL 与全部单项任务）。严守全口径元数据计费。</p>
       <div class="card-foot">
         <span><span class="lang-en">Open Results Dashboard &rarr;</span><span class="lang-zh">打开有效结果看板 &rarr;</span></span>
         <span class="hint">Interactive SVG Curves &middot; Verified JSON Only</span>
@@ -149,8 +149,8 @@
         <span class="card-title"><span class="lang-en">CommonRail v2 &mdash; Complete Paper-Ready Method &amp; Research Log</span><span class="lang-zh">CommonRail v2 &mdash; 完整论文级方法底稿与实验全记录（最新冻版）</span></span>
         <span class="badge new"><span class="lang-en">Frozen v2 &middot; Deep Dive</span><span class="lang-zh">冻版全文</span></span>
       </div>
-      <p class="card-desc lang-en">Written directly in paper-draft prose (modeled on the v1 log): BellowsKV-to-CommonRail motivation, exact zero-rotation Gaussianization proof, complete math derivations (antipodal VQ single-GEMM identity, 59 dB UINT8 scales, Block-4 Cholesky OBS proof, Algorithm 1), verified Table 1A/1B, monotonic ablation ladder, and Appendices A&ndash;E (all negative results &amp; Qwen2.5-7B early-layer diagnosis).</p>
-      <p class="card-desc lang-zh">完全按论文成稿结构撰写（沿用 v1 长文深度风格）：从 BellowsKV 到 CommonRail 的动机、零旋转免费高斯化实证、完整数学推导（反对称 VQ 单次 GEMM 化简、59 dB UINT8 scale、Block-4 Cholesky OBS 证明、Algorithm 1）、完整 Table 1A/1B、单调消融阶梯及附录 A&ndash;E（全部负结果与 Qwen2.5-7B 早期层诊断），可直接对照写 paper。</p>
+      <p class="card-desc lang-en">Written directly in paper-draft prose (modeled on the v1 log): BellowsKV-to-CommonRail motivation, exact zero-rotation Gaussianization proof, complete math derivations (antipodal VQ single-GEMM identity, 59 dB UINT8 scales, Block-4 Cholesky OBS proof, Algorithm 1), verified 5-method Table 1A/1B/1C (including <code>GPTAQ</code> ICML&rsquo;25 &amp; <code>HIGGS</code> NAACL&rsquo;25), monotonic ablation ladder, and Appendices A&ndash;E.</p>
+      <p class="card-desc lang-zh">完全按论文成稿结构撰写（沿用 v1 长文深度风格）：从 BellowsKV 到 CommonRail 的动机、零旋转免费高斯化实证、完整数学推导（反对称 VQ 单次 GEMM 化简、59 dB UINT8 scale、Block-4 Cholesky OBS 证明、Algorithm 1）、完整五方法 Table 1A/1B/1C（含 <code>GPTAQ</code> ICML&rsquo;25 与 <code>HIGGS</code> NAACL&rsquo;25）、单调消融阶梯及附录 A&ndash;E，可直接对照写 paper。</p>
       <div class="card-foot">
         <span><span class="lang-en">Read CommonRail v2 Full Draft &rarr;</span><span class="lang-zh">阅读 CommonRail v2 完整论文底稿 &rarr;</span></span>
         <span class="hint">6 Paper Figures &middot; Algorithm 1 &middot; Appendices A&ndash;E &middot; EN / 中文</span>
