@@ -149,8 +149,8 @@
   </div>
 
   <div class="callout">
-    <p class="lang-en"><strong>Conservative Status Note:</strong> All <strong>5 published KV-compression baseline paradigms</strong> (<code>KIVI</code>, <code>TurboQuant</code>, <code>BreadthKV</code>, <code>R-KV</code>, <code>StreamingLLM</code>, <code>DuoAttention</code>; 15/16 official runs complete) are now plotted alongside our pure-<code>{0,2}</code> Lockgate frontier on <code>8K</code>. On <code>8K</code>, <code>Lockgate s30_02</code> (<strong>60.90%</strong> at <strong>8.11&times;</strong>) strictly beats <code>Dense BF16</code> (60.57%) and dominates every published baseline (highest external: <code>TurboQuant-3</code> 56.82% at 4.75&times; and <code>BreadthKV-2b b1024</code> 55.90% at 6.25&times;). On fixed <code>16K</code>, <code>s30_02</code> reaches <strong>67.81%</strong> at <strong>8.73&times;</strong> (&minus;1.31 pp vs. BF16); promoting the strongest external baselines (<code>BreadthKV-2b</code>, <code>TurboQuant-3</code>, <code>R-KV</code>, <code>DuoAttention</code>) and a <code>Dense-RLVR</code> control onto <code>16K</code> is our next decisive validation.</p>
-    <p class="lang-zh"><strong>克制声明：</strong>全部 <strong>5 大主流已发表基线范式</strong>（<code>KIVI</code>、<code>TurboQuant</code>、<code>BreadthKV</code>、<code>R-KV</code>、<code>StreamingLLM</code>、<code>DuoAttention</code>，官方代码库忠实评测已完成 15/16 档）现已在 <code>8K</code> 上与 <code>Lockgate</code> 同口径对齐成图。<code>8K</code> 上 <code>Lockgate s30_02</code>（<strong>8.11&times;</strong>，<strong>60.90%</strong>）直接反超 <code>Dense BF16</code>（60.57%）并全面支配所有外部基线（最强外部为 <code>TurboQuant-3</code> 56.82% @ 4.75&times; 与 <code>BreadthKV-2b b1024</code> 55.90% @ 6.25&times;）；固定 <code>16K</code> 上 <code>s30_02</code> 达 <strong>67.81%</strong> @ <strong>8.73&times;</strong>（距 BF16 &minus;1.31 pp）。下一步将把筛选出的最强外部基线（<code>BreadthKV-2b</code>、<code>TurboQuant-3</code>、<code>R-KV</code>、<code>DuoAttention</code>）与 <code>Dense-RLVR</code> 对照推进 <code>16K</code> 主表做终极检验。</p>
+    <p class="lang-en"><strong>Conservative Status Note:</strong> All <strong>5 published KV-compression baseline paradigms</strong> (<code>KIVI</code>, <code>TurboQuant</code>, <code>BreadthKV</code>, <code>R-KV</code>, <code>StreamingLLM</code>, <code>DuoAttention</code>; 16/16 official runs complete) are now plotted alongside our pure-<code>{0,2}</code> Lockgate frontier on <code>8K</code>. On <code>8K</code>, <code>Lockgate s30_02</code> (<strong>60.90%</strong> at <strong>8.11&times;</strong>) strictly beats <code>Dense BF16</code> (60.57%) and dominates every published baseline (highest external: <code>TurboQuant-3</code> 56.82% at 4.75&times; and <code>BreadthKV-2b b1024</code> 55.90% at 6.25&times;). On fixed <code>16K</code>, <code>s30_02</code> reaches <strong>67.81%</strong> at <strong>8.73&times;</strong> (&minus;1.31 pp vs. BF16); promoting the strongest external baselines (<code>BreadthKV-2b</code>, <code>TurboQuant-3</code>, <code>R-KV</code>, <code>DuoAttention</code>) and a <code>Dense-RLVR</code> control onto <code>16K</code> is our next decisive validation.</p>
+    <p class="lang-zh"><strong>克制声明：</strong>全部 <strong>5 大主流已发表基线范式</strong>（<code>KIVI</code>、<code>TurboQuant</code>、<code>BreadthKV</code>、<code>R-KV</code>、<code>StreamingLLM</code>、<code>DuoAttention</code>，官方代码库忠实评测全部 16/16 档已完结）现已在 <code>8K</code> 上与 <code>Lockgate</code> 同口径对齐成图。<code>8K</code> 上 <code>Lockgate s30_02</code>（<strong>8.11&times;</strong>，<strong>60.90%</strong>）直接反超 <code>Dense BF16</code>（60.57%）并全面支配所有外部基线（最强外部为 <code>TurboQuant-3</code> 56.82% @ 4.75&times; 与 <code>BreadthKV-2b b1024</code> 55.90% @ 6.25&times;）；固定 <code>16K</code> 上 <code>s30_02</code> 达 <strong>67.81%</strong> @ <strong>8.73&times;</strong>（距 BF16 &minus;1.31 pp）。下一步将把筛选出的最强外部基线（<code>BreadthKV-2b</code>、<code>TurboQuant-3</code>、<code>R-KV</code>、<code>DuoAttention</code>）与 <code>Dense-RLVR</code> 对照推进 <code>16K</code> 主表做终极检验。</p>
   </div>
 
   <!-- =================================================================== -->
@@ -220,7 +220,7 @@
   <!-- =================================================================== -->
   <h2>
     <span><span class="lang-en">2. Official 8K Baselines Pareto Frontier (Lockgate vs. 5 Published Paradigms)</span><span class="lang-zh">2. 官方 8K 基线 Pareto 全景对比（Lockgate vs 五大已发表范式）</span></span>
-    <span class="sec-tag">15/16 official runs complete &middot; 848 items &middot; Ratio vs. BF16 @ 8K (750 MB/seq)</span>
+    <span class="sec-tag">16/16 official runs complete &middot; 848 items &middot; Ratio vs. BF16 @ 8K (750 MB/seq)</span>
   </h2>
 
   <div class="plot-card">
@@ -277,7 +277,8 @@
     <tr><td><code>R-KV (rkv_b1024)</code></td><td class="num">4.63&times;</td><td class="num">162 MB <span class="dim">(18.44K)</span></td><td class="num">91.9M</td><td class="num">5660 <span class="dim">(50.8%)</span></td><td class="num">76.60%</td><td class="num">45.96%</td><td class="num hi-warn">12.67%</td><td class="num hi-warn">45.08%</td></tr>
     <tr><td><code>R-KV (rkv_b768)</code></td><td class="num">5.94&times;</td><td class="num">126 MB <span class="dim">(14.37K)</span></td><td class="num">73.3M</td><td class="num">5764 <span class="dim">(53.4%)</span></td><td class="num">70.60%</td><td class="num">45.96%</td><td class="num hi-warn">9.33%</td><td class="num hi-warn">41.96%</td></tr>
     <tr><td><code>R-KV (rkv_b512)</code></td><td class="num">8.29&times;</td><td class="num">91 MB <span class="dim">(10.30K)</span></td><td class="num">53.2M</td><td class="num">5906 <span class="dim">(56.0%)</span></td><td class="num hi-warn">60.80%</td><td class="num hi-warn">39.90%</td><td class="num hi-warn">3.33%</td><td class="num hi-warn">34.68%</td></tr>
-    <tr><td><code>StreamingLLM (b1024)</code> <span class="dim">(b512 running)</span></td><td class="num">5.20&times;</td><td class="num">144 MB <span class="dim">(16.43K)</span></td><td class="num">59.0M</td><td class="num">3948 <span class="dim">(12.4%)</span></td><td class="num hi-warn">66.60%</td><td class="num hi-warn">28.79%</td><td class="num hi-warn">2.67%</td><td class="num hi-warn">32.69%</td></tr>
+    <tr><td><code>StreamingLLM (b1024)</code></td><td class="num">5.20&times;</td><td class="num">144 MB <span class="dim">(16.43K)</span></td><td class="num">59.0M</td><td class="num">3948 <span class="dim">(12.4%)</span></td><td class="num hi-warn">66.60%</td><td class="num hi-warn">28.79%</td><td class="num hi-warn">2.67%</td><td class="num hi-warn">32.69%</td></tr>
+    <tr><td><code>StreamingLLM (b512)</code></td><td class="num">10.29&times;</td><td class="num">73 MB <span class="dim">(8.30K)</span></td><td class="num">26.7M</td><td class="num">3371 <span class="dim">(9.2%)</span></td><td class="num hi-warn">38.20%</td><td class="num hi-warn">24.24%</td><td class="num hi-warn">0.00%</td><td class="num hi-warn">20.81%</td></tr>
   </table></div>
 
   <!-- =================================================================== -->
@@ -345,12 +346,12 @@
     <div class="card ok">
       <h3><span class="lang-en">Verified Today</span><span class="lang-zh">目前已经实证站稳的结论</span></h3>
       <ul class="lang-en">
-        <li><strong>8K full domination over all 5 published paradigms (15/16 complete):</strong> <code>Lockgate s30_02</code> (<strong>60.90%</strong> at <strong>8.11&times;</strong>, 93 MB) beats <code>Dense BF16</code> (60.57%) and strictly outperforms every official baseline: <code>TurboQuant-3</code> (56.82%, 4.75&times;, 158 MB), <code>BreadthKV-2b b1024</code> (55.90%, 6.25&times;, 120 MB), <code>KIVI-2</code> (55.62%, 5.17&times;, 145 MB), official <code>DuoAttention s60</code> (53.81%, 2.20&times;, 340 MB), <code>R-KV b1024</code> (45.08%, 4.63&times;, 162 MB), and <code>StreamingLLM b1024</code> (32.69%, 5.20&times;, 144 MB). Even <code>s60_024</code> (1.20b, <strong>11.83&times;</strong>, 63 MB) beats every external baseline at <strong>58.20%</strong>.</li>
+        <li><strong>8K full domination over all 5 published paradigms (16/16 complete):</strong> <code>Lockgate s30_02</code> (<strong>60.90%</strong> at <strong>8.11&times;</strong>, 93 MB) beats <code>Dense BF16</code> (60.57%) and strictly outperforms every official baseline: <code>TurboQuant-3</code> (56.82%, 4.75&times;, 158 MB), <code>BreadthKV-2b b1024</code> (55.90%, 6.25&times;, 120 MB), <code>KIVI-2</code> (55.62%, 5.17&times;, 145 MB), official <code>DuoAttention s60</code> (53.81%, 2.20&times;, 340 MB), <code>R-KV b1024</code> (45.08%, 4.63&times;, 162 MB), and <code>StreamingLLM b1024/b512</code> (32.69% / 20.81%). Even our tightest <code>s60_024</code> (1.20b, <strong>11.83&times;</strong>, 63 MB, <code>EffMT</code> 24.8M) beats every one of the 16 official baseline runs in both accuracy (<strong>58.20%</strong>) and storage/memory-time!</li>
         <li><strong>Sub-2-bit quantization collapse confirmed cleanly:</strong> <code>TurboQuant-3</code> (56.82%) validates our official implementation, while pushing below 3 bits degrades sharply (<code>TurboQuant-2</code> 43.58% / <code>+Sink32</code> 43.31%) and 1-bit collapses (<code>KIVI-1</code> 11.32%, <code>TurboQuant-1</code> 6.22%, both 0% AIME).</li>
         <li><strong>Clean 16K pure-{0,2} frontier &amp; Iso-Storage win:</strong> <code>s30_02</code> (<strong>8.73&times;</strong>, 137 MB) hits <strong>67.81%</strong>; <code>s40_02</code> (<strong>9.56&times;</strong>, 125 MB) hits <strong>66.98%</strong>; <code>s60_02</code> (<strong>13.90&times;</strong>, 86 MB) hits <strong>65.72%</strong>. Under &le;145 MB/seq, <code>s30_02 @ 16K</code> beats <code>KIVI-2 @ 8K</code> by <strong>+12.19 pp (+22.2 pp AIME)</strong>.</li>
       </ul>
       <ul class="lang-zh">
-        <li><strong>8K 全面支配五大已发表官方基线（15/16 完结）：</strong><code>Lockgate s30_02</code>（<strong>8.11&times;</strong>，93 MB，<strong>60.90%</strong>）反超 <code>Dense BF16</code>（60.57%），并在全维上领先全部官方基线：最强外部 <code>TurboQuant-3</code>（56.82% @ 4.75&times;，158 MB）、<code>BreadthKV-2b b1024</code>（55.90% @ 6.25&times;，120 MB）、<code>KIVI-2</code>（55.62% @ 5.17&times;，145 MB）、官方 <code>DuoAttention s60</code>（53.81% @ 2.20&times;，340 MB）、<code>R-KV b1024</code>（45.08% @ 4.63&times;，162 MB）与 <code>StreamingLLM b1024</code>（32.69% @ 5.20&times;）。甚至极致的 <code>s60_024</code>（1.20b，<strong>11.83&times;</strong>，63 MB）也以 <strong>58.20%</strong> 压过全部外部基线。</li>
+        <li><strong>8K 全面支配五大已发表官方基线（16/16 全部完结）：</strong><code>Lockgate s30_02</code>（<strong>8.11&times;</strong>，93 MB，<strong>60.90%</strong>）反超 <code>Dense BF16</code>（60.57%），并在全维上领先全部官方基线：最强外部 <code>TurboQuant-3</code>（56.82% @ 4.75&times;，158 MB）、<code>BreadthKV-2b b1024</code>（55.90% @ 6.25&times;，120 MB）、<code>KIVI-2</code>（55.62% @ 5.17&times;，145 MB）、官方 <code>DuoAttention s60</code>（53.81% @ 2.20&times;，340 MB）、<code>R-KV b1024</code>（45.08% @ 4.63&times;，162 MB）与 <code>StreamingLLM b1024/b512</code>（32.69% / 20.81%）。甚至极致的 <code>s60_024</code>（1.20b，<strong>11.83&times;</strong>，63 MB，<code>EffMT</code> 24.8M）也在精度（<strong>58.20%</strong>）和存储/内存时间上同时碾压全部 16 档外部基线。</li>
         <li><strong>低比特量化断崖实锤闭环：</strong><code>TurboQuant-3</code>（56.82%）正向验证官方实现无误；压到 2-bit 显著掉分（<code>turbo_2</code> 43.58% / 保 32 Sink 仍为 43.31%），1-bit 彻底崩盘（<code>KIVI-1</code> 11.32%，<code>TurboQuant-1</code> 6.22%，AIME 均 0%）。</li>
         <li><strong>完整 16K 纯 {0,2} 前沿与同存储碾压：</strong><code>s30_02</code>（<strong>8.73&times;</strong>，137 MB）达 <strong>67.81%</strong>，<code>s40_02</code>（<strong>9.56&times;</strong>，125 MB）达 <strong>66.98%</strong>，<code>s60_02</code>（<strong>13.90&times;</strong>，86 MB）达 <strong>65.72%</strong>；同存储 &le;145 MB/seq 下 <code>s30_02 @ 16K</code> 领先 <code>KIVI-2 @ 8K</code> <strong>+12.19 pp（AIME +22.2 pp）</strong>。</li>
       </ul>
@@ -600,6 +601,13 @@
       acc: { macro: 32.69, math: 66.60, gpqa: 28.79, aime: 2.67 },
       pk:  { macro: 16.43, math: 16.39, gpqa: 16.55, aime: 16.40 },
       dx: -10, dy: 14
+    },
+    {
+      id: "off_stream512", label: "StreamingLLM (b512)", shortLabel: "b512", group: "stream", shape: "hollow", color: "#0d9488",
+      archB: 3.22, effMT: 26.72, len: 3371, trunc: 9.2,
+      acc: { macro: 20.81, math: 38.20, gpqa: 24.24, aime: 0.00 },
+      pk:  { macro: 8.30, math: 8.24, gpqa: 8.47, aime: 8.26 },
+      dx: 10, dy: 10
     }
   ];
 
@@ -1056,7 +1064,7 @@
       ['#94a3b8', 'diamond', state.hide1bit ? 'KIVI-2 (2.75b)' : 'KIVI (2b → 1b)'],
       ['#8b5cf6', 'square', zh ? 'DuoAttention 官方 (s60 → s70)' : 'DuoAttention Official (s60 → s70)'],
       ['#dc2626', 'circle', 'R-KV (b1024 → 768 → 512)'],
-      ['#0d9488', 'hollow', 'StreamingLLM (b1024)']
+      ['#0d9488', 'hollow', 'StreamingLLM (b1024 → 512)']
     ].map(function (x) {
       var style = x[1] === 'hollow'
         ? 'border:2px solid ' + x[0] + ';border-radius:50%;background:transparent;'
@@ -1101,8 +1109,8 @@
     var zh = isZh();
     var hiddenNote = state.hide1bit
       ? (zh
-          ? "已隐藏 1-bit 崩盘点：KIVI-1 (" + k1.acc[state.m8off].toFixed(1) + "%)、Turbo-1 (" + t1.acc[state.m8off].toFixed(1) + "%) — 点击上方按钮展开"
-          : "1-bit collapses hidden: KIVI-1 (" + k1.acc[state.m8off].toFixed(1) + "%), Turbo-1 (" + t1.acc[state.m8off].toFixed(1) + "%) — toggle above to view")
+          ? "已隐藏 1-bit：KIVI-1 (" + k1.acc[state.m8off].toFixed(1) + "%)、Turbo-1 (" + t1.acc[state.m8off].toFixed(1) + "%)"
+          : "1-bit hidden: KIVI-1 (" + k1.acc[state.m8off].toFixed(1) + "%), Turbo-1 (" + t1.acc[state.m8off].toFixed(1) + "%)")
       : null;
     renderPlot("svg-8k-off", offData, BF16_8K_PK, state.m8off, {
       height: 435, maxX: 14.5, hiddenNote: hiddenNote,
@@ -1113,7 +1121,8 @@
         { ids: ["off_turbo2", "off_turbo1"], color: "#d97706", dash: "2 4", w: 1.6, opacity: 0.65 },
         { ids: ["off_kivi2", "off_kivi1"], color: "#94a3b8", dash: "2 4", w: 1.6, opacity: 0.65 },
         { ids: ["off_duo60", "off_duo70"], color: "#8b5cf6", dash: "5 3", w: 2.0 },
-        { ids: ["off_rkv1024", "off_rkv768", "off_rkv512"], color: "#dc2626", dash: "5 3", w: 2.0 }
+        { ids: ["off_rkv1024", "off_rkv768", "off_rkv512"], color: "#dc2626", dash: "5 3", w: 2.0 },
+        { ids: ["off_stream1024", "off_stream512"], color: "#0d9488", dash: "5 3", w: 1.9 }
       ]
     });
     renderPlot("svg-8k", DATA_8K, BF16_8K_PK, state.m8, {
