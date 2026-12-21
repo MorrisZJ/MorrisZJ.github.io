@@ -125,12 +125,12 @@
   <div class="hdr-wrap">
     <div class="hdr-left">
       <a href="./CommonRail_hub.html" class="hdr-btn back">&larr; <span class="lang-en">CommonRail Hub</span><span class="lang-zh">返回项目索引</span></a>
-      <a href="./CommonRail_report.html" class="hdr-btn"><span class="lang-en">Dec 19 Report</span><span class="lang-zh">12/19 汇报页</span></a>
+      <a href="./CommonRail_report.html" class="hdr-btn"><span class="lang-en">Dec 21 Report</span><span class="lang-zh">12/21 汇报页</span></a>
       <a href="./CommonRail_v2.html" class="hdr-btn"><span class="lang-en">v2 Full Draft</span><span class="lang-zh">v2 论文底稿</span></a>
       <a href="./CommonRail.html" class="hdr-btn"><span class="lang-en">v1 Archive</span><span class="lang-zh">v1 归档</span></a>
       <span aria-hidden="true">&middot;</span>
-      <span class="lang-en"><strong>Valid Results</strong> (Table 1A, 1B &amp; 1C &middot; 5 Methods)</span>
-      <span class="lang-zh"><strong>有效实验看板</strong>（Table 1A / 1B / 1C &middot; 五方法对比）</span>
+      <span class="lang-en"><strong>Valid Results</strong> (Table 1 + Table 3B)</span>
+      <span class="lang-zh"><strong>有效实验看板</strong>（Table 1 + Table 3B）</span>
     </div>
     <div class="hdr-btns">
       <button id="lang-toggle" class="hdr-btn" type="button"><span aria-hidden="true">&#25991;</span><span class="l-label">中文</span></button>
@@ -142,8 +142,8 @@
 <main>
   <div class="hero">
     <h1><span class="lang-en">CommonRail &mdash; Valid Results Dashboard</span><span class="lang-zh">CommonRail &mdash; 有效实验总览看板</span></h1>
-    <p class="sub lang-en">All completed, JSON-verified Table 1 runs under the unified Pile-128 calibration &amp; evaluation harness (<code>eval_plain</code> WikiText-2 PPL + 5-task <code>lm_eval</code> zero-shot). Hover any point for exact compression ratio, bit-width, PPL, and per-task scores.</p>
-    <p class="sub lang-zh">统一 Pile-128 校准与评测协议下全部已完结、经 JSON 核验的 Table 1 实测结果（<code>eval_plain</code> WikiText-2 PPL + 5 项 <code>lm_eval</code> 零样本评测）。鼠标悬停任意数据点可查看精确压缩率、平均 bit 与分任务分数。</p>
+    <p class="sub lang-en">All completed, JSON-verified Table 1 (3 Base Families) and Table 3B (<code>DeepSeek-R1-Distill-Qwen-7B</code>, 39,024 long-CoT rollouts) runs under the unified Pile-128 calibration harness. Hover any point for exact compression ratio, bit-width, PPL, and per-task scores.</p>
+    <p class="sub lang-zh">统一 Pile-128 校准协议下全部已完结、经 JSON 核验的 Table 1（三基座家族）与 Table 3B（<code>DeepSeek-R1-Distill-Qwen-7B</code>，共 39,024 次长链推理采样）实测结果。鼠标悬停任意数据点可查看精确压缩率、平均 bit 与分任务分数。</p>
     <div class="metric-pill">
       <span class="lang-en"><strong>X-axis Real Compression Ratio</strong> = <code>16 / avg_bpw</code> (strictly metadata-inclusive: weight codes + group scales + per-unit FP16 <code>smax</code> + FP8 shared basis <code>D</code> + layout bits + 12.7 KB VQ LUT).</span>
       <span class="lang-zh"><strong>横轴真实压缩率</strong> = <code>16 / avg_bpw</code>（严格全口径计费：权重码字 + 组 scale + 每单元 FP16 <code>smax</code> + FP8 共享基 <code>D</code> + 布局元数据 + 12.7 KB VQ 码本）。</span>
@@ -151,8 +151,8 @@
   </div>
 
   <div class="callout">
-    <p class="lang-en"><strong>Headline Takeaway (Unified Zero-Hyperparameter CommonRail v2 vs. 4 Published Baselines):</strong> Across all three base model families (<code>Llama-3.1-8B</code>, <code>Qwen2.5-7B</code>, <code>Qwen3-8B-Base</code>) and four baselines (<code>AWQ</code>, <code>GPTQ</code>, <code>GPTAQ</code> ICML&rsquo;25, <code>HIGGS</code> NAACL&rsquo;25), <strong>CommonRail v2 achieves the lowest WikiText-2 PPL in 12/12 model &times; tier cells</strong>. At <strong><code>6.00&times;</code> (<code>2.67 bpw</code>, 18% less memory than 3-bit)</strong>, it beats all four 3-bit baselines on PPL on Llama-3.1-8B (<code>7.92</code> vs. <code>7.94&ndash;8.63</code>), beats all four on <em>both</em> PPL &amp; ZS Avg on Qwen2.5-7B (<code>7.89 / 71.78%</code>), and beats all four on ZS Avg on Qwen3-8B-Base (<code>72.68%</code> vs. <code>68.70&ndash;70.88%</code>). At <strong><code>7.47&times;</code> (<code>2.14 bpw</code>)</strong>, while data-free Hadamard+2D-VQ (<code>HIGGS W2</code>) collapses to <code>430.8</code> and <code>402.3</code> PPL on Llama-3.1-8B &amp; Qwen3-8B-Base, CommonRail v2 beats <code>GPTAQ W2</code> (ICML&rsquo;25) by <strong>+13.37 / +9.73 / +10.66 pts</strong> and <code>GPTQ W2</code> by <strong>+18.38 / +8.85 / +19.47 pts</strong>.</p>
-    <p class="lang-zh"><strong>核心结论（跨模型统一零超参 CommonRail v2 vs. 四大已发表基线）：</strong>在全部三个基座家族（<code>Llama-3.1-8B</code>、<code>Qwen2.5-7B</code>、<code>Qwen3-8B-Base</code>）与四种基线（<code>AWQ</code>、<code>GPTQ</code>、<code>GPTAQ</code> ICML&rsquo;25、<code>HIGGS</code> NAACL&rsquo;25）对比中，<strong>CommonRail v2 在 12/12 全部档位均取得最低 WikiText-2 PPL</strong>。在 <strong><code>6.00&times;</code>（<code>2.67 bpw</code>，比 3-bit 省 18% 显存）</strong> 下，Llama 上 PPL 压制全部 4 个 3-bit 基线（<code>7.92</code> vs <code>7.94&ndash;8.63</code>），Qwen2.5 上 PPL 与 ZS 双胜（<code>7.89 / 71.78%</code>），Qwen3 上 ZS 反超全部 3-bit 基线（<code>72.68%</code> vs <code>68.70&ndash;70.88%</code>）。在 <strong><code>7.47&times;</code>（<code>2.14 bpw</code>）</strong> 下，免数据 Hadamard+2D-VQ（<code>HIGGS W2</code>）在 Llama 与 Qwen3 上崩塌至 <code>430.8</code> 与 <code>402.3</code> PPL，而 CommonRail v2 领先 <code>GPTAQ W2</code>（ICML&rsquo;25）达 <strong>+13.37 / +9.73 / +10.66 分</strong>、领先 <code>GPTQ W2</code> 达 <strong>+18.38 / +8.85 / +19.47 分</strong>。</p>
+    <p class="lang-en"><strong>Headline Takeaway (Unified Zero-Hyperparameter CommonRail v2 vs. 4 Published Baselines across 4 Model Families):</strong> Across <code>Llama-3.1-8B</code>, <code>Qwen2.5-7B</code>, <code>Qwen3-8B-Base</code>, and <code>DeepSeek-R1-Distill-Qwen-7B</code>, <strong>CommonRail v2 achieves the lowest WikiText-2 PPL in 16/16 matched model &times; tier cells</strong>. On Table 1 at <strong><code>7.47&times;</code> (<code>2.14 bpw</code>)</strong>, it beats <code>GPTAQ W2</code> (ICML&rsquo;25) by <strong>+13.37 / +9.73 / +10.66 pts</strong> while <code>HIGGS W2</code> collapses to <code>430.8 / 402.3</code> PPL on Llama &amp; Qwen3. On Table 3B (<strong>Long-CoT 32K Reasoning</strong>), CommonRail v2 ranks <strong>#1 overall at both ~4&times; (<code>62.78%</code>) and ~5&times; (<code>58.89%</code>, +3.53&ndash;3.55 vs. GPTAQ/GPTQ/AWQ, +1.47 vs. HIGGS)</strong>, leads all 3-bit baselines by <strong>+4.06 to +6.35 pts on <code>AIME-120</code></strong> (all <code>p &le; 0.008</code>), and beats all three 3-bit scalar baselines even at <strong><code>6.00&times;</code> (<code>56.00%</code>, 18% less memory)</strong>.</p>
+    <p class="lang-zh"><strong>核心结论（统一零超参 CommonRail v2 vs. 四大基线，横跨四大模型家族）：</strong>在 <code>Llama-3.1-8B</code>、<code>Qwen2.5-7B</code>、<code>Qwen3-8B-Base</code> 与 <code>DeepSeek-R1-Distill-Qwen-7B</code> 上，<strong>CommonRail v2 在 16/16 全部档位均取得最低 WikiText-2 PPL</strong>。Table 1 的 <strong><code>7.47&times;</code>（<code>2.14 bpw</code>）</strong> 领先 <code>GPTAQ W2</code>（ICML&rsquo;25）<strong>+13.37 / +9.73 / +10.66 分</strong>（<code>HIGGS W2</code> 在 Llama 与 Qwen3 上崩塌至 <code>430.8 / 402.3</code> PPL）；Table 3B（<strong>32K 长链推理</strong>）中，CommonRail v2 在 <strong>~4&times;（<code>62.78%</code>）与 ~5&times;（<code>58.89%</code>，领先 GPTAQ/GPTQ/AWQ +3.53&ndash;3.55、HIGGS +1.47）双双第一</strong>，<code>AIME-120</code> 领先全部 3-bit 基线 <strong>+4.06 至 +6.35 分</strong>（全部 <code>p &le; 0.008</code>），<strong><code>6.00&times;</code>（<code>56.00%</code>，省 18% 显存）</strong> 依然压制全部 3-bit 标量基线。</p>
   </div>
 
   <!-- =================================================================== -->
@@ -383,20 +383,93 @@
   </div>
 
   <!-- =================================================================== -->
-  <!-- SECTION 4: VERIFIED VS OPEN GAPS                                    -->
+  <!-- SECTION 4: DEEPSEEK-R1-DISTILL-QWEN-7B (TABLE 3B LONG-COT)          -->
+  <!-- =================================================================== -->
+  <h2 id="r1q7b">
+    <span><span class="lang-en">4. DeepSeek-R1-Distill-Qwen-7B (Table 3B) &mdash; Long-CoT Reasoning Frontier</span><span class="lang-zh">4. DeepSeek-R1-Distill-Qwen-7B（Table 3B）&mdash; 长思维链推理前沿曲线</span></span>
+    <span class="sec-tag">CR-Reason-Main &middot; 32K Context &middot; 39,024 Rollouts</span>
+  </h2>
+
+  <div class="plot-card">
+    <div class="plot-bar">
+      <div class="tabs" id="tabs-r1q7b">
+        <button class="tab active" data-metric="macro"><span class="lang-en">3-Task Macro &uarr;</span><span class="lang-zh">三任务均分 &uarr;</span></button>
+        <button class="tab" data-metric="aime">AIME-120 (avg@8)</button>
+        <button class="tab" data-metric="math">MATH-500 (avg@3)</button>
+        <button class="tab" data-metric="gpqa">GPQA-D (avg@4)</button>
+        <button class="tab" data-metric="ppl"><span class="lang-en">WT2 PPL &darr; (incl. 2b)</span><span class="lang-zh">WT2 PPL &darr;（含 2b）</span></button>
+        <button class="tab" data-metric="tok"><span class="lang-en">Avg Gen Tok &darr;</span><span class="lang-zh">平均生成长度 &darr;</span></button>
+      </div>
+      <span class="plot-hint"><span class="lang-en">vLLM 0.11.2 + LightEval 0.13 &middot; temp=0.6, max=32,768</span><span class="lang-zh">vLLM 0.11.2 + LightEval 0.13 &middot; temp=0.6, max=32,768</span></span>
+    </div>
+    <svg id="svg-r1q7b" class="plot-svg" viewBox="0 0 900 370" role="img" aria-label="DeepSeek-R1-Distill-Qwen-7B long-CoT reasoning frontier"></svg>
+    <div class="legend">
+      <span class="legend-item"><span class="sw-line" style="background:#1b7f58;"></span><strong>CommonRail v2 (Ours)</strong></span>
+      <span class="legend-item"><span class="sw-line" style="background:#7c3aed;"></span>GPTAQ (ICML&rsquo;25)</span>
+      <span class="legend-item"><span class="sw-line" style="background:#d97706;"></span>HIGGS (NAACL&rsquo;25)</span>
+      <span class="legend-item"><span class="sw-line" style="background:#c44717;"></span>GPTQ (g128)</span>
+      <span class="legend-item"><span class="sw-line" style="background:#2563eb;"></span>AWQ (g128)</span>
+      <span class="legend-item"><span class="sw-line" style="background:transparent; border-top:2px dashed #6b7280; height:0;"></span>Dense BF16 (1.00&times;)</span>
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th><span class="lang-en">Tier</span><span class="lang-zh">档位</span></th>
+          <th><span class="lang-en">Method</span><span class="lang-zh">方法</span></th>
+          <th class="num"><span class="lang-en">Real Comp.</span><span class="lang-zh">真实压缩率</span></th>
+          <th class="num"><span class="lang-en">Avg bpw</span><span class="lang-zh">平均 bit</span></th>
+          <th class="num">WT2 PPL &darr;</th>
+          <th class="num">MATH-500 &uarr;</th>
+          <th class="num">GPQA-D &uarr;</th>
+          <th class="num">AIME-120 &uarr;</th>
+          <th class="num"><strong>3-Task Macro &uarr;</strong></th>
+          <th class="num">Avg Tok</th>
+          <th class="num">Trunc% &darr;</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Dense</td><td>BF16 Reference</td><td class="num">1.00&times;</td><td class="num">16.00</td><td class="num">25.46</td><td class="num">93.53</td><td class="num">52.02</td><td class="num">46.98</td><td class="num best">64.18</td><td class="num">7,372</td><td class="num">1.0%</td></tr>
+        <tr class="band"><td colspan="11">~4&times; Compression (3.85&times;&ndash;3.97&times; &middot; 4.03&ndash;4.16 bpw) &mdash; #1 PPL, #1 MATH-500 (+0.60 over Dense!), #1 GPQA-D, #1 Macro, Shortest CoT</td></tr>
+        <tr><td>~4&times;</td><td>AWQ (<code>W4g128</code>)</td><td class="num">3.85&times;</td><td class="num">4.16</td><td class="num">27.33</td><td class="num">93.27</td><td class="num">49.37</td><td class="num">40.31</td><td class="num">60.98</td><td class="num">7,732</td><td class="num">2.2%</td></tr>
+        <tr><td>~4&times;</td><td>GPTQ (<code>W4g128</code>)</td><td class="num">3.85&times;</td><td class="num">4.16</td><td class="num">27.38</td><td class="num">93.00</td><td class="num">50.51</td><td class="num best">43.44</td><td class="num">62.31</td><td class="num">8,018</td><td class="num">2.2%</td></tr>
+        <tr><td>~4&times;</td><td>GPTAQ (<code>W4g128</code>, ICML&rsquo;25)</td><td class="num">3.85&times;</td><td class="num">4.16</td><td class="num">26.14</td><td class="num">92.73</td><td class="num">47.73</td><td class="num">42.60</td><td class="num">61.02</td><td class="num">7,986</td><td class="num best">1.6%</td></tr>
+        <tr><td>~4&times;</td><td>HIGGS (<code>W4 p=2</code>, NAACL&rsquo;25)</td><td class="num">3.97&times;</td><td class="num">4.03</td><td class="num">26.08</td><td class="num">93.67</td><td class="num">49.12</td><td class="num">42.71</td><td class="num">61.83</td><td class="num">8,122</td><td class="num">1.7%</td></tr>
+        <tr class="ours"><td>~4&times;</td><td><strong>CommonRail v2 (Ours)</strong></td><td class="num best">3.85&times;</td><td class="num best">4.16</td><td class="num hi-ok">25.93</td><td class="num best">94.13</td><td class="num best">50.88</td><td class="num">43.33</td><td class="num hi-ok">62.78</td><td class="num best">7,475</td><td class="num">1.7%</td></tr>
+        <tr class="band"><td colspan="11">~5&times; Compression (5.08&times;&ndash;5.28&times; &middot; 3.03&ndash;3.15 bpw) &mdash; +3.53&ndash;3.55 vs. GPTAQ/GPTQ/AWQ, +1.47 vs. HIGGS; AIME +4.06 to +6.35 (p &le; 0.008)</td></tr>
+        <tr><td>~5&times;</td><td>AWQ (<code>W3g128</code>)</td><td class="num">5.08&times;</td><td class="num">3.15</td><td class="num">36.19</td><td class="num">89.33</td><td class="num">44.82</td><td class="num">31.88</td><td class="num">55.34</td><td class="num">8,703</td><td class="num hi-warn">7.2%</td></tr>
+        <tr><td>~5&times;</td><td>GPTQ (<code>W3g128</code>)</td><td class="num">5.08&times;</td><td class="num">3.15</td><td class="num">32.79</td><td class="num">89.27</td><td class="num">45.33</td><td class="num">31.46</td><td class="num">55.35</td><td class="num hi-warn">9,208</td><td class="num">4.1%</td></tr>
+        <tr><td>~5&times;</td><td>GPTAQ (<code>W3g128</code>, ICML&rsquo;25)</td><td class="num">5.08&times;</td><td class="num">3.15</td><td class="num">29.73</td><td class="num">89.20</td><td class="num">44.07</td><td class="num">32.81</td><td class="num">55.36</td><td class="num">8,428</td><td class="num">3.6%</td></tr>
+        <tr><td>~5&times;</td><td>HIGGS (<code>W3 p=2</code>, NAACL&rsquo;25)</td><td class="num">5.28&times;</td><td class="num">3.03</td><td class="num">30.09</td><td class="num">90.53</td><td class="num best">47.98</td><td class="num">33.75</td><td class="num">57.42</td><td class="num best">7,526</td><td class="num best">1.4%</td></tr>
+        <tr class="ours"><td>~5&times;</td><td><strong>CommonRail v2 (Ours)</strong></td><td class="num best">5.08&times;</td><td class="num best">3.15</td><td class="num hi-ok">27.54</td><td class="num best">92.27</td><td class="num">46.59</td><td class="num best">37.81</td><td class="num hi-ok">58.89</td><td class="num">8,111</td><td class="num">4.2%</td></tr>
+        <tr class="band"><td colspan="11">~6&times; Compression (6.00&times; &middot; 2.67 bpw) &mdash; Beats ALL THREE 3-Bit Scalar Baselines (AWQ/GPTQ/GPTAQ) with 18% Less Memory!</td></tr>
+        <tr class="ours"><td>~6&times;</td><td><strong>CommonRail v2 (Ours)</strong></td><td class="num best">6.00&times;</td><td class="num best">2.67</td><td class="num hi-ok">29.10</td><td class="num best">90.13</td><td class="num">44.32</td><td class="num">33.54</td><td class="num hi-ok">56.00</td><td class="num">9,235</td><td class="num">9.5%</td></tr>
+        <tr class="band"><td colspan="11">~7.5&times;&ndash;7.9&times; Compression (2.03&ndash;2.14 bpw) &mdash; 2-Bit WT2 PPL Verification (38.32 vs. 66.54&ndash;156.39)</td></tr>
+        <tr><td>~7.5&times;</td><td>GPTQ (<code>W2g128</code>)</td><td class="num">7.47&times;</td><td class="num">2.14</td><td class="num hi-warn">115.03</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td></tr>
+        <tr><td>~7.5&times;</td><td>GPTAQ (<code>W2g128</code>, ICML&rsquo;25)</td><td class="num">7.47&times;</td><td class="num">2.14</td><td class="num">66.54</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td></tr>
+        <tr><td>~7.9&times;</td><td>HIGGS (<code>W2 p=2</code>, NAACL&rsquo;25)</td><td class="num">7.88&times;</td><td class="num">2.03</td><td class="num hi-warn">156.39</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td></tr>
+        <tr class="ours"><td>~7.5&times;</td><td><strong>CommonRail v2 (Ours)</strong></td><td class="num best">7.47&times;</td><td class="num best">2.14</td><td class="num hi-ok">38.32</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- SECTION 5: VERIFIED VS OPEN GAPS                                    -->
   <!-- =================================================================== -->
   <h2>
-    <span><span class="lang-en">4. Audit Summary: Verified Today vs. Queued Next</span><span class="lang-zh">4. 严谨核对：已站稳结论 vs. 待补实验</span></span>
+    <span><span class="lang-en">5. Audit Summary: Verified Today vs. Queued Next</span><span class="lang-zh">5. 严谨核对：已站稳结论 vs. 待补实验</span></span>
     <span class="sec-tag">Strict Reporting Discipline</span>
   </h2>
 
   <div class="grid-2">
     <div class="card ok">
-      <h3><span class="lang-en">Verified Today (3 Base Families &times; 5 Methods Complete)</span><span class="lang-zh">目前已实证站稳的结论（三大基座 &times; 五方法全齐）</span></h3>
+      <h3><span class="lang-en">Verified Today (Table 1 + Table 3B &middot; 4 Model Families Complete)</span><span class="lang-zh">目前已实证站稳的结论（Table 1 + Table 3B &middot; 四家族全齐）</span></h3>
       <ul>
-        <li><span class="lang-en"><strong>12/12 PPL sweeps across 5 methods:</strong> CommonRail v2 achieves the lowest WikiText-2 PPL at every single tier across all three families (<code>Llama-3.1-8B</code>, <code>Qwen2.5-7B</code>, <code>Qwen3-8B-Base</code>), beating <code>AWQ</code>, <code>GPTQ</code>, <code>GPTAQ</code> (ICML&rsquo;25), and <code>HIGGS</code> (NAACL&rsquo;25) with zero model-specific hyperparameters.</span><span class="lang-zh"><strong>五方法 12/12 全档 PPL 第一：</strong>同一套零超参配置在三大架构的每个档位上 PPL 均全面击败 <code>AWQ</code>、<code>GPTQ</code>、<code>GPTAQ</code>（ICML&rsquo;25）与 <code>HIGGS</code>（NAACL&rsquo;25）。</span></li>
-        <li><span class="lang-en"><strong>6.00&times; beats 3-bit (5.08&times;&ndash;5.28&times;) baselines:</strong> At <code>2.67 bpw</code> (18% less memory than 3-bit), CommonRail v2 beats all four 3-bit baselines on PPL on Llama-3.1-8B, beats all four on <em>both</em> PPL &amp; ZS Avg on Qwen2.5-7B, and beats all four on ZS Avg on Qwen3-8B-Base (+1.80 to +3.98 pts).</span><span class="lang-zh"><strong>6.00&times; 跨级打赢 3-bit（5.08&times;&ndash;5.28&times;）基线：</strong><code>2.67 bpw</code>（省 18% 显存）在 Llama 上 PPL 胜全员、Qwen2.5 上 PPL &amp; ZS 双胜全员、Qwen3 上 ZS 领先全员（+1.80 至 +3.98 分）。</span></li>
-        <li><span class="lang-en"><strong>7&times; cliff eliminated vs. 2025 SOTA:</strong> At <code>7.47&times;</code> (<code>2.14 bpw</code>), beats <code>GPTAQ W2</code> (ICML&rsquo;25) by <strong>+13.37 / +9.73 / +10.66 pts</strong> and <code>GPTQ W2</code> by <strong>+18.38 / +8.85 / +19.47 pts</strong>, while data-free Hadamard+2D-VQ (<code>HIGGS W2</code>) collapses to <code>430.8</code> / <code>402.3</code> PPL on Llama-3.1-8B &amp; Qwen3-8B-Base.</span><span class="lang-zh"><strong>彻底抹平 7&times; 断崖（对比 2025 SOTA）：</strong><code>7.47&times;</code> 领先 <code>GPTAQ W2</code> <strong>+13.37 / +9.73 / +10.66 分</strong>、领先 <code>GPTQ W2</code> <strong>+18.38 / +8.85 / +19.47 分</strong>，而免数据 <code>HIGGS W2</code> 在 Llama 与 Qwen3 上崩塌至 <code>430.8</code> / <code>402.3</code> PPL。</span></li>
+        <li><span class="lang-en"><strong>16/16 PPL sweeps across 4 families &times; 5 methods:</strong> CommonRail v2 achieves the lowest WikiText-2 PPL at every single tier across <code>Llama-3.1-8B</code>, <code>Qwen2.5-7B</code>, <code>Qwen3-8B-Base</code>, and <code>DeepSeek-R1-Distill-Qwen-7B</code> with zero model-specific hyperparameters.</span><span class="lang-zh"><strong>四家族 &times; 五方法 16/16 全档 PPL 第一：</strong>同一套零超参配置在三大基座与 R1 推理模型全部档位上 PPL 全面击败 <code>AWQ</code>、<code>GPTQ</code>、<code>GPTAQ</code> 与 <code>HIGGS</code>。</span></li>
+        <li><span class="lang-en"><strong>Long-CoT reasoning &amp; error-accumulation resilience (Table 3B):</strong> Across 39,024 32K rollouts on <code>DeepSeek-R1-Distill-Qwen-7B</code>, CommonRail v2 wins overall at both ~4&times; (<code>62.78%</code>, shortest CoT) and ~5&times; (<code>58.89%</code>, <code>+3.53&ndash;3.55</code> vs. scalar 3-bit, <code>+1.47</code> vs. HIGGS), leads <code>AIME-120</code> by <strong>+4.06 to +6.35 pts</strong> (all paired bootstrap <code>p &le; 0.008</code>), and beats all three 3-bit scalar baselines at <strong>6.00&times;</strong> (<code>56.00%</code>).</span><span class="lang-zh"><strong>长链推理抗误差累积实证（Table 3B）：</strong>在 <code>DeepSeek-R1-Distill-Qwen-7B</code> 共 39,024 次 32K 采样中，CommonRail v2 在 ~4&times;（<code>62.78%</code>）与 ~5&times;（<code>58.89%</code>）双获第一，<code>AIME-120</code> 领先全部 3-bit 基线 <strong>+4.06 至 +6.35 分</strong>（全部 <code>p &le; 0.008</code>），<strong>6.00&times;</strong>（<code>56.00%</code>）仍压制全部 3-bit 标量基线。</span></li>
+        <li><span class="lang-en"><strong>7&times; cliff eliminated vs. 2025 SOTA:</strong> At <code>7.47&times;</code> (<code>2.14 bpw</code>), beats <code>GPTAQ W2</code> (ICML&rsquo;25) by <strong>+13.37 / +9.73 / +10.66 pts</strong> on Table 1 and cuts R1-7B 2-bit PPL to <code>38.32</code> vs. <code>66.54&ndash;156.39</code>.</span><span class="lang-zh"><strong>彻底抹平 7&times; 断崖（对比 2025 SOTA）：</strong><code>7.47&times;</code> 在 Table 1 领先 <code>GPTAQ W2</code> <strong>+13.37 / +9.73 / +10.66 分</strong>，并在 R1-7B 上将 2-bit PPL 压至 <code>38.32</code>（基线 <code>66.54&ndash;156.39</code>）。</span></li>
         <li><span class="lang-en"><strong>Monotonic ablation ladder verified:</strong> Every component (<code>Lloyd-Max &rarr; UINT8 &rarr; Fisher &rarr; 4D/2D VQ &rarr; layer_all F_chan</code>) is independently ablated and bit-accounted.</span><span class="lang-zh"><strong>单调消融阶梯闭环：</strong>每个组件（Lloyd-Max、UINT8、Fisher、4D/2D VQ、逐通道层均衡）均独立消融且严格计费。</span></li>
       </ul>
     </div>
@@ -404,8 +477,8 @@
       <h3><span class="lang-en">Queued Next (Not Yet Claimed)</span><span class="lang-zh">下一步待补齐（暂不提前宣称）</span></h3>
       <ul>
         <li><span class="lang-en"><strong>Table 2 (Instruct Models):</strong> 5-shot <code>MMLU</code> &amp; <code>MMLU-Pro</code> on Llama-3.1-8B-Instruct, Qwen2.5-7B-Instruct, and Qwen3-8B.</span><span class="lang-zh"><strong>Table 2（Instruct 知识保持）：</strong>补齐 <code>MMLU</code> 与 <code>MMLU-Pro</code>（5-shot）评测。</span></li>
-        <li><span class="lang-en"><strong>Table 3 (Long-CoT Reasoning):</strong> <code>MATH-500</code>, <code>GPQA-D</code>, and <code>AIME-120</code> on <code>DeepSeek-R1-Distill-Qwen</code> to verify resistance to multi-thousand-token error accumulation.</span><span class="lang-zh"><strong>Table 3（长链推理抗误差累积）：</strong>在 <code>DeepSeek-R1-Distill-Qwen</code> 上跑 <code>MATH-500 / GPQA-D / AIME-120</code>。</span></li>
-        <li><span class="lang-en"><strong>Systems &amp; Kernel Timing:</strong> Fused shared-rail <code>u_R D</code> + L1/shared-memory 12.7 KB 4D VQ LUT decode GEMV microbenchmark (plus optional <code>QTIP</code> / <code>Basis Sharing</code> comparison).</span><span class="lang-zh"><strong>系统算子延迟实测：</strong>融合共享基 <code>u_R D</code> + 12.7 KB 码本常驻 L1/shared memory 的单 token GEMV 微基准实测（及可选 <code>QTIP / Basis Sharing</code> 对比）。</span></li>
+        <li><span class="lang-en"><strong>Table 3A / 3C (Optional Scale Sweep):</strong> <code>DeepSeek-R1-Distill-Qwen-1.5B</code> &amp; <code>32B</code> under the identical <code>CR-Reason-Main</code> harness.</span><span class="lang-zh"><strong>Table 3A / 3C（可选尺度扩展）：</strong>在 <code>1.5B</code> 与 <code>32B</code> 推理模型上复跑 <code>CR-Reason-Main</code>。</span></li>
+        <li><span class="lang-en"><strong>Systems &amp; Kernel Timing:</strong> Fused shared-rail <code>u_R D</code> + L1/shared-memory 12.7 KB 4D VQ LUT decode GEMV microbenchmark.</span><span class="lang-zh"><strong>系统算子延迟实测：</strong>融合共享基 <code>u_R D</code> + 12.7 KB 码本常驻 L1/shared memory 的单 token GEMV 微基准实测。</span></li>
       </ul>
     </div>
   </div>
@@ -567,31 +640,99 @@
     ]
   };
 
+  var SERIES_R1Q7B = {
+    isReason: true,
+    dense: { label: "Dense BF16", ratio: 1.00, bpw: 16.00, ppl: 25.46, macro: 64.18, math: 93.53, gpqa: 52.02, aime: 46.98, tok: 7372, trunc: 1.0 },
+    lines: [
+      {
+        id: "crv2", name: "CommonRail v2 (Ours)", color: "#1b7f58", width: 3.0, dash: "", shape: "circle",
+        pts: [
+          { tag: "3.85x", ratio: 3.85, bpw: 4.16, ppl: 25.93, macro: 62.78, math: 94.13, gpqa: 50.88, aime: 43.33, tok: 7475, trunc: 1.7 },
+          { tag: "5.08x", ratio: 5.08, bpw: 3.15, ppl: 27.54, macro: 58.89, math: 92.27, gpqa: 46.59, aime: 37.81, tok: 8111, trunc: 4.2 },
+          { tag: "6.00x", ratio: 6.00, bpw: 2.67, ppl: 29.10, macro: 56.00, math: 90.13, gpqa: 44.32, aime: 33.54, tok: 9235, trunc: 9.5 },
+          { tag: "7.47x", ratio: 7.47, bpw: 2.14, ppl: 38.32, macro: null,  math: null,  gpqa: null,  aime: null,  tok: null, trunc: null }
+        ]
+      },
+      {
+        id: "gptaq", name: "GPTAQ (ICML'25)", color: "#7c3aed", width: 2.3, dash: "", shape: "diamond",
+        pts: [
+          { tag: "W4g128", ratio: 3.85, bpw: 4.16, ppl: 26.14, macro: 61.02, math: 92.73, gpqa: 47.73, aime: 42.60, tok: 7986, trunc: 1.6 },
+          { tag: "W3g128", ratio: 5.08, bpw: 3.15, ppl: 29.73, macro: 55.36, math: 89.20, gpqa: 44.07, aime: 32.81, tok: 8428, trunc: 3.6 },
+          { tag: "W2g128", ratio: 7.47, bpw: 2.14, ppl: 66.54, macro: null,  math: null,  gpqa: null,  aime: null,  tok: null, trunc: null }
+        ]
+      },
+      {
+        id: "higgs", name: "HIGGS (NAACL'25)", color: "#d97706", width: 2.1, dash: "5,3", shape: "hollow_sq",
+        pts: [
+          { tag: "W4 p=2", ratio: 3.97, bpw: 4.03, ppl: 26.08, macro: 61.83, math: 93.67, gpqa: 49.12, aime: 42.71, tok: 8122, trunc: 1.7 },
+          { tag: "W3 p=2", ratio: 5.28, bpw: 3.03, ppl: 30.09, macro: 57.42, math: 90.53, gpqa: 47.98, aime: 33.75, tok: 7526, trunc: 1.4 },
+          { tag: "W2 p=2", ratio: 7.88, bpw: 2.03, ppl: 156.39, macro: null, math: null,  gpqa: null,  aime: null,  tok: null, trunc: null }
+        ]
+      },
+      {
+        id: "gptq", name: "GPTQ (g128)", color: "#c44717", width: 2.0, dash: "5,4", shape: "triangle",
+        pts: [
+          { tag: "W4g128", ratio: 3.85, bpw: 4.16, ppl: 27.38, macro: 62.31, math: 93.00, gpqa: 50.51, aime: 43.44, tok: 8018, trunc: 2.2 },
+          { tag: "W3g128", ratio: 5.08, bpw: 3.15, ppl: 32.79, macro: 55.35, math: 89.27, gpqa: 45.33, aime: 31.46, tok: 9208, trunc: 4.1 },
+          { tag: "W2g128", ratio: 7.47, bpw: 2.14, ppl: 115.03, macro: null, math: null,  gpqa: null,  aime: null,  tok: null, trunc: null }
+        ]
+      },
+      {
+        id: "awq", name: "AWQ (g128)", color: "#2563eb", width: 2.0, dash: "2,3", shape: "square",
+        pts: [
+          { tag: "W4g128", ratio: 3.85, bpw: 4.16, ppl: 27.33, macro: 60.98, math: 93.27, gpqa: 49.37, aime: 40.31, tok: 7732, trunc: 2.2 },
+          { tag: "W3g128", ratio: 5.08, bpw: 3.15, ppl: 36.19, macro: 55.34, math: 89.33, gpqa: 44.82, aime: 31.88, tok: 8703, trunc: 7.2 }
+        ]
+      }
+    ]
+  };
+
   var METRIC_META = {
-    zs:  { en: "5-Task Zero-Shot Avg (%)", zh: "5 项零样本均分 (%)", higher: true },
-    ppl: { en: "WikiText-2 Perplexity (lower is better)", zh: "WikiText-2 困惑度（越低越好）", higher: false },
-    ae:  { en: "ARC-Easy acc_norm (%)", zh: "ARC-Easy acc_norm (%)", higher: true },
-    ac:  { en: "ARC-Challenge acc_norm (%)", zh: "ARC-Challenge acc_norm (%)", higher: true },
-    hs:  { en: "HellaSwag acc_norm (%)", zh: "HellaSwag acc_norm (%)", higher: true },
-    pi:  { en: "PIQA acc_norm (%)", zh: "PIQA acc_norm (%)", higher: true },
-    wg:  { en: "WinoGrande acc (%)", zh: "WinoGrande acc (%)", higher: true }
+    zs:    { en: "5-Task Zero-Shot Avg (%)", zh: "5 项零样本均分 (%)", higher: true, unit: "%" },
+    ppl:   { en: "WikiText-2 Perplexity (lower is better)", zh: "WikiText-2 困惑度（越低越好）", higher: false, unit: "" },
+    ae:    { en: "ARC-Easy acc_norm (%)", zh: "ARC-Easy acc_norm (%)", higher: true, unit: "%" },
+    ac:    { en: "ARC-Challenge acc_norm (%)", zh: "ARC-Challenge acc_norm (%)", higher: true, unit: "%" },
+    hs:    { en: "HellaSwag acc_norm (%)", zh: "HellaSwag acc_norm (%)", higher: true, unit: "%" },
+    pi:    { en: "PIQA acc_norm (%)", zh: "PIQA acc_norm (%)", higher: true, unit: "%" },
+    wg:    { en: "WinoGrande acc (%)", zh: "WinoGrande acc (%)", higher: true, unit: "%" },
+    macro: { en: "3-Task Reasoning Macro Avg (%)", zh: "三项推理宏平均 (%)", higher: true, unit: "%" },
+    aime:  { en: "AIME-120 avg@8 (%)", zh: "AIME-120 avg@8 (%)", higher: true, unit: "%" },
+    math:  { en: "MATH-500 avg@3 (%)", zh: "MATH-500 avg@3 (%)", higher: true, unit: "%" },
+    gpqa:  { en: "GPQA-Diamond avg@4 (%)", zh: "GPQA-Diamond avg@4 (%)", higher: true, unit: "%" },
+    tok:   { en: "Avg Generated Tokens (lower = less CoT bloat)", zh: "平均生成 Token 数（越低越少思维链膨胀）", higher: false, unit: "tok" }
   };
 
   var tip = document.getElementById('tip');
-  function showTip(ev, title, pt) {
-    tip.innerHTML =
-      '<div class="tt-title">' + title + ' (' + pt.tag + ')</div>' +
-      '<div class="tt-row"><span class="tt-k">Real Comp.</span><span class="tt-v">' + pt.ratio.toFixed(2) + '&times; (' + pt.bpw.toFixed(2) + ' bpw)</span></div>' +
-      '<div class="tt-row"><span class="tt-k">WT2 PPL &darr;</span><span class="tt-v">' + pt.ppl.toFixed(2) + '</span></div>' +
-      '<div class="tt-row"><span class="tt-k">5-Task ZS Avg &uarr;</span><span class="tt-v">' + pt.zs.toFixed(2) + '%</span></div>' +
-      '<div class="tt-row"><span class="tt-k">ARC-E / ARC-C</span><span class="tt-v">' + pt.ae.toFixed(2) + ' / ' + pt.ac.toFixed(2) + '</span></div>' +
-      '<div class="tt-row"><span class="tt-k">HS / PIQA / WG</span><span class="tt-v">' + pt.hs.toFixed(2) + ' / ' + pt.pi.toFixed(2) + ' / ' + pt.wg.toFixed(2) + '</span></div>';
+  function showTip(ev, title, pt, isReason) {
+    if (isReason) {
+      var body =
+        '<div class="tt-title">' + title + ' (' + pt.tag + ')</div>' +
+        '<div class="tt-row"><span class="tt-k">Real Comp.</span><span class="tt-v">' + pt.ratio.toFixed(2) + '&times; (' + pt.bpw.toFixed(2) + ' bpw)</span></div>' +
+        '<div class="tt-row"><span class="tt-k">WT2 PPL &darr;</span><span class="tt-v">' + pt.ppl.toFixed(2) + '</span></div>';
+      if (pt.macro !== null) {
+        body +=
+          '<div class="tt-row"><span class="tt-k">3-Task Macro &uarr;</span><span class="tt-v">' + pt.macro.toFixed(2) + '%</span></div>' +
+          '<div class="tt-row"><span class="tt-k">MATH / GPQA / AIME</span><span class="tt-v">' + pt.math.toFixed(2) + ' / ' + pt.gpqa.toFixed(2) + ' / ' + pt.aime.toFixed(2) + '</span></div>' +
+          '<div class="tt-row"><span class="tt-k">Avg Tok / Trunc%</span><span class="tt-v">' + pt.tok.toLocaleString() + ' / ' + pt.trunc.toFixed(1) + '%</span></div>';
+      } else {
+        body += '<div class="tt-row"><span class="tt-k">Status</span><span class="tt-v">2-bit WT2 PPL verified</span></div>';
+      }
+      tip.innerHTML = body;
+    } else {
+      tip.innerHTML =
+        '<div class="tt-title">' + title + ' (' + pt.tag + ')</div>' +
+        '<div class="tt-row"><span class="tt-k">Real Comp.</span><span class="tt-v">' + pt.ratio.toFixed(2) + '&times; (' + pt.bpw.toFixed(2) + ' bpw)</span></div>' +
+        '<div class="tt-row"><span class="tt-k">WT2 PPL &darr;</span><span class="tt-v">' + pt.ppl.toFixed(2) + '</span></div>' +
+        '<div class="tt-row"><span class="tt-k">5-Task ZS Avg &uarr;</span><span class="tt-v">' + pt.zs.toFixed(2) + '%</span></div>' +
+        '<div class="tt-row"><span class="tt-k">ARC-E / ARC-C</span><span class="tt-v">' + pt.ae.toFixed(2) + ' / ' + pt.ac.toFixed(2) + '</span></div>' +
+        '<div class="tt-row"><span class="tt-k">HS / PIQA / WG</span><span class="tt-v">' + pt.hs.toFixed(2) + ' / ' + pt.pi.toFixed(2) + ' / ' + pt.wg.toFixed(2) + '</span></div>';
+    }
     tip.style.display = 'block';
     moveTip(ev);
   }
   function moveTip(ev) {
     var x = ev.clientX + 14, y = ev.clientY - 12;
-    if (x + 280 > window.innerWidth) x = ev.clientX - 280;
+    if (x + 310 > window.innerWidth) x = ev.clientX - 310;
     if (y + 150 > window.innerHeight) y = window.innerHeight - 155;
     tip.style.left = x + 'px'; tip.style.top = Math.max(8, y) + 'px';
   }
@@ -615,27 +756,43 @@
     var isZh = document.documentElement.getAttribute('data-lang') === 'zh';
 
     var W = 900, H = 370;
-    var pad = { l: 68, r: 34, t: 28, b: 50 };
+    var pad = { l: 72, r: 34, t: 28, b: 50 };
     var pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
 
-    var xMin = 3.3, xMax = 8.20;
     var vals = [data.dense[metric]];
-    data.lines.forEach(function (ln) { ln.pts.forEach(function (p) { vals.push(p[metric]); }); });
+    var maxRatio = 0;
+    data.lines.forEach(function (ln) {
+      ln.pts.forEach(function (p) {
+        if (p[metric] !== null && p[metric] !== undefined) {
+          vals.push(p[metric]);
+          if (p.ratio > maxRatio) maxRatio = p.ratio;
+        }
+      });
+    });
+    var compactX = (maxRatio <= 6.5);
+    var xMin = compactX ? 3.55 : 3.30;
+    var xMax = compactX ? 6.32 : 8.20;
+    var xTicks = compactX ? [3.8, 4.2, 4.6, 5.0, 5.4, 5.8, 6.2] : [3.5, 4.0, 4.5, 5.0, 5.5, 6.0, 6.5, 7.0, 7.5, 8.0];
+
     var rawMin = Math.min.apply(null, vals), rawMax = Math.max.apply(null, vals);
     var useLog = (metric === 'ppl' && rawMax > 60);
     var yMin, yMax, yTicks = [];
     if (useLog) {
-      yMin = Math.log10(Math.max(5.5, rawMin * 0.90));
+      yMin = Math.log10(Math.max(5.5, rawMin * 0.88));
       yMax = Math.log10(rawMax * 1.28);
-      yTicks = [6, 8, 12, 20, 40, 100, 250, 500].filter(function (v) { return Math.log10(v) >= yMin - 0.02 && Math.log10(v) <= yMax + 0.02; });
+      yTicks = [6, 8, 12, 20, 30, 50, 80, 120, 200, 400].filter(function (v) { return Math.log10(v) >= yMin - 0.02 && Math.log10(v) <= yMax + 0.02; });
     } else if (metric === 'ppl') {
       yMin = Math.floor(rawMin - 0.5);
       yMax = Math.ceil(rawMax * 1.08);
       for (var i = 0; i <= 5; i++) yTicks.push(yMin + (yMax - yMin) * (i / 5));
+    } else if (metric === 'tok') {
+      yMin = Math.floor((rawMin - 400) / 500) * 500;
+      yMax = Math.ceil((rawMax + 400) / 500) * 500;
+      for (var k = 0; k <= 5; k++) yTicks.push(yMin + (yMax - yMin) * (k / 5));
     } else {
-      var span = Math.max(8, rawMax - rawMin);
-      yMin = Math.floor((rawMin - span * 0.12) / 5) * 5;
-      yMax = Math.ceil((rawMax + span * 0.12) / 2) * 2;
+      var span = Math.max(6, rawMax - rawMin);
+      yMin = Math.floor((rawMin - span * 0.14) / 2) * 2;
+      yMax = Math.ceil((rawMax + span * 0.14) / 2) * 2;
       if (yMax > 100) yMax = 100;
       for (var j = 0; j <= 5; j++) yTicks.push(yMin + (yMax - yMin) * (j / 5));
     }
@@ -650,11 +807,10 @@
     yTicks.forEach(function (yv) {
       var yy = sy(yv);
       svg.appendChild(svgEl('line', { x1: pad.l, y1: yy, x2: W - pad.r, y2: yy, stroke: colGrid, 'stroke-width': 1 }));
-      svg.appendChild(svgEl('text', { x: pad.l - 10, y: yy + 4, 'text-anchor': 'end', fill: colSec, 'font-size': 11.5 },
-        metric === 'ppl' ? yv.toFixed(0) : yv.toFixed(0) + '%'));
+      var yLbl = metric === 'ppl' ? yv.toFixed(0) : (metric === 'tok' ? (yv / 1000).toFixed(1) + 'k' : yv.toFixed(0) + '%');
+      svg.appendChild(svgEl('text', { x: pad.l - 10, y: yy + 4, 'text-anchor': 'end', fill: colSec, 'font-size': 11.5 }, yLbl));
     });
-    // Grid lines (X: exact evaluated range up to 8.0x)
-    var xTicks = [3.5, 4.0, 4.5, 5.0, 5.5, 6.0, 6.5, 7.0, 7.5, 8.0];
+    // Grid lines (X)
     xTicks.forEach(function (xt) {
       var xx = sx(xt);
       svg.appendChild(svgEl('line', { x1: xx, y1: pad.t, x2: xx, y2: H - pad.b, stroke: colGrid, 'stroke-width': 1 }));
@@ -673,14 +829,17 @@
 
     // Dense BF16 reference dashed horizontal line
     var yd = sy(data.dense[metric]);
+    var dFmt = metric === 'ppl' ? data.dense[metric].toFixed(2) : (metric === 'tok' ? data.dense[metric].toLocaleString() + ' tok' : data.dense[metric].toFixed(2) + '%');
     svg.appendChild(svgEl('line', { x1: pad.l, y1: yd, x2: W - pad.r, y2: yd, stroke: '#6b7280', 'stroke-width': 1.4, 'stroke-dasharray': '5,4' }));
     svg.appendChild(svgEl('text', { x: W - pad.r - 4, y: yd - 6, 'text-anchor': 'end', fill: '#6b7280', 'font-size': 11, 'font-weight': 600 },
-      'Dense BF16 (1.00×): ' + data.dense[metric].toFixed(2) + (metric === 'ppl' ? '' : '%')));
+      'Dense BF16 (1.00×): ' + dFmt));
 
     // Draw lines first, then markers & labels (draw CommonRail v2 last so it stays on top)
     var ordered = data.lines.slice().reverse();
     ordered.forEach(function (ln) {
-      var dStr = ln.pts.map(function (p, idx) {
+      var pts = ln.pts.filter(function (p) { return p[metric] !== null && p[metric] !== undefined; });
+      if (!pts.length) return;
+      var dStr = pts.map(function (p, idx) {
         return (idx === 0 ? 'M' : 'L') + sx(p.ratio).toFixed(1) + ',' + sy(p[metric]).toFixed(1);
       }).join(' ');
       var pathAttrs = { d: dStr, fill: 'none', stroke: ln.color, 'stroke-width': ln.width, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' };
@@ -689,7 +848,8 @@
     });
 
     ordered.forEach(function (ln) {
-      ln.pts.forEach(function (p) {
+      var pts = ln.pts.filter(function (p) { return p[metric] !== null && p[metric] !== undefined; });
+      pts.forEach(function (p) {
         var cx = sx(p.ratio), cy = sy(p[metric]);
         var g = svgEl('g', { style: 'cursor:pointer;' });
         var r = ln.id === 'crv2' ? 6 : 5;
@@ -706,19 +866,26 @@
         } else {
           g.appendChild(svgEl('polygon', { points: cx + ',' + (cy - r - 1) + ' ' + (cx + r + 1) + ',' + cy + ' ' + cx + ',' + (cy + r + 1) + ' ' + (cx - r - 1) + ',' + cy, fill: ln.color, stroke: '#fff', 'stroke-width': 1.4 }));
         }
-        // Clean value label on our frontier & GPTAQ / HIGGS W2 endpoints
-        if (ln.id === 'crv2' || (ln.id === 'gptaq' && p.ratio > 7) || (ln.id === 'higgs' && p.ratio > 7)) {
+        // Clean value labels on our frontier & key baseline endpoints
+        var showLbl = (ln.id === 'crv2') ||
+          (!compactX && (ln.id === 'gptaq' || ln.id === 'higgs') && p.ratio > 7) ||
+          (compactX && ln.id === 'higgs' && p.ratio > 5) ||
+          (compactX && ln.id === 'gptaq' && p.ratio > 5);
+        if (showLbl) {
           var dy = (metric === 'ppl') ? (ln.id === 'crv2' ? 17 : -10) : (ln.id === 'crv2' ? -11 : 17);
           var dx = 0, anchor = 'middle';
-          if (ln.id === 'crv2' && metric === 'ppl' && p.ratio > 7) dy = 17;
-          if (ln.id === 'gptaq' && metric !== 'ppl') { dx = 10; dy = 4; anchor = 'start'; }
+          if (metric === 'tok') { dy = (ln.id === 'crv2') ? -11 : 16; }
+          if (ln.id === 'gptaq' && metric !== 'ppl' && !compactX) { dx = 10; dy = 4; anchor = 'start'; }
           if (ln.id === 'higgs' && p.ratio > 7) { dx = -6; anchor = 'end'; }
+          if (compactX && ln.id === 'higgs' && p.ratio > 5) { dx = 8; dy = 4; anchor = 'start'; }
+          if (compactX && ln.id === 'gptaq' && p.ratio > 5) { dx = -8; dy = 16; anchor = 'end'; }
+          var lblTxt = metric === 'tok' ? p[metric].toLocaleString() : (p[metric] >= 100 ? p[metric].toFixed(0) : p[metric].toFixed(2));
           g.appendChild(svgEl('text', {
             x: cx + dx, y: cy + dy, 'text-anchor': anchor, fill: ln.color,
             'font-size': 11, 'font-weight': 700
-          }, p[metric] >= 100 ? p[metric].toFixed(0) : p[metric].toFixed(2)));
+          }, lblTxt));
         }
-        g.addEventListener('mouseenter', function (ev) { showTip(ev, ln.name, p); });
+        g.addEventListener('mouseenter', function (ev) { showTip(ev, ln.name, p, !!data.isReason); });
         g.addEventListener('mousemove', moveTip);
         g.addEventListener('mouseleave', hideTip);
         svg.appendChild(g);
@@ -726,11 +893,12 @@
     });
   }
 
-  var curMetric = { llama: 'zs', qwen: 'zs', qwen3: 'zs' };
+  var curMetric = { llama: 'zs', qwen: 'zs', qwen3: 'zs', r1q7b: 'macro' };
   function redrawAll() {
     drawPlot('svg-llama', SERIES_LLAMA, curMetric.llama);
     drawPlot('svg-qwen',  SERIES_QWEN,  curMetric.qwen);
     drawPlot('svg-qwen3', SERIES_QWEN3, curMetric.qwen3);
+    drawPlot('svg-r1q7b', SERIES_R1Q7B, curMetric.r1q7b);
   }
 
   function bindTabs(containerId, key) {
@@ -747,6 +915,7 @@
   bindTabs('tabs-llama', 'llama');
   bindTabs('tabs-qwen',  'qwen');
   bindTabs('tabs-qwen3', 'qwen3');
+  bindTabs('tabs-r1q7b', 'r1q7b');
 
   var root = document.documentElement;
   var themeBtn = document.getElementById('theme-toggle');

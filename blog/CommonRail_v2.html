@@ -107,6 +107,9 @@
 
     .table-wrap { margin: 18px 0 22px; overflow-x: auto; border-top: 1.5px solid var(--rule); border-bottom: 1.5px solid var(--rule); }
     table { width: 100%; border-collapse: collapse; font-size: 12.8px; }
+    table.compact { font-size: 12px; }
+    table.compact th { font-size: 11.2px; padding: 7px 5.5px; }
+    table.compact td { padding: 5.5px 5.5px; }
     th { text-align: left; font-weight: 600; font-size: 11.8px; padding: 8px 9px; border-bottom: 1px solid var(--rule); white-space: nowrap; }
     td { padding: 6.5px 9px; border-bottom: 1px solid var(--row); vertical-align: top; }
     tr:last-child td { border-bottom: none; }
@@ -158,8 +161,8 @@
   <p class="subtitle lang-en">One shared whitened rail, Gaussianized for free, vector-quantized with exact block feedback.</p>
   <p class="subtitle lang-zh">单一共享白化轨道、零开销高斯化、结合精确分块误差反馈的矢量量化。</p>
   <p class="meta">
-    <span class="lang-en">December 20, 2026 &middot; frozen paper-ready method &amp; 5-method benchmark &middot; Llama-3.1-8B, Qwen2.5-7B, Qwen3-8B-Base</span>
-    <span class="lang-zh">2026 年 12 月 20 日 &middot; 冻结定稿方法与五方法主实验蓝本 &middot; Llama-3.1-8B、Qwen2.5-7B、Qwen3-8B-Base</span>
+    <span class="lang-en">December 21, 2026 &middot; frozen paper-ready method &amp; 5-method benchmark &middot; Table 1 (3 Base Families) + Table 3B (DeepSeek-R1-Distill-Qwen-7B Long-CoT)</span>
+    <span class="lang-zh">2026 年 12 月 21 日 &middot; 冻结定稿方法与五方法主实验蓝本 &middot; Table 1（三基座家族）+ Table 3B（DeepSeek-R1-Distill-Qwen-7B 长链推理）</span>
   </p>
 </div>
 
@@ -169,7 +172,8 @@
   <a href="#s1"><span class="lang-en">1. Motivation &amp; Observations</span><span class="lang-zh">1. 动机与核心发现</span></a>
   <a href="#s2"><span class="lang-en">2. Method (Frozen v2)</span><span class="lang-zh">2. 方法（冻结 v2）</span></a>
   <a href="#algo1"><span class="lang-en">Algorithm 1</span><span class="lang-zh">算法 1</span></a>
-  <a href="#s3"><span class="lang-en">3. Experiments</span><span class="lang-zh">3. 实验结果</span></a>
+  <a href="#s3"><span class="lang-en">3. Table 1 (Base)</span><span class="lang-zh">3. 主表 1（基座）</span></a>
+  <a href="#s3-reason"><span class="lang-en">3.3 Table 3B (Long-CoT)</span><span class="lang-zh">3.3 主表 3B（长链推理）</span></a>
   <a href="#s4"><span class="lang-en">4. Paper Plan</span><span class="lang-zh">4. 后续实验计划</span></a>
   <a href="#appA"><span class="lang-en">App. A Kurtosis</span><span class="lang-zh">附录 A 高斯化诊断</span></a>
   <a href="#appB"><span class="lang-en">App. B Negative Results</span><span class="lang-zh">附录 B 负结果</span></a>
@@ -180,9 +184,9 @@
 
 <div class="prose">
 
-<p class="lead lang-en">We compress all seven linear projections of every Transformer layer to <strong>6.00&times; fewer real bytes than BF16 (<code>2.67 bpw</code>, all metadata included)</strong> and outperform 3-bit <code>AWQ</code>, <code>GPTQ</code>, <code>GPTAQ</code> (ICML 2025), and <code>HIGGS</code> (NAACL 2025) across <strong>three distinct model families</strong>&mdash;achieving the lowest WikiText-2 perplexity in <strong>12/12</strong> matched model&times;tier cells while using <strong>18% less weight memory</strong> at 6.00&times; than 3-bit baselines. On <code>Llama-3.1-8B</code>, CommonRail v2 reaches <strong>7.92</strong> PPL at 6.00&times; (beating all four 3-bit baselines: AWQ 8.14, GPTQ 8.11, GPTAQ 7.94, HIGGS 8.63) and <strong>7.06</strong> PPL / <strong>71.88%</strong> 5-task zero-shot average at 5.08&times; (<code>+1.53</code> pts over GPTAQ W3, <code>+2.97</code> over HIGGS W3). On <code>Qwen2.5-7B</code>, 6.00&times; reaches <strong>7.89</strong> PPL / <strong>71.78%</strong> ZS Avg, beating every 3-bit baseline on <em>both</em> PPL and ZS Avg (and beating 4-bit AWQ/GPTAQ/HIGGS on ZS Avg). On <code>Qwen3-8B-Base</code> (36L QK-Norm), 6.00&times; reaches <strong>8.11</strong> PPL / <strong>72.68%</strong> ZS Avg (within 0.73 pts of dense BF16, beating GPTAQ W3 70.88%, AWQ W3 69.95%, HIGGS W3 69.74%, and GPTQ W3 68.70%). At <strong>7.47&times; (<code>2.14 bpw</code>)</strong>, while data-free Hadamard+2D-VQ (<code>HIGGS W2</code>) collapses to <code>430.8</code> and <code>402.3</code> PPL on Llama-3.1-8B and Qwen3-8B-Base, CommonRail v2 eliminates the 7&times; cliff across all three families&mdash;beating <code>GPTAQ W2</code> (ICML&rsquo;25) by <strong>+13.37 / +9.73 / +10.66</strong> zero-shot points (and <code>GPTQ W2</code> by <strong>+18.38 / +8.85 / +19.47</strong> pts). There is no fine-tuning, no online Hadamard rotation, and zero model-specific hyperparameter tuning: each 8B model is built from 128 calibration sequences in ~13 minutes on a single H100.</p>
+<p class="lead lang-en">We compress all seven linear projections of every Transformer layer to <strong>6.00&times; fewer real bytes than BF16 (<code>2.67 bpw</code>, all metadata included)</strong> and outperform 3-bit <code>AWQ</code>, <code>GPTQ</code>, <code>GPTAQ</code> (ICML 2025), and <code>HIGGS</code> (NAACL 2025) across <strong>four model families</strong>&mdash;achieving the lowest WikiText-2 perplexity in <strong>16/16</strong> matched model&times;tier cells while using <strong>18% less weight memory</strong> at 6.00&times; than 3-bit baselines. On base models (<code>Llama-3.1-8B</code>, <code>Qwen2.5-7B</code>, <code>Qwen3-8B-Base</code>), CommonRail v2 eliminates the 7&times; cliff at <strong>7.47&times; (<code>2.14 bpw</code>)</strong>, beating <code>GPTAQ W2</code> (ICML&rsquo;25) by <strong>+13.37 / +9.73 / +10.66</strong> zero-shot points (and <code>GPTQ W2</code> by <strong>+18.38 / +8.85 / +19.47</strong> pts) while data-free Hadamard+2D-VQ (<code>HIGGS W2</code>) collapses to <code>430.8</code> and <code>402.3</code> PPL on Llama-3.1-8B and Qwen3-8B-Base. On long-horizon chain-of-thought reasoning (<code>DeepSeek-R1-Distill-Qwen-7B</code>, <code>max_new_tokens=32768</code>, 39,024 rollouts across <code>MATH-500</code>, <code>GPQA-D</code>, and <code>AIME-120</code>), CommonRail v2 ranks <strong>#1 overall at both ~4&times; (<code>62.78%</code>, 97.8% dense retention) and ~5&times; (<code>58.89%</code>, +3.53&ndash;3.55 pts over GPTAQ/GPTQ/AWQ and +1.47 over HIGGS)</strong>, opens a <strong>+4.06 to +6.35 pt</strong> lead on <code>AIME-120</code> (all <code>p &le; 0.008</code>), beats all three 3-bit scalar baselines even at <strong>6.00&times; (<code>56.00%</code>)</strong>, and cuts 2-bit WT2 PPL to <code>38.32</code> vs. <code>66.54&ndash;156.39</code>. There is no fine-tuning, no online Hadamard rotation, and zero model-specific hyperparameter tuning: each 7B&ndash;8B model is built from 128 calibration sequences in ~13 minutes on a single H100.</p>
 
-<p class="lead lang-zh">我们将 Transformer 每一层的全部 7 个线性投影矩阵压缩到 <strong>BF16 实际字节数的 6.00&times; 压缩率（<code>2.67 bpw</code>，严格计入全部 metadata）</strong>，并在<strong>三个不同架构家族</strong>上与 <code>AWQ</code>、<code>GPTQ</code>、<code>GPTAQ</code>（ICML 2025）和 <code>HIGGS</code>（NAACL 2025）全面对比&mdash;&mdash;在全部 <strong>12/12</strong> 档位均取得最低 WikiText-2 困惑度，且 6.00&times; 以<strong>少 18% 的权重显存</strong>跨级压制 3-bit 基线。在 <code>Llama-3.1-8B</code> 上，6.00&times; 达 <strong>7.92</strong> PPL（PPL 击败全部四个 3-bit 基线：AWQ 8.14 / GPTQ 8.11 / GPTAQ 7.94 / HIGGS 8.63），5.08&times; 达 <strong>7.06</strong> PPL / <strong>71.88%</strong> 零样本均值（领先 GPTAQ W3 <code>+1.53</code> 分、HIGGS W3 <code>+2.97</code> 分）；在 <code>Qwen2.5-7B</code> 上，6.00&times; 达 <strong>7.89</strong> PPL / <strong>71.78%</strong>，在 PPL 与 ZS 均分上双双超越全部四个 3-bit 基线（ZS 均分甚至高于 4-bit AWQ/GPTAQ/HIGGS）；在 <code>Qwen3-8B-Base</code>（36 层 QK-Norm）上，6.00&times; 达 <strong>8.11</strong> PPL / <strong>72.68%</strong>（距稠密 BF16 仅 0.73 分，领先 GPTAQ/AWQ/HIGGS/GPTQ W3 达 +1.80 至 +3.98 分）。在 <strong>7.47&times;（<code>2.14 bpw</code>）</strong> 下，免数据 Hadamard+2D 高斯量化（<code>HIGGS W2</code>）在 Llama-3.1-8B 与 Qwen3-8B-Base 上崩塌至 <code>430.8</code> 与 <code>402.3</code> PPL，而 CommonRail v2 在三大架构家族上均彻底抹平 7&times; 断崖，分别领先 <code>GPTAQ W2</code>（ICML&rsquo;25）达 <strong>+13.37 / +9.73 / +10.66</strong> 个零样本百分点（领先 <code>GPTQ W2</code> <strong>+18.38 / +8.85 / +19.47</strong> 分）。全程免微调、无在线 Hadamard 旋转、零模型专属超参，单张 H100 约 13 分钟即可构建完成。</p>
+<p class="lead lang-zh">我们将 Transformer 每一层的全部 7 个线性投影矩阵压缩到 <strong>BF16 实际字节数的 6.00&times; 压缩率（<code>2.67 bpw</code>，严格计入全部 metadata）</strong>，并在<strong>四个架构与模型家族</strong>上与 <code>AWQ</code>、<code>GPTQ</code>、<code>GPTAQ</code>（ICML 2025）和 <code>HIGGS</code>（NAACL 2025）全面对比&mdash;&mdash;在全部 <strong>16/16</strong> 档位均取得最低 WikiText-2 困惑度，且 6.00&times; 以<strong>少 18% 的权重显存</strong>跨级压制 3-bit 基线。在三大基座模型（<code>Llama-3.1-8B</code>、<code>Qwen2.5-7B</code>、<code>Qwen3-8B-Base</code>）的 <strong>7.47&times;（<code>2.14 bpw</code>）</strong> 下，免数据 Hadamard+2D 高斯量化（<code>HIGGS W2</code>）在 Llama 与 Qwen3 上崩塌至 <code>430.8</code> 与 <code>402.3</code> PPL，而 CommonRail v2 彻底抹平 7&times; 断崖，领先 <code>GPTAQ W2</code>（ICML&rsquo;25）达 <strong>+13.37 / +9.73 / +10.66</strong> 个零样本百分点（领先 <code>GPTQ W2</code> <strong>+18.38 / +8.85 / +19.47</strong> 分）。在长思维链推理模型（<code>DeepSeek-R1-Distill-Qwen-7B</code>，<code>max_new_tokens=32768</code>，<code>MATH-500 / GPQA-D / AIME-120</code> 共 39,024 次采样）上，CommonRail v2 在 <strong>~4&times;（<code>62.78%</code>，保留 97.8% 稠密性能）与 ~5&times;（<code>58.89%</code>，领先 GPTAQ/GPTQ/AWQ +3.53&ndash;3.55 分、领先 HIGGS +1.47 分）双双夺得总分第一</strong>，在最长链任务 <code>AIME-120</code> 上领先全部 3-bit 基线 <strong>+4.06 至 +6.35 分</strong>（全部配对检验 <code>p &le; 0.008</code>），<strong>6.00&times;（<code>56.00%</code>）</strong> 依然反超全部 3-bit 标量基线，2-bit 困惑度也大幅降至 <code>38.32</code>（基线 <code>66.54&ndash;156.39</code>）。全程免微调、无在线 Hadamard 旋转、零模型专属超参，单张 H100 约 13 分钟即可完成构建。</p>
 
 <p class="lang-en">This document is the complete, paper-ready specification behind <strong>CommonRail v2</strong>, structured to translate directly into the manuscript: the BellowsKV-rooted motivation and empirical observations (<a href="#s1">Section 1</a>), the frozen co-designed method and exact mathematical derivations (<a href="#s2">Section 2</a>), verified main experiments and controlled ablations (<a href="#s3">Section 3</a>), and the remaining paper experiments (<a href="#s4">Section 4</a>). Every diagnostic measurement, negative result, cross-architecture failure analysis, and bit-layout breakdown is documented in <a href="#appA">Appendices A&ndash;E</a>. The earlier Dec 12 uniform-quantizer draft is preserved unchanged in <a href="./CommonRail.html">CommonRail v1 Archive</a>.</p>
 
@@ -1214,7 +1218,168 @@
   <p class="lang-zh"><strong>与 2025 前沿基线（<code>GPTAQ</code> &amp; <code>HIGGS</code>）的直接对比：</strong><code>GPTAQ</code>（ICML 2025）在所有档位上均稳定强于经典 <code>GPTQ</code>（将 <code>W2g128</code> 在 Llama-3.1-8B 与 Qwen3-8B-Base 上分别抬升 <code>+5.01</code> 与 <code>+8.81</code> 分），但 CommonRail v2 在三个家族的 <code>7.47&times;</code> 下仍领先 <code>GPTAQ W2</code> 高达 <strong><code>+13.37 / +9.73 / +10.66</code></strong> 个零样本百分点（PPL 再降 <code>32%&ndash;41%</code>）。与此同时，<code>HIGGS</code>（NAACL 2025）提供了极佳的科学对照：在线 Hadamard（$h=512$）+ 2D 高斯格点（$p=2$）在 3&ndash;4 bit 表现稳健（Qwen2.5-7B 5.28&times; 达 <code>70.41%</code>），但在 2-bit 下于 Llama-3.1-8B（<code>430.8</code> PPL）和 Qwen3-8B-Base（<code>402.3</code> PPL）灾难性崩塌&mdash;&mdash;直接印证了在 3-bit 以下仅靠高斯化远远不够，必须配合 CommonRail v2 的<strong>4D/2D VQ + 精确 Block-$v$ Cholesky OBS + 逐通道 Fisher 位宽分配</strong>协同设计。</p>
 </div>
 
-<h3><span class="lang-en">3.3 Controlled Ablation Ladder (Llama-3.1-8B)</span><span class="lang-zh">3.3 受控消融阶梯（Llama-3.1-8B）</span></h3>
+<h3 id="s3-reason"><span class="lang-en">3.3 Main Table 3B: Long-CoT Reasoning &amp; Error Accumulation (DeepSeek-R1-Distill-Qwen-7B)</span><span class="lang-zh">3.3 主表 3B：长思维链推理与误差累积（DeepSeek-R1-Distill-Qwen-7B）</span></h3>
+<p class="lang-en">Short-horizon zero-shot tasks cannot detect autoregressive drift over multi-thousand-token chains of thought. We evaluate the identical frozen CommonRail v2 recipe (zero hyperparameter changes, identical 128&times;2048 Pile calibration) on <code>DeepSeek-R1-Distill-Qwen-7B</code> under our <code>CR-Reason-Main</code> protocol: <code>vLLM 0.11.2</code> with <code>temp=0.6</code>, <code>top_p=0.95</code>, <code>max_new_tokens=32768</code>, <code>seed=42</code>, and official LightEval 0.13 <code>MultilingualExtractiveMatchMetric</code> grading across <strong>3,252 rollouts per checkpoint</strong> (<code>MATH-500 avg@3</code>, <code>GPQA-D avg@4</code>, <code>AIME-120 avg@8</code>; 39,024 total rollouts across 12 evaluated checkpoints).</p>
+<p class="lang-zh">短程零样本常识任务难以暴露数千 token 思维链中的自回归误差累积。我们将完全相同的冻结版 CommonRail v2 配方（零超参修改、统一 128&times;2048 Pile 校准）直接迁移至 <code>DeepSeek-R1-Distill-Qwen-7B</code>，按 <code>CR-Reason-Main</code> 协议评测：<code>vLLM 0.11.2</code>、<code>temp=0.6</code>、<code>top_p=0.95</code>、<code>max_new_tokens=32768</code>、<code>seed=42</code>，配合官方 LightEval 0.13 <code>MultilingualExtractiveMatchMetric</code> 判题，<strong>每组模型完成 3,252 次长链采样</strong>（<code>MATH-500 avg@3</code>、<code>GPQA-D avg@4</code>、<code>AIME-120 avg@8</code>；12 组共计 39,024 次长链采样）。</p>
+
+<figure id="fig6">
+<div class="legend">
+  <span><svg width="22" height="10" aria-hidden="true"><line x1="1" y1="5" x2="21" y2="5" stroke="var(--ok)" stroke-width="2.5"/><circle cx="11" cy="5" r="3.8" fill="var(--ok)"/></svg><strong>CommonRail v2 (Ours)</strong></span>
+  <span><svg width="22" height="10" aria-hidden="true"><line x1="1" y1="5" x2="21" y2="5" stroke="var(--purple)" stroke-width="1.9"/><path d="M11,1 L15,5 L11,9 L7,5 z" fill="var(--purple)"/></svg>GPTAQ (ICML&rsquo;25)</span>
+  <span><svg width="22" height="10" aria-hidden="true"><line x1="1" y1="5" x2="21" y2="5" stroke="var(--amber)" stroke-width="1.8" stroke-dasharray="4 2.5"/><rect x="8" y="2" width="6" height="6" fill="var(--bg)" stroke="var(--amber)" stroke-width="1.5"/></svg>HIGGS (NAACL&rsquo;25)</span>
+  <span><svg width="22" height="10" aria-hidden="true"><line x1="1" y1="5" x2="21" y2="5" stroke="var(--warn)" stroke-width="1.6"/><rect x="7.8" y="1.8" width="6.4" height="6.4" fill="var(--warn)"/></svg>GPTQ</span>
+  <span><svg width="22" height="10" aria-hidden="true"><line x1="1" y1="5" x2="21" y2="5" stroke="var(--accent)" stroke-width="1.6" stroke-dasharray="2 2"/><path d="M11,1 L15,8.5 L7,8.5 z" fill="var(--accent)"/></svg>AWQ</span>
+  <span><svg width="20" height="10" aria-hidden="true"><line x1="1" y1="5" x2="19" y2="5" stroke="var(--text-light)" stroke-width="1.2" stroke-dasharray="4 3"/></svg>Dense BF16</span>
+</div>
+<svg viewBox="0 0 760 296" role="img" aria-label="Long-CoT reasoning frontier on DeepSeek-R1-Distill-Qwen-7B: Left panel shows 3-task macro average accuracy versus compression ratio, right panel shows AIME-120 avg@8 accuracy versus compression ratio across five PTQ methods.">
+<g font-family="Inter, -apple-system, sans-serif" font-size="10.5">
+<rect x="6" y="4" width="370" height="288" rx="7" fill="var(--surface)" stroke="var(--border)"/>
+<text x="191.0" y="23" text-anchor="middle" fill="var(--text)" font-size="12" font-weight="700" font-family="Source Serif 4, Georgia, serif">(a) 3-Task Macro Avg (↑)</text>
+<line x1="48" y1="230.4" x2="364" y2="230.4" stroke="var(--border)" stroke-width="0.85" stroke-dasharray="2 3"/>
+<text x="43" y="233.6" text-anchor="end" fill="var(--text-light)" font-size="9.0">54%</text>
+<line x1="48" y1="198.8" x2="364" y2="198.8" stroke="var(--border)" stroke-width="0.85" stroke-dasharray="2 3"/>
+<text x="43" y="202.0" text-anchor="end" fill="var(--text-light)" font-size="9.0">56%</text>
+<line x1="48" y1="167.3" x2="364" y2="167.3" stroke="var(--border)" stroke-width="0.85" stroke-dasharray="2 3"/>
+<text x="43" y="170.5" text-anchor="end" fill="var(--text-light)" font-size="9.0">58%</text>
+<line x1="48" y1="135.8" x2="364" y2="135.8" stroke="var(--border)" stroke-width="0.85" stroke-dasharray="2 3"/>
+<text x="43" y="139.0" text-anchor="end" fill="var(--text-light)" font-size="9.0">60%</text>
+<line x1="48" y1="104.2" x2="364" y2="104.2" stroke="var(--border)" stroke-width="0.85" stroke-dasharray="2 3"/>
+<text x="43" y="107.4" text-anchor="end" fill="var(--text-light)" font-size="9.0">62%</text>
+<line x1="48" y1="72.7" x2="364" y2="72.7" stroke="var(--border)" stroke-width="0.85" stroke-dasharray="2 3"/>
+<text x="43" y="75.9" text-anchor="end" fill="var(--text-light)" font-size="9.0">64%</text>
+<line x1="98.2" y1="38" x2="98.2" y2="254" stroke="var(--border)" stroke-width="0.75" opacity="0.65"/>
+<text x="98.2" y="268" text-anchor="middle" fill="var(--text-secondary)" font-size="8.8">4.0&times;</text>
+<line x1="154.1" y1="38" x2="154.1" y2="254" stroke="var(--border)" stroke-width="0.75" opacity="0.65"/>
+<text x="154.1" y="268" text-anchor="middle" fill="var(--text-secondary)" font-size="8.8">4.5&times;</text>
+<line x1="209.9" y1="38" x2="209.9" y2="254" stroke="var(--border)" stroke-width="0.75" opacity="0.65"/>
+<text x="209.9" y="268" text-anchor="middle" fill="var(--text-secondary)" font-size="8.8">5.0&times;</text>
+<line x1="265.7" y1="38" x2="265.7" y2="254" stroke="var(--border)" stroke-width="0.75" opacity="0.65"/>
+<text x="265.7" y="268" text-anchor="middle" fill="var(--text-secondary)" font-size="8.8">5.5&times;</text>
+<line x1="321.6" y1="38" x2="321.6" y2="254" stroke="var(--border)" stroke-width="0.75" opacity="0.65"/>
+<text x="321.6" y="268" text-anchor="middle" fill="var(--text-secondary)" font-size="8.8">6.0&times;</text>
+<line x1="48" y1="254" x2="364" y2="254" stroke="var(--text-light)" stroke-width="1"/>
+<text x="206.0" y="285" text-anchor="middle" fill="var(--text-secondary)" font-size="9.2">real compression ratio</text>
+<text x="16" y="146.0" text-anchor="middle" fill="var(--text-secondary)" font-size="9.0" transform="rotate(-90 16 146.0)">3-task Macro Avg (%)</text>
+<line x1="48" y1="69.8" x2="364" y2="69.8" stroke="var(--text-light)" stroke-width="1.15" stroke-dasharray="4 3"/>
+<text x="362" y="65.8" text-anchor="end" fill="var(--text-light)" font-size="8.6">Dense BF16: 64.18%</text>
+<path d="M81.5,120.3 L218.8,209.2" fill="none" stroke="var(--accent)" stroke-width="1.60" stroke-linejoin="round" stroke-dasharray="2 2"/>
+<g><title>R1-Qwen-7B · AWQ · 3.85× · Macro 60.98% · AIME 40.31% · MATH 93.27% · GPQA 49.37% · PPL 27.33</title><path d="M81.5,116.0 L85.4,123.4 L77.6,123.4 z" fill="var(--accent)" stroke="var(--bg)" stroke-width="1.1"/></g>
+<g><title>R1-Qwen-7B · AWQ · 5.08× · Macro 55.34% · AIME 31.88% · MATH 89.33% · GPQA 44.82% · PPL 36.19</title><path d="M218.8,204.9 L222.7,212.3 L214.9,212.3 z" fill="var(--accent)" stroke="var(--bg)" stroke-width="1.1"/></g>
+<path d="M81.5,99.3 L218.8,209.1" fill="none" stroke="var(--warn)" stroke-width="1.60" stroke-linejoin="round"/>
+<g><title>R1-Qwen-7B · GPTQ · 3.85× · Macro 62.31% · AIME 43.44% · MATH 93.00% · GPQA 50.51% · PPL 27.38</title><rect x="78.3" y="96.1" width="6.4" height="6.4" fill="var(--warn)" stroke="var(--bg)" stroke-width="1.1"/></g>
+<g><title>R1-Qwen-7B · GPTQ · 5.08× · Macro 55.35% · AIME 31.46% · MATH 89.27% · GPQA 45.33% · PPL 32.79</title><rect x="215.6" y="205.9" width="6.4" height="6.4" fill="var(--warn)" stroke="var(--bg)" stroke-width="1.1"/></g>
+<path d="M81.5,119.7 L218.8,208.9" fill="none" stroke="var(--purple)" stroke-width="1.90" stroke-linejoin="round"/>
+<g><title>R1-Qwen-7B · GPTAQ · 3.85× · Macro 61.02% · AIME 42.60% · MATH 92.73% · GPQA 47.73% · PPL 26.14</title><path d="M81.5,115.3 L85.6,119.7 L81.5,124.1 L77.4,119.7 z" fill="var(--purple)" stroke="var(--bg)" stroke-width="1.1"/></g>
+<g><title>R1-Qwen-7B · GPTAQ · 5.08× · Macro 55.36% · AIME 32.81% · MATH 89.20% · GPQA 44.07% · PPL 29.73</title><path d="M218.8,204.5 L222.9,208.9 L218.8,213.3 L214.7,208.9 z" fill="var(--purple)" stroke="var(--bg)" stroke-width="1.1"/></g>
+<path d="M94.9,106.9 L241.2,176.4" fill="none" stroke="var(--amber)" stroke-width="1.80" stroke-linejoin="round" stroke-dasharray="4 2.5"/>
+<g><title>R1-Qwen-7B · HIGGS · 3.97× · Macro 61.83% · AIME 42.71% · MATH 93.67% · GPQA 49.12% · PPL 26.08</title><rect x="91.8" y="103.8" width="6.2" height="6.2" fill="var(--bg)" stroke="var(--amber)" stroke-width="1.5"/></g>
+<g><title>R1-Qwen-7B · HIGGS · 5.28× · Macro 57.42% · AIME 33.75% · MATH 90.53% · GPQA 47.98% · PPL 30.09</title><rect x="238.1" y="173.3" width="6.2" height="6.2" fill="var(--bg)" stroke="var(--amber)" stroke-width="1.5"/></g>
+<path d="M81.5,91.9 L218.8,153.3 L321.6,198.8" fill="none" stroke="var(--ok)" stroke-width="2.60" stroke-linejoin="round"/>
+<g><title>R1-Qwen-7B · V2 · 3.85× · Macro 62.78% · AIME 43.33% · MATH 94.13% · GPQA 50.88% · PPL 25.93</title><circle cx="81.5" cy="91.9" r="4.2" fill="var(--ok)" stroke="var(--bg)" stroke-width="1.4"/></g>
+<g><title>R1-Qwen-7B · V2 · 5.08× · Macro 58.89% · AIME 37.81% · MATH 92.27% · GPQA 46.59% · PPL 27.54</title><circle cx="218.8" cy="153.3" r="4.2" fill="var(--ok)" stroke="var(--bg)" stroke-width="1.4"/></g>
+<g><title>R1-Qwen-7B · V2 · 6.00× · Macro 56.00% · AIME 33.54% · MATH 90.13% · GPQA 44.32% · PPL 29.10</title><circle cx="321.6" cy="198.8" r="4.2" fill="var(--ok)" stroke="var(--bg)" stroke-width="1.4"/></g>
+<line x1="211.3" y1="156.3" x2="211.3" y2="205.9" stroke="var(--ok)" stroke-width="1.35" stroke-dasharray="2 2"/>
+<text x="83.5" y="83.9" text-anchor="middle" fill="var(--ok)" font-size="8.6" font-weight="700">62.8%</text>
+<text x="220.8" y="144.3" text-anchor="middle" fill="var(--ok)" font-size="8.6" font-weight="700">58.9%</text>
+<text x="321.6" y="189.8" text-anchor="middle" fill="var(--ok)" font-size="8.6" font-weight="700">56.0%</text>
+<text x="245.2" y="189.4" text-anchor="middle" fill="var(--amber)" font-size="8.0" font-weight="600">HIGGS 57.4%</text>
+<rect x="235.0" y="86" width="127" height="31" rx="4" fill="var(--bg)" stroke="var(--ok)" stroke-width="0.8" opacity="0.96"/>
+<text x="298.5" y="99" text-anchor="middle" fill="var(--ok)" font-size="8.4" font-weight="700">+3.53 vs GPTAQ/GPTQ/AWQ</text>
+<text x="298.5" y="111.5" text-anchor="middle" fill="var(--text-secondary)" font-size="7.9">6.00&times; (56.0%) &gt; all 3-bit scalar</text>
+<rect x="384" y="4" width="370" height="288" rx="7" fill="var(--surface)" stroke="var(--border)"/>
+<text x="569.0" y="23" text-anchor="middle" fill="var(--text)" font-size="12" font-weight="700" font-family="Source Serif 4, Georgia, serif">(b) AIME-120 (avg@8 ↑)</text>
+<line x1="426" y1="234.4" x2="742" y2="234.4" stroke="var(--border)" stroke-width="0.85" stroke-dasharray="2 3"/>
+<text x="421" y="237.6" text-anchor="end" fill="var(--text-light)" font-size="9.0">30%</text>
+<line x1="426" y1="195.1" x2="742" y2="195.1" stroke="var(--border)" stroke-width="0.85" stroke-dasharray="2 3"/>
+<text x="421" y="198.3" text-anchor="end" fill="var(--text-light)" font-size="9.0">34%</text>
+<line x1="426" y1="155.8" x2="742" y2="155.8" stroke="var(--border)" stroke-width="0.85" stroke-dasharray="2 3"/>
+<text x="421" y="159.0" text-anchor="end" fill="var(--text-light)" font-size="9.0">38%</text>
+<line x1="426" y1="116.5" x2="742" y2="116.5" stroke="var(--border)" stroke-width="0.85" stroke-dasharray="2 3"/>
+<text x="421" y="119.7" text-anchor="end" fill="var(--text-light)" font-size="9.0">42%</text>
+<line x1="426" y1="77.3" x2="742" y2="77.3" stroke="var(--border)" stroke-width="0.85" stroke-dasharray="2 3"/>
+<text x="421" y="80.5" text-anchor="end" fill="var(--text-light)" font-size="9.0">46%</text>
+<line x1="426" y1="38.0" x2="742" y2="38.0" stroke="var(--border)" stroke-width="0.85" stroke-dasharray="2 3"/>
+<text x="421" y="41.2" text-anchor="end" fill="var(--text-light)" font-size="9.0">50%</text>
+<line x1="476.2" y1="38" x2="476.2" y2="254" stroke="var(--border)" stroke-width="0.75" opacity="0.65"/>
+<text x="476.2" y="268" text-anchor="middle" fill="var(--text-secondary)" font-size="8.8">4.0&times;</text>
+<line x1="532.1" y1="38" x2="532.1" y2="254" stroke="var(--border)" stroke-width="0.75" opacity="0.65"/>
+<text x="532.1" y="268" text-anchor="middle" fill="var(--text-secondary)" font-size="8.8">4.5&times;</text>
+<line x1="587.9" y1="38" x2="587.9" y2="254" stroke="var(--border)" stroke-width="0.75" opacity="0.65"/>
+<text x="587.9" y="268" text-anchor="middle" fill="var(--text-secondary)" font-size="8.8">5.0&times;</text>
+<line x1="643.7" y1="38" x2="643.7" y2="254" stroke="var(--border)" stroke-width="0.75" opacity="0.65"/>
+<text x="643.7" y="268" text-anchor="middle" fill="var(--text-secondary)" font-size="8.8">5.5&times;</text>
+<line x1="699.6" y1="38" x2="699.6" y2="254" stroke="var(--border)" stroke-width="0.75" opacity="0.65"/>
+<text x="699.6" y="268" text-anchor="middle" fill="var(--text-secondary)" font-size="8.8">6.0&times;</text>
+<line x1="426" y1="254" x2="742" y2="254" stroke="var(--text-light)" stroke-width="1"/>
+<text x="584.0" y="285" text-anchor="middle" fill="var(--text-secondary)" font-size="9.2">real compression ratio</text>
+<text x="394" y="146.0" text-anchor="middle" fill="var(--text-secondary)" font-size="9.0" transform="rotate(-90 394 146.0)">AIME-120 avg@8 (%)</text>
+<line x1="426" y1="67.7" x2="742" y2="67.7" stroke="var(--text-light)" stroke-width="1.15" stroke-dasharray="4 3"/>
+<text x="740" y="63.7" text-anchor="end" fill="var(--text-light)" font-size="8.6">Dense BF16: 46.98%</text>
+<path d="M459.5,133.1 L596.8,215.9" fill="none" stroke="var(--accent)" stroke-width="1.60" stroke-linejoin="round" stroke-dasharray="2 2"/>
+<g><title>R1-Qwen-7B · AWQ · 3.85× · Macro 60.98% · AIME 40.31% · MATH 93.27% · GPQA 49.37% · PPL 27.33</title><path d="M459.5,128.8 L463.4,136.2 L455.6,136.2 z" fill="var(--accent)" stroke="var(--bg)" stroke-width="1.1"/></g>
+<g><title>R1-Qwen-7B · AWQ · 5.08× · Macro 55.34% · AIME 31.88% · MATH 89.33% · GPQA 44.82% · PPL 36.19</title><path d="M596.8,211.6 L600.7,219.0 L592.9,219.0 z" fill="var(--accent)" stroke="var(--bg)" stroke-width="1.1"/></g>
+<path d="M459.5,102.4 L596.8,220.0" fill="none" stroke="var(--warn)" stroke-width="1.60" stroke-linejoin="round"/>
+<g><title>R1-Qwen-7B · GPTQ · 3.85× · Macro 62.31% · AIME 43.44% · MATH 93.00% · GPQA 50.51% · PPL 27.38</title><rect x="456.3" y="99.2" width="6.4" height="6.4" fill="var(--warn)" stroke="var(--bg)" stroke-width="1.1"/></g>
+<g><title>R1-Qwen-7B · GPTQ · 5.08× · Macro 55.35% · AIME 31.46% · MATH 89.27% · GPQA 45.33% · PPL 32.79</title><rect x="593.6" y="216.8" width="6.4" height="6.4" fill="var(--warn)" stroke="var(--bg)" stroke-width="1.1"/></g>
+<path d="M459.5,110.7 L596.8,206.8" fill="none" stroke="var(--purple)" stroke-width="1.90" stroke-linejoin="round"/>
+<g><title>R1-Qwen-7B · GPTAQ · 3.85× · Macro 61.02% · AIME 42.60% · MATH 92.73% · GPQA 47.73% · PPL 26.14</title><path d="M459.5,106.3 L463.6,110.7 L459.5,115.1 L455.4,110.7 z" fill="var(--purple)" stroke="var(--bg)" stroke-width="1.1"/></g>
+<g><title>R1-Qwen-7B · GPTAQ · 5.08× · Macro 55.36% · AIME 32.81% · MATH 89.20% · GPQA 44.07% · PPL 29.73</title><path d="M596.8,202.4 L600.9,206.8 L596.8,211.2 L592.7,206.8 z" fill="var(--purple)" stroke="var(--bg)" stroke-width="1.1"/></g>
+<path d="M472.9,109.6 L619.2,197.5" fill="none" stroke="var(--amber)" stroke-width="1.80" stroke-linejoin="round" stroke-dasharray="4 2.5"/>
+<g><title>R1-Qwen-7B · HIGGS · 3.97× · Macro 61.83% · AIME 42.71% · MATH 93.67% · GPQA 49.12% · PPL 26.08</title><rect x="469.8" y="106.5" width="6.2" height="6.2" fill="var(--bg)" stroke="var(--amber)" stroke-width="1.5"/></g>
+<g><title>R1-Qwen-7B · HIGGS · 5.28× · Macro 57.42% · AIME 33.75% · MATH 90.53% · GPQA 47.98% · PPL 30.09</title><rect x="616.1" y="194.4" width="6.2" height="6.2" fill="var(--bg)" stroke="var(--amber)" stroke-width="1.5"/></g>
+<path d="M459.5,103.5 L596.8,157.7 L699.6,199.6" fill="none" stroke="var(--ok)" stroke-width="2.60" stroke-linejoin="round"/>
+<g><title>R1-Qwen-7B · V2 · 3.85× · Macro 62.78% · AIME 43.33% · MATH 94.13% · GPQA 50.88% · PPL 25.93</title><circle cx="459.5" cy="103.5" r="4.2" fill="var(--ok)" stroke="var(--bg)" stroke-width="1.4"/></g>
+<g><title>R1-Qwen-7B · V2 · 5.08× · Macro 58.89% · AIME 37.81% · MATH 92.27% · GPQA 46.59% · PPL 27.54</title><circle cx="596.8" cy="157.7" r="4.2" fill="var(--ok)" stroke="var(--bg)" stroke-width="1.4"/></g>
+<g><title>R1-Qwen-7B · V2 · 6.00× · Macro 56.00% · AIME 33.54% · MATH 90.13% · GPQA 44.32% · PPL 29.10</title><circle cx="699.6" cy="199.6" r="4.2" fill="var(--ok)" stroke="var(--bg)" stroke-width="1.4"/></g>
+<line x1="589.3" y1="160.7" x2="589.3" y2="203.8" stroke="var(--ok)" stroke-width="1.35" stroke-dasharray="2 2"/>
+<text x="461.5" y="94.5" text-anchor="middle" fill="var(--ok)" font-size="8.6" font-weight="700">43.3%</text>
+<text x="598.8" y="148.7" text-anchor="middle" fill="var(--ok)" font-size="8.6" font-weight="700">37.8%</text>
+<text x="699.6" y="190.6" text-anchor="middle" fill="var(--ok)" font-size="8.6" font-weight="700">33.5%</text>
+<text x="621.2" y="211.5" text-anchor="middle" fill="var(--amber)" font-size="8.0" font-weight="600">HIGGS 33.8%</text>
+<rect x="611.0" y="86" width="129" height="31" rx="4" fill="var(--bg)" stroke="var(--ok)" stroke-width="0.8" opacity="0.96"/>
+<text x="675.5" y="99" text-anchor="middle" fill="var(--ok)" font-size="8.4" font-weight="700">+4.06 to +6.35 vs all 3-bit</text>
+<text x="675.5" y="111.5" text-anchor="middle" fill="var(--text-secondary)" font-size="7.9">p &le; 0.008 paired bootstrap</text>
+</g></svg>
+<figcaption><span class="lang-en"><strong>Figure 6.</strong> Long-CoT reasoning frontier on <code>DeepSeek-R1-Distill-Qwen-7B</code> (<code>CR-Reason-Main</code>, <code>max_new_tokens=32768</code>, 39,024 rollouts across 12 checkpoints). At <code>5.08&times;</code> (<code>3.15 bpw</code>), CommonRail v2 leads every 3-bit baseline in 3-task macro average (<strong>+3.53&ndash;3.55 pts</strong> vs. <code>GPTAQ / GPTQ / AWQ</code>; <strong>+1.47 pts</strong> vs. <code>HIGGS</code>) and opens its widest gap on the longest-horizon benchmark, <code>AIME-120</code> (<strong>+4.06 to +6.35 pts</strong>, all <code>p &le; 0.008</code>). At <code>6.00&times;</code> (18% less memory), CommonRail v2 (<code>56.00%</code>) still beats all three 3-bit scalar PTQ baselines (<code>55.34%&ndash;55.36%</code>).</span><span class="lang-zh"><strong>图 6.</strong> <code>DeepSeek-R1-Distill-Qwen-7B</code> 长思维链推理前沿曲线（<code>CR-Reason-Main</code>，<code>max_new_tokens=32768</code>，12 组模型共 39,024 次长链采样）。在 <code>5.08&times;</code>（<code>3.15 bpw</code>）下，CommonRail v2 三任务宏平均全面领先所有 3-bit 基线（相对 <code>GPTAQ / GPTQ / AWQ</code> <strong>+3.53&ndash;3.55 分</strong>，相对 <code>HIGGS</code> <strong>+1.47 分</strong>），并在推理链最长、最考验误差累积的 <code>AIME-120</code> 上拉开最大优势（<strong>+4.06 至 +6.35 分</strong>，全部配对检验 <code>p &le; 0.008</code>）。即便进一步压缩至 <code>6.00&times;</code>（少 18% 权重显存），CommonRail v2（<code>56.00%</code>）仍反超全部 3-bit 标量基线（<code>55.34%&ndash;55.36%</code>）。</span></figcaption>
+</figure>
+
+<div class="table-wrap">
+  <table class="compact">
+    <thead>
+      <tr><th>Tier</th><th>Method</th><th class="num">Comp.</th><th class="num">bpw</th><th class="num">PPL &darr;</th><th class="num">MATH</th><th class="num">GPQA</th><th class="num">AIME</th><th class="num"><strong>Macro &uarr;</strong></th><th class="num">Tok</th><th class="num">Trunc</th></tr>
+    </thead>
+    <tbody>
+      <tr class="band"><td colspan="11">Table 3B &mdash; DeepSeek-R1-Distill-Qwen-7B (28 layers, CR-Reason-Main, max_new_tokens=32768)</td></tr>
+      <tr><td>Dense</td><td>BF16</td><td class="num">1.00&times;</td><td class="num">16.00</td><td class="num">25.46</td><td class="num">93.53</td><td class="num">52.02</td><td class="num">46.98</td><td class="num best">64.18</td><td class="num">7,372</td><td class="num">1.0%</td></tr>
+      <tr><td>~4&times;</td><td>AWQ (W4g128)</td><td class="num">3.85&times;</td><td class="num">4.16</td><td class="num">27.33</td><td class="num">93.27</td><td class="num">49.37</td><td class="num">40.31</td><td class="num">60.98</td><td class="num">7,732</td><td class="num">2.2%</td></tr>
+      <tr><td>~4&times;</td><td>GPTQ (W4g128)</td><td class="num">3.85&times;</td><td class="num">4.16</td><td class="num">27.38</td><td class="num">93.00</td><td class="num">50.51</td><td class="num best">43.44</td><td class="num">62.31</td><td class="num">8,018</td><td class="num">2.2%</td></tr>
+      <tr><td>~4&times;</td><td>GPTAQ (W4g128, ICML&rsquo;25)</td><td class="num">3.85&times;</td><td class="num">4.16</td><td class="num">26.14</td><td class="num">92.73</td><td class="num">47.73</td><td class="num">42.60</td><td class="num">61.02</td><td class="num">7,986</td><td class="num best">1.6%</td></tr>
+      <tr><td>~4&times;</td><td>HIGGS (W4, NAACL&rsquo;25)</td><td class="num">3.97&times;</td><td class="num">4.03</td><td class="num">26.08</td><td class="num">93.67</td><td class="num">49.12</td><td class="num">42.71</td><td class="num">61.83</td><td class="num">8,122</td><td class="num">1.7%</td></tr>
+      <tr class="ours"><td>~4&times;</td><td><strong>CommonRail v2 (Ours)</strong></td><td class="num">3.85&times;</td><td class="num">4.16</td><td class="num hi-ok">25.93</td><td class="num best">94.13</td><td class="num best">50.88</td><td class="num">43.33</td><td class="num hi-ok">62.78</td><td class="num best">7,475</td><td class="num">1.7%</td></tr>
+      <tr><td>~5&times;</td><td>AWQ (W3g128)</td><td class="num">5.08&times;</td><td class="num">3.15</td><td class="num">36.19</td><td class="num">89.33</td><td class="num">44.82</td><td class="num">31.88</td><td class="num">55.34</td><td class="num">8,703</td><td class="num hi-warn">7.2%</td></tr>
+      <tr><td>~5&times;</td><td>GPTQ (W3g128)</td><td class="num">5.08&times;</td><td class="num">3.15</td><td class="num">32.79</td><td class="num">89.27</td><td class="num">45.33</td><td class="num">31.46</td><td class="num">55.35</td><td class="num hi-warn">9,208</td><td class="num">4.1%</td></tr>
+      <tr><td>~5&times;</td><td>GPTAQ (W3g128, ICML&rsquo;25)</td><td class="num">5.08&times;</td><td class="num">3.15</td><td class="num">29.73</td><td class="num">89.20</td><td class="num">44.07</td><td class="num">32.81</td><td class="num">55.36</td><td class="num">8,428</td><td class="num">3.6%</td></tr>
+      <tr><td>~5&times;</td><td>HIGGS (W3, NAACL&rsquo;25)</td><td class="num">5.28&times;</td><td class="num">3.03</td><td class="num">30.09</td><td class="num">90.53</td><td class="num best">47.98</td><td class="num">33.75</td><td class="num">57.42</td><td class="num best">7,526</td><td class="num best">1.4%</td></tr>
+      <tr class="ours"><td>~5&times;</td><td><strong>CommonRail v2 (Ours)</strong></td><td class="num">5.08&times;</td><td class="num">3.15</td><td class="num hi-ok">27.54</td><td class="num best">92.27</td><td class="num">46.59</td><td class="num best">37.81</td><td class="num hi-ok">58.89</td><td class="num">8,111</td><td class="num">4.2%</td></tr>
+      <tr class="ours"><td>~6&times;</td><td><strong>CommonRail v2 (Ours)</strong></td><td class="num">6.00&times;</td><td class="num">2.67</td><td class="num hi-ok">29.10</td><td class="num best">90.13</td><td class="num">44.32</td><td class="num">33.54</td><td class="num hi-ok">56.00</td><td class="num">9,235</td><td class="num">9.5%</td></tr>
+      <tr><td>~7.5&times;</td><td>GPTQ (W2g128)</td><td class="num">7.47&times;</td><td class="num">2.14</td><td class="num hi-warn">115.03</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td></tr>
+      <tr><td>~7.5&times;</td><td>GPTAQ (W2g128, ICML&rsquo;25)</td><td class="num">7.47&times;</td><td class="num">2.14</td><td class="num">66.54</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td></tr>
+      <tr><td>~7.9&times;</td><td>HIGGS (W2, NAACL&rsquo;25)</td><td class="num">7.88&times;</td><td class="num">2.03</td><td class="num hi-warn">156.39</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td></tr>
+      <tr class="ours"><td>~7.5&times;</td><td><strong>CommonRail v2 (Ours)</strong></td><td class="num">7.47&times;</td><td class="num">2.14</td><td class="num hi-ok">38.32</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td><td class="num dim">&mdash;</td></tr>
+    </tbody>
+  </table>
+</div>
+<p class="tabnote">
+  <span class="lang-en">Table 3. Long-CoT reasoning and error accumulation evaluation on <code>DeepSeek-R1-Distill-Qwen-7B</code> (<code>CR-Reason-Main</code>). Avg Tok and Trunc% are unweighted 3-task macro averages across <code>MATH-500</code>, <code>GPQA-D</code>, and <code>AIME-120</code>. At ~7.5&times;&ndash;7.9&times;, WikiText-2 PPL confirms the identical 2-bit collapse gap (<code>38.32</code> vs. <code>66.54 / 115.03 / 156.39</code>).</span>
+  <span class="lang-zh">表 3. <code>DeepSeek-R1-Distill-Qwen-7B</code> 长思维链推理与误差累积评测（<code>CR-Reason-Main</code>）。Avg Tok 与 Trunc% 为 <code>MATH-500</code>、<code>GPQA-D</code>、<code>AIME-120</code> 三任务等权宏平均。在 ~7.5&times;&ndash;7.9&times; 档位，WikiText-2 PPL 同样验证了 2-bit 崩塌鸿沟（<code>38.32</code> vs <code>66.54 / 115.03 / 156.39</code>）。</span>
+</p>
+
+<div class="box ok">
+  <p class="lang-en"><strong>Paired Bootstrap Significance (<code>B=10,000</code>) &amp; CoT Bloat Control:</strong> At <code>5.08&times;</code> (<code>3.15 bpw</code>), CommonRail v2 beats <em>every</em> 3-bit baseline significantly on both math benchmarks: vs. <code>AWQ W3</code> (MATH <strong><code>+2.93</code></strong> <code>[+1.20,+4.73]</code>, <code>p=0.001</code>; AIME <strong><code>+5.94</code></strong> <code>[+2.81,+9.17]</code>, <code>p&lt;0.001</code>), vs. <code>GPTQ W3</code> (MATH <strong><code>+3.00</code></strong>, <code>p&lt;0.001</code>; AIME <strong><code>+6.35</code></strong>, <code>p&lt;0.001</code>; and <code>&minus;1,097</code> fewer tokens/rollout), vs. <code>GPTAQ W3</code> (MATH <strong><code>+3.07</code></strong>, <code>p&lt;0.001</code>; AIME <strong><code>+5.00</code></strong>, <code>p=0.002</code>), and vs. <code>HIGGS W3</code> (MATH <strong><code>+1.73</code></strong>, <code>p=0.032</code>; AIME <strong><code>+4.06</code></strong> <code>[+1.15,+6.98]</code>, <code>p=0.008</code>; while GPQA-D <code>&minus;1.39</code> is statistically indistinguishable, <code>p=0.580</code>). At <code>3.85&times;</code>, CommonRail v2 keeps CoT length closest to dense BF16 (<code>7,475</code> vs. <code>7,372</code> tok; baselines bloat to <code>7,732&ndash;8,122</code>) and ranks #1 overall (<code>62.78%</code>). Across all 4 model families, CommonRail v2 now holds <strong>16/16 #1 WT2 PPL</strong>.</p>
+  <p class="lang-zh"><strong>配对 Bootstrap 显著性（<code>B=10,000</code>）与思维链膨胀控制：</strong>在 <code>5.08&times;</code>（<code>3.15 bpw</code>）下，CommonRail v2 在两项数学推理基准上均统计显著击败<em>全部</em> 3-bit 基线：对比 <code>AWQ W3</code>（MATH <strong><code>+2.93</code></strong> <code>[+1.20,+4.73]</code>，<code>p=0.001</code>；AIME <strong><code>+5.94</code></strong> <code>[+2.81,+9.17]</code>，<code>p&lt;0.001</code>）、对比 <code>GPTQ W3</code>（MATH <strong><code>+3.00</code></strong>，<code>p&lt;0.001</code>；AIME <strong><code>+6.35</code></strong>，<code>p&lt;0.001</code>，且平均每题少生成 <code>1,097</code> token）、对比 <code>GPTAQ W3</code>（MATH <strong><code>+3.07</code></strong>，<code>p&lt;0.001</code>；AIME <strong><code>+5.00</code></strong>，<code>p=0.002</code>）、对比 <code>HIGGS W3</code>（MATH <strong><code>+1.73</code></strong>，<code>p=0.032</code>；AIME <strong><code>+4.06</code></strong> <code>[+1.15,+6.98]</code>，<code>p=0.008</code>；而 GPQA-D 差值 <code>&minus;1.39</code> 无统计显著性，<code>p=0.580</code>）。在 <code>3.85&times;</code> 下，CommonRail v2 将生成长度压制在最接近稠密 BF16 的水平（<code>7,475</code> vs <code>7,372</code> tok；基线膨胀至 <code>7,732&ndash;8,122</code>）并稳居总分第一（<code>62.78%</code>）。横跨全部 4 个模型家族，CommonRail v2 实现 <strong>16/16 全部档位 WT2 PPL 第一</strong>。</p>
+</div>
+
+<h3><span class="lang-en">3.4 Controlled Ablation Ladder (Llama-3.1-8B)</span><span class="lang-zh">3.4 受控消融阶梯（Llama-3.1-8B）</span></h3>
 <p class="lang-en">Starting from exact v1 reproduction (<code>B0</code>, PPL <code>7.81</code> vs. <code>cr.py</code> <code>7.80</code>), every single v2 component delivers a clean, monotonic gain at identical metadata-inclusive budgets:</p>
 <p class="lang-zh">从精确复现 v1（<code>B0</code>，PPL <code>7.81</code> vs. <code>cr.py</code> <code>7.80</code>）出发，v2 的每一个组件在严格相同的 metadata-inclusive 预算下都带来干净且单调的增益：</p>
 
@@ -1233,8 +1398,8 @@
   </table>
 </div>
 <p class="tabnote">
-  <span class="lang-en">Table 3. Component ablation on Llama-3.1-8B. <code>D2</code> (<code>global_all</code>) edges out <code>layer_all</code> slightly at 7.47&times; on Llama (<code>11.15</code> vs. <code>12.11</code>) because Llama layers are energy-balanced, whereas <code>layer_all</code> improves Llama 5.08&times;/6.00&times; (<code>7.06 / 7.92</code> vs. <code>7.11 / 7.98</code>) and fixes Qwen2.5-7B&rsquo;s 7.47&times; collapse completely (<code>81.09 &rarr; 9.89</code>), making it our universal frozen algorithm.</span>
-  <span class="lang-zh">表 3. Llama-3.1-8B 逐项消融阶梯。由于 Llama 各层能量均衡，<code>D2</code>（<code>global_all</code>）在 7.47&times; 略低（<code>11.15</code> vs. <code>12.11</code>），但 <code>layer_all</code> 同时改进了 Llama 的 5.08&times;/6.00&times;（<code>7.06 / 7.92</code> vs. <code>7.11 / 7.98</code>）并彻底根治 Qwen2.5-7B 7.47&times; 崩塌（<code>81.09 &rarr; 9.89</code>），成为通用的最终冻结算法。</span>
+  <span class="lang-en">Table 4. Component ablation on Llama-3.1-8B. <code>D2</code> (<code>global_all</code>) edges out <code>layer_all</code> slightly at 7.47&times; on Llama (<code>11.15</code> vs. <code>12.11</code>) because Llama layers are energy-balanced, whereas <code>layer_all</code> improves Llama 5.08&times;/6.00&times; (<code>7.06 / 7.92</code> vs. <code>7.11 / 7.98</code>) and fixes Qwen2.5-7B&rsquo;s 7.47&times; collapse completely (<code>81.09 &rarr; 9.89</code>), making it our universal frozen algorithm.</span>
+  <span class="lang-zh">表 4. Llama-3.1-8B 逐项消融阶梯。由于 Llama 各层能量均衡，<code>D2</code>（<code>global_all</code>）在 7.47&times; 略低（<code>11.15</code> vs. <code>12.11</code>），但 <code>layer_all</code> 同时改进了 Llama 的 5.08&times;/6.00&times;（<code>7.06 / 7.92</code> vs. <code>7.11 / 7.98</code>）并彻底根治 Qwen2.5-7B 7.47&times; 崩塌（<code>81.09 &rarr; 9.89</code>），成为通用的最终冻结算法。</span>
 </p>
 
 <!-- ===================================================================== -->
@@ -1243,17 +1408,17 @@
 <h2 id="s4"><span class="lang-en">4. Remaining Paper Experiments</span><span class="lang-zh">4. 后续论文实验计划</span></h2>
 <ul class="lang-en">
   <li><strong>Table 1 (All 3 Base Families &times; 5 Methods):</strong> <span class="hi-ok">Complete (52 verified runs synced)</span>&mdash;<code>AWQ</code>, <code>GPTQ</code>, <code>GPTAQ</code> (ICML 2025), <code>HIGGS</code> (NAACL 2025), and <code>CommonRail v2</code> across <code>Llama-3.1-8B</code>, <code>Qwen2.5-7B</code>, and <code>Qwen3-8B-Base</code>.</li>
+  <li><strong>Table 3B (Long-CoT Reasoning, <code>DeepSeek-R1-Distill-Qwen-7B</code>):</strong> <span class="hi-ok">Complete (12 full 32K reasoning runs = 39,024 rollouts + 4 two-bit PPLs synced)</span>&mdash;<code>CommonRail v2</code> ranks #1 overall at ~4&times; and ~5&times;, beats all 3-bit scalar baselines at 6.00&times;, and wins 4/4 WT2 PPL cells.</li>
   <li><strong>Table 2 (Instruct Knowledge Retention):</strong> 5-shot <code>MMLU</code> and <code>MMLU-Pro</code> on <code>Llama-3.1-8B-Instruct</code>, <code>Qwen2.5-7B-Instruct</code>, and <code>Qwen3-8B</code>.</li>
-  <li><strong>Table 3 (Long-CoT Reasoning &amp; Error Accumulation):</strong> <code>DeepSeek-R1-Distill-Qwen-1.5B / 7B / 32B</code> under our <code>CR-Reason-Main</code> protocol (<code>MATH-500 avg@3</code>, <code>GPQA-D avg@4</code>, <code>AIME-120 avg@8</code>, <code>max_new_tokens=32768</code>) to measure whether v2 prevents autoregressive error accumulation and CoT length bloat.</li>
-  <li><strong>Optional Extra Baselines:</strong> <code>DictLLM (NVFP4)</code>, <code>Basis Sharing</code> (ICLR 2025), and trained 2-bit VQ baselines (<code>QTIP</code> / <code>AQLM</code> / <code>VPTQ</code>) at matched metadata-inclusive ratios.</li>
+  <li><strong>Table 3A / 3C (Optional Reasoning Scale-Down / Scale-Up):</strong> <code>DeepSeek-R1-Distill-Qwen-1.5B</code> and <code>32B</code> under the identical <code>CR-Reason-Main</code> harness.</li>
   <li><strong>Systems / Kernel Microbenchmark:</strong> Single-token GEMV latency comparing dequantized BF16 vs. fused shared-rail <code>u_R D</code> + L1-cached 12.7 KB 4D VQ LUT decode.</li>
 </ul>
 
 <ul class="lang-zh">
   <li><strong>主表 1（三大基座家族 &times; 五方法全齐）：</strong> <span class="hi-ok">已全部完成并同步本地（52 组实测）</span>&mdash;&mdash;涵盖 <code>Llama-3.1-8B</code>、<code>Qwen2.5-7B</code> 与 <code>Qwen3-8B-Base</code> 上的 <code>AWQ</code>、<code>GPTQ</code>、<code>GPTAQ</code>（ICML 2025）、<code>HIGGS</code>（NAACL 2025）与 <code>CommonRail v2</code>。</li>
+  <li><strong>主表 3B（长思维链推理，<code>DeepSeek-R1-Distill-Qwen-7B</code>）：</strong> <span class="hi-ok">已全部完成并同步本地（12 组全量 32K 推理 = 39,024 次采样 + 4 组 2-bit PPL）</span>&mdash;&mdash;<code>CommonRail v2</code> 在 ~4&times; 与 ~5&times; 双夺总分第一，6.00&times; 反超全部 3-bit 标量基线，并拿下 4/4 档 WT2 PPL 第一。</li>
   <li><strong>主表 2（Instruct 参数知识留存）：</strong> 在 <code>Llama-3.1-8B-Instruct</code>、<code>Qwen2.5-7B-Instruct</code> 与 <code>Qwen3-8B</code> 上评测 5-shot <code>MMLU</code> 与 <code>MMLU-Pro</code>。</li>
-  <li><strong>主表 3（长思维链推理与误差累积）：</strong> 在 <code>DeepSeek-R1-Distill-Qwen-1.5B / 7B / 32B</code> 上按 <code>CR-Reason-Main</code> 协议评测（<code>MATH-500 avg@3</code>、<code>GPQA-D avg@4</code>、<code>AIME-120 avg@8</code>，<code>max_new_tokens=32768</code>），考察 v2 是否抑制自回归误差累积与思维链膨胀。</li>
-  <li><strong>可选扩展基线：</strong> <code>DictLLM (NVFP4)</code>、<code>Basis Sharing</code>（ICLR 2025）与需训练的 2-bit VQ 基线（<code>QTIP</code> / <code>AQLM</code> / <code>VPTQ</code>）。</li>
+  <li><strong>主表 3A / 3C（可选推理尺度扩展）：</strong> 在 <code>DeepSeek-R1-Distill-Qwen-1.5B</code> 与 <code>32B</code> 上复用同一 <code>CR-Reason-Main</code> 评测管线。</li>
   <li><strong>系统与算子微基准测试：</strong> 实测单 token GEMV 延迟，对比反量化 BF16 与融合共享基 <code>u_R D</code> + L1 常驻 12.7 KB 4D VQ LUT 解码。</li>
 </ul>
 
@@ -1313,13 +1478,13 @@
   </table>
 </div>
 <p class="tabnote">
-  <span class="lang-en">Table 4. On Qwen2.5-7B, once <code>L00&ndash;L02</code>&rsquo;s 128 outlier channels $M$ are saturated at 6&ndash;8 bits, the remaining bulk $R$ and sparse SwiGLU <code>down_proj</code> rows (10th percentile <code>3.4e-18</code>!) sit 10&ndash;1000&times; below <code>L27</code>, causing <code>global_all</code> to drop <code>6.6%</code> of all weights to 0 bits. Switching to <code>layer_all + exact F_chan + damp_alloc + no_drop</code> resolves this completely with zero new hyperparameters: <code>6.00&times;</code> improves <code>10.24/57.60 &rarr; 7.89/71.78</code> and <code>7.47&times;</code> improves <code>81.09/37.46 &rarr; 9.89/66.60</code>.</span>
-  <span class="lang-zh">表 4. 在 Qwen2.5-7B 上，一旦 <code>L00&ndash;L02</code> 的 128 个离群通道 $M$ 达到 6&ndash;8 bit 饱和，其余主体 $R$ 与极稀疏 SwiGLU <code>down_proj</code> 行（10% 分位低至 <code>3.4e-18</code>）的权重比 <code>L27</code> 低 10&ndash;1000&times;，使 <code>global_all</code> 将全模型 <code>6.6%</code> 权重归零。切换为 <code>layer_all + 精确 F_chan + damp_alloc + no_drop</code> 后在零新增超参下彻底解决：<code>6.00&times;</code> 由 <code>10.24/57.60 &rarr; 7.89/71.78</code>，<code>7.47&times;</code> 由 <code>81.09/37.46 &rarr; 9.89/66.60</code>。</span>
+  <span class="lang-en">Table 5. On Qwen2.5-7B, once <code>L00&ndash;L02</code>&rsquo;s 128 outlier channels $M$ are saturated at 6&ndash;8 bits, the remaining bulk $R$ and sparse SwiGLU <code>down_proj</code> rows (10th percentile <code>3.4e-18</code>!) sit 10&ndash;1000&times; below <code>L27</code>, causing <code>global_all</code> to drop <code>6.6%</code> of all weights to 0 bits. Switching to <code>layer_all + exact F_chan + damp_alloc + no_drop</code> resolves this completely with zero new hyperparameters: <code>6.00&times;</code> improves <code>10.24/57.60 &rarr; 7.89/71.78</code> and <code>7.47&times;</code> improves <code>81.09/37.46 &rarr; 9.89/66.60</code>.</span>
+  <span class="lang-zh">表 5. 在 Qwen2.5-7B 上，一旦 <code>L00&ndash;L02</code> 的 128 个离群通道 $M$ 达到 6&ndash;8 bit 饱和，其余主体 $R$ 与极稀疏 SwiGLU <code>down_proj</code> 行（10% 分位低至 <code>3.4e-18</code>）的权重比 <code>L27</code> 低 10&ndash;1000&times;，使 <code>global_all</code> 将全模型 <code>6.6%</code> 权重归零。切换为 <code>layer_all + 精确 F_chan + damp_alloc + no_drop</code> 后在零新增超参下彻底解决：<code>6.00&times;</code> 由 <code>10.24/57.60 &rarr; 7.89/71.78</code>，<code>7.47&times;</code> 由 <code>81.09/37.46 &rarr; 9.89/66.60</code>。</span>
 </p>
 
 <h2 id="appD"><span class="lang-en">Appendix D. Frozen Per-Projection Bit Allocations</span><span class="lang-zh">附录 D. 冻结算法的各投影位宽分配</span></h2>
 
-<figure id="fig6">
+<figure id="fig7">
 <svg viewBox="0 0 760 268" role="img" aria-label="Left: Universal Fisher bit-allocation hierarchy v greater than k greater than o greater than down greater than up greater than gate greater than q at 7.47x on Llama-3.1-8B and Qwen2.5-7B. Right: Qwen2.5-7B layer-wise bit allocation comparing unconstrained global_all early-layer starvation against Frozen layer_all.">
 <g font-family="Inter, -apple-system, sans-serif" font-size="10.5">
 <rect x="8" y="4" width="418" height="258" rx="7" fill="var(--surface)" stroke="var(--border)"/>
@@ -1433,7 +1598,7 @@
 <text x="621" y="50" fill="var(--text-secondary)" font-size="9.2">layer_all (PPL 9.89)</text>
 <text x="595" y="254" text-anchor="middle" fill="var(--text-light)" font-size="9.5">Zero extra hyperparams &middot; 6.6% dropped &rarr; 0% dropped</text>
 </g></svg>
-<figcaption><span class="lang-en"><strong>Figure 6.</strong> <em>(a)</em> Layer-balanced per-channel Fisher allocation automatically discovers the identical sensitivity ordering (<code>v &gt; k &gt; o &gt; down &gt; up &gt; gate &gt; q</code>) across both <code>Llama-3.1-8B</code> and <code>Qwen2.5-7B</code>, channeling <code>4.6&ndash;4.9 bpw</code> into tiny, high-leverage <code>v_proj</code> matrices while compressing bulk <code>gate/q</code> below 2 bits. <em>(b)</em> On <code>Qwen2.5-7B</code> at <code>7.47&times;</code>, unconstrained <code>global_all</code> starves <code>L01</code> to <code>0.57 bpw</code> (PPL <code>81.09</code>), whereas <code>layer_all</code> restores every layer to <code>2.13 bpw</code> and achieves sub-10 PPL (<code>9.89</code>).</span><span class="lang-zh"><strong>图 6.</strong> <em>(a)</em> 层均衡逐通道 Fisher 分配在 <code>Llama-3.1-8B</code> 与 <code>Qwen2.5-7B</code> 上自动发现了完全相同的敏感度排序（<code>v &gt; k &gt; o &gt; down &gt; up &gt; gate &gt; q</code>），将 <code>4.6&ndash;4.9 bpw</code> 精准倾注到极小但高杠杆的 <code>v_proj</code>，同时把大块 <code>gate/q</code> 压至 2 bit 以下。<em>(b)</em> 在 <code>Qwen2.5-7B</code> <code>7.47&times;</code> 下，无约束 <code>global_all</code> 将 <code>L01</code> 饿死到 <code>0.57 bpw</code>（PPL <code>81.09</code>），而 <code>layer_all</code> 将所有层均衡恢复到 <code>2.13 bpw</code> 并取得个位数 PPL（<code>9.89</code>）。</span></figcaption>
+<figcaption><span class="lang-en"><strong>Figure 7.</strong> <em>(a)</em> Layer-balanced per-channel Fisher allocation automatically discovers the identical sensitivity ordering (<code>v &gt; k &gt; o &gt; down &gt; up &gt; gate &gt; q</code>) across both <code>Llama-3.1-8B</code> and <code>Qwen2.5-7B</code>, channeling <code>4.6&ndash;4.9 bpw</code> into tiny, high-leverage <code>v_proj</code> matrices while compressing bulk <code>gate/q</code> below 2 bits. <em>(b)</em> On <code>Qwen2.5-7B</code> at <code>7.47&times;</code>, unconstrained <code>global_all</code> starves <code>L01</code> to <code>0.57 bpw</code> (PPL <code>81.09</code>), whereas <code>layer_all</code> restores every layer to <code>2.13 bpw</code> and achieves sub-10 PPL (<code>9.89</code>).</span><span class="lang-zh"><strong>图 7.</strong> <em>(a)</em> 层均衡逐通道 Fisher 分配在 <code>Llama-3.1-8B</code> 与 <code>Qwen2.5-7B</code> 上自动发现了完全相同的敏感度排序（<code>v &gt; k &gt; o &gt; down &gt; up &gt; gate &gt; q</code>），将 <code>4.6&ndash;4.9 bpw</code> 精准倾注到极小但高杠杆的 <code>v_proj</code>，同时把大块 <code>gate/q</code> 压至 2 bit 以下。<em>(b)</em> 在 <code>Qwen2.5-7B</code> <code>7.47&times;</code> 下，无约束 <code>global_all</code> 将 <code>L01</code> 饿死到 <code>0.57 bpw</code>（PPL <code>81.09</code>），而 <code>layer_all</code> 将所有层均衡恢复到 <code>2.13 bpw</code> 并取得个位数 PPL（<code>9.89</code>）。</span></figcaption>
 </figure>
 
 <div class="table-wrap">
@@ -1452,19 +1617,23 @@
       <tr><td>Qwen3-8B-Base <code>5.08&times;</code></td><td class="num">3.1484</td><td class="num">0.0182</td><td class="num best">5.04</td><td class="num">4.44</td><td class="num">3.46</td><td class="num">3.25</td><td class="num">3.04</td><td class="num">2.79</td><td class="num">2.92</td></tr>
       <tr><td>Qwen3-8B-Base <code>6.00&times;</code></td><td class="num">2.6667</td><td class="num">0.0182</td><td class="num best">4.52</td><td class="num">3.95</td><td class="num">2.93</td><td class="num">2.76</td><td class="num">2.58</td><td class="num">2.32</td><td class="num">2.43</td></tr>
       <tr><td>Qwen3-8B-Base <code>7.47&times;</code></td><td class="num">2.1406</td><td class="num">0.0182</td><td class="num best">3.98</td><td class="num">3.40</td><td class="num">2.40</td><td class="num">2.26</td><td class="num">2.05</td><td class="num">1.78</td><td class="num">1.91</td></tr>
+      <tr><td>R1-Distill-Qwen-7B <code>3.85&times;</code></td><td class="num">4.1562</td><td class="num">0.0147</td><td class="num best">7.63</td><td class="num">5.86</td><td class="num">5.25</td><td class="num">4.10</td><td class="num">4.02</td><td class="num">4.02</td><td class="num">3.78</td></tr>
+      <tr><td>R1-Distill-Qwen-7B <code>5.08&times;</code></td><td class="num">3.1484</td><td class="num">0.0147</td><td class="num best">6.76</td><td class="num">4.88</td><td class="num">4.23</td><td class="num">3.12</td><td class="num">3.00</td><td class="num">2.99</td><td class="num">2.80</td></tr>
+      <tr><td>R1-Distill-Qwen-7B <code>6.00&times;</code></td><td class="num">2.6667</td><td class="num">0.0147</td><td class="num best">6.24</td><td class="num">4.36</td><td class="num">3.74</td><td class="num">2.63</td><td class="num">2.53</td><td class="num">2.52</td><td class="num">2.30</td></tr>
+      <tr><td>R1-Distill-Qwen-7B <code>7.47&times;</code></td><td class="num">2.1406</td><td class="num">0.0147</td><td class="num best">5.68</td><td class="num">3.81</td><td class="num">3.16</td><td class="num">2.12</td><td class="num">1.99</td><td class="num">1.99</td><td class="num">1.77</td></tr>
     </tbody>
   </table>
 </div>
 <p class="tabnote">
-  <span class="lang-en">Table 5. Across all three architectures and every tier, empirical Fisher automatically discovers the identical top-5 sensitivity ordering (<code>v &gt; k &gt; o &gt; down &gt; up</code>); on <code>Qwen3-8B-Base</code> (with QK-Norm), it also automatically elevates <code>q</code> slightly above <code>gate</code> without any manual tuning.</span>
-  <span class="lang-zh">表 5. 在全部三个模型家族与所有压缩率档位上，经验 Fisher 自动发现了完全一致的前五敏感度排序（<code>v &gt; k &gt; o &gt; down &gt; up</code>）；在带 QK-Norm 的 <code>Qwen3-8B-Base</code> 上，算法还自动将 <code>q</code> 提升至略高于 <code>gate</code>，全程零人工干预。</span>
+  <span class="lang-en">Table 6. Across all four model families and every tier, empirical Fisher automatically discovers the identical top-5 sensitivity ordering (<code>v &gt; k &gt; o &gt; down &gt; up</code>). On <code>DeepSeek-R1-Distill-Qwen-7B</code>, Fisher automatically directs even higher precision to attention routing (<code>v = 6.76b, k = 4.88b</code> at <code>5.08&times;</code>, +1.02b above base Qwen2.5-7B), helping preserve multi-thousand-token CoT accuracy; on <code>Qwen3-8B-Base</code> (with QK-Norm), it automatically elevates <code>q</code> above <code>gate</code> without manual tuning.</span>
+  <span class="lang-zh">表 6. 在全部四个模型家族与所有压缩率档位上，经验 Fisher 自动发现了完全一致的前五敏感度排序（<code>v &gt; k &gt; o &gt; down &gt; up</code>）。在推理模型 <code>DeepSeek-R1-Distill-Qwen-7B</code> 上，Fisher 自动向注意力路由倾斜了更高精度（<code>5.08&times;</code> 下 <code>v = 6.76b, k = 4.88b</code>，比同构基座 Qwen2.5-7B 再高 +1.02b），直接护航长思维链保真；在带 QK-Norm 的 <code>Qwen3-8B-Base</code> 上则自动将 <code>q</code> 提升至高于 <code>gate</code>，全程零人工干预。</span>
 </p>
 
 <h2 id="appE"><span class="lang-en">Appendix E. Code &amp; Verified Local Artifacts</span><span class="lang-zh">附录 E. 代码与本地可复现产物</span></h2>
 <ul>
-  <li><strong><span class="lang-en">Frozen v2 &amp; 2025 baseline exporters:</span><span class="lang-zh">冻结 v2 与 2025 基线导出脚本：</span></strong> <code>kvlab/methods/commonrail/cr_v2.py</code>, <code>prep_fisher.py</code>, <code>gen_vq_codebooks.py</code>, <code>kvlab/methods/baselines/export_higgs.py</code>, <code>export_gptaq.py</code> <span class="lang-en">(v1 reference <code>cr.py</code> preserved untouched).</span><span class="lang-zh">（v1 参考版 <code>cr.py</code> 原样保留）。</span></li>
-  <li><strong><span class="lang-en">Tracking &amp; ablation docs:</span><span class="lang-zh">实验追踪与消融文档：</span></strong> <code>kvlab/docs/CommonRail/main_tables.md</code>, <code>results_v2_codesign_2026-12-19.md</code>, <code>plan_codesign_2026-12-19.md</code>.</li>
-  <li><strong><span class="lang-en">Synced raw JSONs &amp; codebooks:</span><span class="lang-zh">已同步本地原始 JSON 与码本：</span></strong> <code>kvlab/results/raw/commonrail_v2_2026-12-19/</code> (<code>out_t1_llama31</code>, <code>out_t1_qwen25</code>, <code>out_t1_qwen3_8b</code>, <code>out_v2_r2..r5</code>, <code>gaussian_vq_codebooks.pt</code>).</li>
+  <li><strong><span class="lang-en">Frozen v2, 2025 baselines &amp; Table 3B reasoning harness:</span><span class="lang-zh">冻结 v2、2025 基线与 Table 3B 推理评测脚本：</span></strong> <code>kvlab/methods/commonrail/cr_v2.py</code>, <code>prep_fisher.py</code>, <code>gen_vq_codebooks.py</code>, <code>table3/eval_reason_vllm.py</code>, <code>table3/summarize_table3.py</code>, <code>kvlab/methods/baselines/export_higgs.py</code>, <code>export_gptaq.py</code> <span class="lang-en">(v1 reference <code>cr.py</code> preserved untouched).</span><span class="lang-zh">（v1 参考版 <code>cr.py</code> 原样保留）。</span></li>
+  <li><strong><span class="lang-en">Tracking, draft &amp; ablation docs:</span><span class="lang-zh">实验追踪、论文草稿与消融文档：</span></strong> <code>kvlab/docs/CommonRail/main_tables.md</code>, <code>results_v2_codesign_2026-12-19.md</code>, <code>paper_draft_v1.md</code>, <code>plan_codesign_2026-12-19.md</code>.</li>
+  <li><strong><span class="lang-en">Synced raw JSONs &amp; codebooks:</span><span class="lang-zh">已同步本地原始 JSON 与码本：</span></strong> <code>kvlab/results/raw/commonrail_v2_2026-12-19/</code> (<code>out_t1_llama31</code>, <code>out_t1_qwen25</code>, <code>out_t1_qwen3_8b</code>, <code>out_t3_r1q7b</code>, <code>out_v2_r2..r5</code>, <code>gaussian_vq_codebooks.pt</code>).</li>
 </ul>
 
 </div>
