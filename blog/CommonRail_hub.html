@@ -107,8 +107,8 @@
     <p class="sub lang-en">Training-free post-training LLM weight compression via a single cross-layer whitened basis co-designed with data-free 4D/2D Gaussian VQ, exact Block-4 Cholesky OBS, and layer-balanced per-channel Fisher allocation&mdash;the static-weight sister work to BellowsKV (ICLR 2027).</p>
     <p class="sub lang-zh">免训练的后训练大语言模型权重压缩&mdash;&mdash;以跨层单一共享白化基协同 data-free 4D/2D 高斯矢量量化、精确 Block-4 Cholesky OBS 与逐通道 Fisher 层均衡分配，构成 BellowsKV（ICLR 2027）的静态权重姊妹篇。</p>
     <div class="meta-pills">
-      <span class="pill accent">Llama-3.1-8B &middot; Qwen2.5-7B &middot; Qwen3-8B-Base</span>
-      <span class="pill ok">12/12 PPL First vs. AWQ &middot; GPTQ &middot; GPTAQ &middot; HIGGS</span>
+      <span class="pill accent">Llama-3.1-8B &middot; Qwen2.5-7B &middot; Qwen3-8B-Base &middot; R1-Distill-Qwen-7B</span>
+      <span class="pill ok">16/16 PPL First &middot; Table 1 + Table 3B Long-CoT Complete</span>
       <span class="pill">12.7 KB Data-Free VQ &middot; Zero Online Rotation</span>
     </div>
   </div>
@@ -117,14 +117,14 @@
   <div class="cards">
     <a class="card featured" href="./CommonRail_report.html">
       <div class="card-top">
-        <span class="card-title"><span class="lang-en">Dec 19, 2026 &mdash; CommonRail v2 Report (Method, Co-Design &amp; Live Demos)</span><span class="lang-zh">2026 年 12 月 19 日 &mdash; CommonRail v2 汇报页（方法图解 + 公式 + 交互演示）</span></span>
+        <span class="card-title"><span class="lang-en">Dec 21, 2026 &mdash; CommonRail v2 Report (Method, Co-Design &amp; Table 1 + 3B)</span><span class="lang-zh">2026 年 12 月 21 日 &mdash; CommonRail v2 汇报页（方法图解 + 公式 + Table 1 &amp; 3B）</span></span>
         <span class="badge new"><span class="lang-en">Presentation View</span><span class="lang-zh">汇报演示版</span></span>
       </div>
-      <p class="card-desc lang-en">A self-contained 10&ndash;15 min paper-style walkthrough: BellowsKV-to-CommonRail motivation, the zero-rotation Gaussianization free lunch (kurtosis <code>+5.5 &rarr; &minus;0.03</code>), 4D/2D antipodal VQ + Block-4 Cholesky OBS (with interactive pipeline stepper), layer-balanced per-channel Fisher allocation (with live 3-model bit-budget explorer), full Table 1A/1B/1C results, and complete monotonic ablation ladder.</p>
-      <p class="card-desc lang-zh">按论文逻辑编排的自包含 10&ndash;15 分钟汇报页：从 BellowsKV 到 CommonRail 的动机、零旋转免费高斯化红利（峭度 <code>+5.5 &rarr; &minus;0.03</code>）、4D/2D 反对称高斯 VQ + Block-4 Cholesky OBS（含交互管线步进演示）、逐通道 Fisher 层均衡分配（含三模型实时 bit 分配浏览器）、Table 1A/1B/1C 完整主表与单调消融阶梯。</p>
+      <p class="card-desc lang-en">A self-contained 10&ndash;15 min paper-style walkthrough: BellowsKV-to-CommonRail motivation, the zero-rotation Gaussianization free lunch (kurtosis <code>+5.5 &rarr; &minus;0.03</code>), 4D/2D antipodal VQ + Block-4 Cholesky OBS (with interactive pipeline stepper), layer-balanced per-channel Fisher allocation (with live 4-model bit-budget explorer), full Table 1A/1B/1C + Table 3B (32K Long-CoT Reasoning) results, and complete monotonic ablation ladder.</p>
+      <p class="card-desc lang-zh">按论文逻辑编排的自包含 10&ndash;15 分钟汇报页：从 BellowsKV 到 CommonRail 的动机、零旋转免费高斯化红利（峭度 <code>+5.5 &rarr; &minus;0.03</code>）、4D/2D 反对称高斯 VQ + Block-4 Cholesky OBS（含交互管线步进演示）、逐通道 Fisher 层均衡分配（含四模型实时 bit 分配浏览器）、Table 1A/1B/1C + Table 3B（32K 长思维链推理）完整主表与单调消融阶梯。</p>
       <div class="card-foot">
-        <span><span class="lang-en">Open Dec 19 Report &rarr;</span><span class="lang-zh">打开 12 月 19 日汇报页 &rarr;</span></span>
-        <span class="hint">6 Core Sections &middot; 2 Interactive Demos</span>
+        <span><span class="lang-en">Open Dec 21 Report &rarr;</span><span class="lang-zh">打开 12 月 21 日汇报页 &rarr;</span></span>
+        <span class="hint">6 Core Sections &middot; 2 Interactive Demos &middot; 4 Model Families</span>
       </div>
     </a>
 
@@ -133,11 +133,11 @@
         <span class="card-title"><span class="lang-en">Valid Results &amp; Compression Frontier Dashboard</span><span class="lang-zh">有效实验总览与压缩率前沿看板</span></span>
         <span class="badge ok"><span class="lang-en">30s Digest</span><span class="lang-zh">30 秒速览</span></span>
       </div>
-      <p class="card-desc lang-en">Minimalist interactive <code>Performance vs. Real Compression Ratio</code> line plots comparing <strong>five PTQ methods</strong> (<code>CommonRail v2</code>, <code>GPTAQ</code> ICML&rsquo;25, <code>HIGGS</code> NAACL&rsquo;25, <code>GPTQ</code>, <code>AWQ</code>) across <code>Llama-3.1-8B</code>, <code>Qwen2.5-7B</code>, and <code>Qwen3-8B-Base</code> (switchable across ZS Avg, WT2 PPL, and all 5 tasks). Strictly metadata-inclusive accounting only.</p>
-      <p class="card-desc lang-zh">极简交互式 <code>性能 vs. 真实压缩率</code> 曲线看板，全面对比 <strong>5 种 PTQ 方法</strong>（<code>CommonRail v2</code>、<code>GPTAQ</code> ICML&rsquo;25、<code>HIGGS</code> NAACL&rsquo;25、<code>GPTQ</code>、<code>AWQ</code>）在 <code>Llama-3.1-8B</code> / <code>Qwen2.5-7B</code> / <code>Qwen3-8B-Base</code> 三家族主表上的表现（可切换 ZS 均分、PPL 与全部单项任务）。严守全口径元数据计费。</p>
+      <p class="card-desc lang-en">Minimalist interactive <code>Performance vs. Real Compression Ratio</code> line plots comparing <strong>five PTQ methods</strong> (<code>CommonRail v2</code>, <code>GPTAQ</code> ICML&rsquo;25, <code>HIGGS</code> NAACL&rsquo;25, <code>GPTQ</code>, <code>AWQ</code>) across Table 1 (<code>Llama-3.1-8B</code>, <code>Qwen2.5-7B</code>, <code>Qwen3-8B-Base</code>) and Table 3B (<code>DeepSeek-R1-Distill-Qwen-7B</code>, 39,024 32K rollouts across <code>MATH-500 / GPQA-D / AIME-120</code>). Strictly metadata-inclusive accounting only.</p>
+      <p class="card-desc lang-zh">极简交互式 <code>性能 vs. 真实压缩率</code> 曲线看板，全面对比 <strong>5 种 PTQ 方法</strong>（<code>CommonRail v2</code>、<code>GPTAQ</code> ICML&rsquo;25、<code>HIGGS</code> NAACL&rsquo;25、<code>GPTQ</code>、<code>AWQ</code>）在 Table 1（三基座家族）与 Table 3B（<code>DeepSeek-R1-Distill-Qwen-7B</code>，<code>MATH-500 / GPQA-D / AIME-120</code> 共 39,024 次 32K 采样）上的表现。严守全口径元数据计费。</p>
       <div class="card-foot">
         <span><span class="lang-en">Open Results Dashboard &rarr;</span><span class="lang-zh">打开有效结果看板 &rarr;</span></span>
-        <span class="hint">Interactive SVG Curves &middot; Verified JSON Only</span>
+        <span class="hint">4 Interactive SVG Frontiers &middot; Verified JSON Only</span>
       </div>
     </a>
   </div>
@@ -149,11 +149,11 @@
         <span class="card-title"><span class="lang-en">CommonRail v2 &mdash; Complete Paper-Ready Method &amp; Research Log</span><span class="lang-zh">CommonRail v2 &mdash; 完整论文级方法底稿与实验全记录（最新冻版）</span></span>
         <span class="badge new"><span class="lang-en">Frozen v2 &middot; Deep Dive</span><span class="lang-zh">冻版全文</span></span>
       </div>
-      <p class="card-desc lang-en">Written directly in paper-draft prose (modeled on the v1 log): BellowsKV-to-CommonRail motivation, exact zero-rotation Gaussianization proof, complete math derivations (antipodal VQ single-GEMM identity, 59 dB UINT8 scales, Block-4 Cholesky OBS proof, Algorithm 1), verified 5-method Table 1A/1B/1C (including <code>GPTAQ</code> ICML&rsquo;25 &amp; <code>HIGGS</code> NAACL&rsquo;25), monotonic ablation ladder, and Appendices A&ndash;E.</p>
-      <p class="card-desc lang-zh">完全按论文成稿结构撰写（沿用 v1 长文深度风格）：从 BellowsKV 到 CommonRail 的动机、零旋转免费高斯化实证、完整数学推导（反对称 VQ 单次 GEMM 化简、59 dB UINT8 scale、Block-4 Cholesky OBS 证明、Algorithm 1）、完整五方法 Table 1A/1B/1C（含 <code>GPTAQ</code> ICML&rsquo;25 与 <code>HIGGS</code> NAACL&rsquo;25）、单调消融阶梯及附录 A&ndash;E，可直接对照写 paper。</p>
+      <p class="card-desc lang-en">Written directly in paper-draft prose (modeled on the v1 log): BellowsKV-to-CommonRail motivation, exact zero-rotation Gaussianization proof, complete math derivations (antipodal VQ single-GEMM identity, 59 dB UINT8 scales, Block-4 Cholesky OBS proof, Algorithm 1), verified 5-method Table 1A/1B/1C + Table 3B Long-CoT Reasoning (paired bootstrap 95% CIs), monotonic ablation ladder, and Appendices A&ndash;E.</p>
+      <p class="card-desc lang-zh">完全按论文成稿结构撰写（沿用 v1 长文深度风格）：从 BellowsKV 到 CommonRail 的动机、零旋转免费高斯化实证、完整数学推导（反对称 VQ 单次 GEMM 化简、59 dB UINT8 scale、Block-4 Cholesky OBS 证明、Algorithm 1）、完整五方法 Table 1A/1B/1C + Table 3B 长思维链推理（含配对 Bootstrap 显著性）、单调消融阶梯及附录 A&ndash;E，可直接对照写 paper。</p>
       <div class="card-foot">
         <span><span class="lang-en">Read CommonRail v2 Full Draft &rarr;</span><span class="lang-zh">阅读 CommonRail v2 完整论文底稿 &rarr;</span></span>
-        <span class="hint">6 Paper Figures &middot; Algorithm 1 &middot; Appendices A&ndash;E &middot; EN / 中文</span>
+        <span class="hint">7 Paper Figures &middot; Algorithm 1 &middot; Appendices A&ndash;E &middot; EN / 中文</span>
       </div>
     </a>
 
