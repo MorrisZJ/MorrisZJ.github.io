@@ -149,8 +149,8 @@
   </div>
 
   <div class="callout">
-    <p class="lang-en"><strong>Conservative Status Note:</strong> All <strong>5 published KV-compression paradigms</strong> are now evaluated on both <code>8K</code> (16/16 complete) and the official <code>16K</code> Main Table (11/12 Wave-1 subtasks complete; only <code>R-KV b1024</code> AIME finishing). On <code>16K</code>, <code>KIVI-2</code> (69.29% at 5.37&times;) matches BF16 at ~5&times;, while <strong>Lockgate strictly dominates the entire high-compression <code>8.7&times;&ndash;13.9&times;</code> frontier</strong>: <code>Lockgate s30_02</code> (<strong>67.81%</strong> at <strong>8.73&times;</strong>, 137 MB) beats 3.13-bit <code>TurboQuant-3</code> (67.46% at 4.80&times;, 249 MB) with <strong>1.82&times; less storage &amp; 1.96&times; lower EffMT</strong>, beats iso-storage <code>BreadthKV-2b b1024</code> (63.65% at 8.99&times;) by <strong>+4.16 pp (+8.16 pp AIME)</strong>, and beats <code>DuoAttention s60</code> (63.14% at 2.06&times;) by <strong>+4.67 pp (+11.00 pp AIME)</strong> at <strong>4.24&times; less storage</strong>. Remaining Wave-2 ablations: <code>Dense-RLVR</code> BF16 control, <code>BreadthKV b512</code>, and <code>TurboQuant-2</code> on 16K.</p>
-    <p class="lang-zh"><strong>克制声明：</strong>全部 <strong>5 大主流已发表 KV 压缩范式</strong>现已完成 <code>8K</code>（16/16 全结）及官方 <code>16K</code> 主表 Wave 1 实测（11/12 已完结，仅余 <code>R-KV b1024</code> AIME 收尾）。在 <code>16K</code> 上，<code>KIVI-2</code>（5.37&times;，69.29%）守住 ~5&times; 无损基线，而 <strong>Lockgate 完整支配整个 <code>8.7&times;&ndash;13.9&times;</code> 高压缩前沿</strong>：<code>Lockgate s30_02</code>（<strong>8.73&times;</strong>，137 MB，<strong>67.81%</strong>）以 <strong>1.82&times; 更小峰值存储与 1.96&times; 更低 EffMT</strong> 反超 3.13-bit <code>TurboQuant-3</code>（4.80&times;，67.46%），同存储领先 <code>BreadthKV-2b b1024</code>（8.99&times;，63.65%）<strong>+4.16 pp（AIME +8.16 pp）</strong>，并以 <strong>4.24&times; 更小存储</strong> 领先官方 <code>DuoAttention s60</code>（2.06&times;，63.14%）<strong>+4.67 pp（AIME +11.00 pp）</strong>。待补 Wave 2 消融：<code>Dense-RLVR</code> BF16 控制组、<code>BreadthKV b512</code> 与 <code>TurboQuant-2</code> 16K。</p>
+    <p class="lang-en"><strong>Conservative Status Note:</strong> All <strong>5 published KV-compression paradigms</strong> are now fully evaluated on both <code>8K</code> (16/16 complete) and the official <code>16K</code> Main Table (12/12 Wave-1 complete). On <code>16K</code>, <code>KIVI-2</code> (69.29% at 5.37&times;) matches BF16 at ~5&times;, while <strong>Lockgate strictly dominates the entire high-compression <code>8.7&times;&ndash;13.9&times;</code> frontier</strong>: <code>Lockgate s30_02</code> (<strong>67.81%</strong> at <strong>8.73&times;</strong>, 137 MB) beats 3.13-bit <code>TurboQuant-3</code> (67.46% at 4.80&times;, 249 MB) with <strong>1.82&times; less storage &amp; 1.96&times; lower EffMT</strong>, beats iso-storage <code>BreadthKV-2b b1024</code> (63.65% at 8.99&times;) by <strong>+4.16 pp (+8.16 pp AIME)</strong>, beats <code>DuoAttention s60</code> (63.14% at 2.06&times;) by <strong>+4.67 pp (+11.00 pp AIME)</strong> at <strong>4.24&times; less storage</strong>, and beats <code>R-KV b1024</code> (45.80% at 7.35&times;) by <strong>+22.01 pp (+39.33 pp AIME)</strong>. Remaining Wave-2 ablations: <code>Dense-RLVR</code> BF16 control, <code>BreadthKV b512</code>, and <code>TurboQuant-2</code> on 16K.</p>
+    <p class="lang-zh"><strong>克制声明：</strong>全部 <strong>5 大主流已发表 KV 压缩范式</strong>现已全部完结 <code>8K</code>（16/16 全结）及官方 <code>16K</code> 主表 Wave 1 实测（12/12 全结）。在 <code>16K</code> 上，<code>KIVI-2</code>（5.37&times;，69.29%）守住 ~5&times; 无损基线，而 <strong>Lockgate 完整支配整个 <code>8.7&times;&ndash;13.9&times;</code> 高压缩前沿</strong>：<code>Lockgate s30_02</code>（<strong>8.73&times;</strong>，137 MB，<strong>67.81%</strong>）以 <strong>1.82&times; 更小峰值存储与 1.96&times; 更低 EffMT</strong> 反超 3.13-bit <code>TurboQuant-3</code>（4.80&times;，67.46%），同存储领先 <code>BreadthKV-2b b1024</code>（8.99&times;，63.65%）<strong>+4.16 pp（AIME +8.16 pp）</strong>，以 <strong>4.24&times; 更小存储</strong> 领先官方 <code>DuoAttention s60</code>（2.06&times;，63.14%）<strong>+4.67 pp（AIME +11.00 pp）</strong>，并大胜 <code>R-KV b1024</code>（7.35&times;，45.80%）<strong>+22.01 pp（AIME +39.33 pp）</strong>。待补 Wave 2 消融：<code>Dense-RLVR</code> BF16 控制组、<code>BreadthKV b512</code> 与 <code>TurboQuant-2</code> 16K。</p>
   </div>
 
   <!-- =================================================================== -->
@@ -158,7 +158,7 @@
   <!-- =================================================================== -->
   <h2>
     <span><span class="lang-en">1. Official 16K Main Table Frontier (Single-Chain)</span><span class="lang-zh">1. 官方 16K 主表前沿（单链实测）</span></span>
-    <span class="sec-tag">11/12 Wave-1 complete &middot; MATH-500 pass@1 &middot; GPQA-D avg@4 &middot; AIME-150 avg@4</span>
+    <span class="sec-tag">12/12 Wave-1 complete &middot; MATH-500 pass@1 &middot; GPQA-D avg@4 &middot; AIME-150 avg@4</span>
   </h2>
 
   <div class="plot-card">
@@ -220,7 +220,7 @@
       <td><code>DuoAttention-FP16 (duo_s60)</code> (ICLR'25, official)</td><td class="num">6.39b</td><td class="num">2.06&times;</td><td class="num">581 MB/seq <span class="dim">(66.05K)</span></td><td class="num">445.2M</td><td class="num">92.40%</td><td class="num">55.18%</td><td class="num hi-warn">41.83%</td><td class="num hi-warn">63.14%</td>
     </tr>
     <tr>
-      <td><code>R-KV (rkv_b1024)</code> (NeurIPS'25, <span class="dim">AIME running 74%</span>)</td><td class="num dim">~4.1b</td><td class="num dim">4.1&ndash;6.6&times;</td><td class="num dim">162&ndash;163 MB/seq</td><td class="num dim">110 / 182M</td><td class="num hi-warn">78.20%</td><td class="num hi-warn">45.71%</td><td class="num dim">running</td><td class="num dim">&ndash;</td>
+      <td><code>R-KV (rkv_b1024)</code> (NeurIPS'25, official)</td><td class="num">3.21b</td><td class="num">7.35&times;</td><td class="num">162 MB/seq <span class="dim">(18.48K)</span></td><td class="num">188.9M</td><td class="num hi-warn">78.20%</td><td class="num hi-warn">45.71%</td><td class="num hi-warn">13.50%</td><td class="num hi-warn">45.80%</td>
     </tr>
     <tr>
       <td><code>TF Duo-KIVI2 s60_02</code> (zero-train, partial)</td><td class="num">1.10b</td><td class="num dim">11.2&ndash;12.8&times;</td><td class="num dim">60 / 83 MB/seq</td><td class="num dim">29.2 / 46.6M</td><td class="num">93.20%</td><td class="num">53.16%</td><td class="num dim">&ndash;</td><td class="num dim">&ndash;</td>
@@ -360,25 +360,25 @@
     <div class="card ok">
       <h3><span class="lang-en">Verified Today</span><span class="lang-zh">目前已经实证站稳的结论</span></h3>
       <ul class="lang-en">
-        <li><strong>16K Official Main Table frontier confirmed (11/12 Wave-1 complete):</strong> <code>Lockgate s30_02</code> (<strong>67.81%</strong> at <strong>8.73&times;</strong>, 137 MB, <code>EffMT</code> 86.3M) beats 3.13-bit <code>TurboQuant-3</code> (67.46% at 4.80&times;, 249 MB, <code>EffMT</code> 169.2M, AIME <strong>+2.66 pp</strong>) with <strong>1.82&times; less storage</strong>, beats iso-storage <code>BreadthKV-2b b1024</code> (63.65% at 8.99&times;, 133 MB, <code>EffMT</code> 109.1M) by <strong>+4.16 pp (+8.16 pp AIME)</strong>, and beats <code>DuoAttention s60</code> (63.14% at 2.06&times;, 581 MB) by <strong>+4.67 pp (+11.00 pp AIME)</strong> at <strong>4.24&times; less storage</strong>. Even 1.10-bit <code>s60_02</code> (<strong>65.72%</strong> at <strong>13.90&times;</strong>, 86 MB) beats both <code>BreadthKV-2b b1024</code> (+2.07 pp) and <code>DuoAttention s60</code> (+2.58 pp)!</li>
-        <li><strong>Endogenous CoT bloat under training-free compression proven on 16K:</strong> Mean generation length jumps from <strong>7,023</strong> tokens (<code>Lockgate s30_02</code>, 12.6% trunc) to 8,182 (<code>TurboQuant-3</code>), 8,486 (<code>BreadthKV-2b</code>, 50.7% AIME trunc), 9,547 (<code>DuoAttention s60</code>, 63.5% AIME trunc), and 6,722 / 10,749 on MATH/GPQA for <code>R-KV b1024</code>.</li>
+        <li><strong>16K Official Main Table frontier confirmed (12/12 Wave-1 complete):</strong> <code>Lockgate s30_02</code> (<strong>67.81%</strong> at <strong>8.73&times;</strong>, 137 MB, <code>EffMT</code> 86.3M) beats 3.13-bit <code>TurboQuant-3</code> (67.46% at 4.80&times;, 249 MB, <code>EffMT</code> 169.2M, AIME <strong>+2.66 pp</strong>) with <strong>1.82&times; less storage</strong>, beats iso-storage <code>BreadthKV-2b b1024</code> (63.65% at 8.99&times;, 133 MB, <code>EffMT</code> 109.1M) by <strong>+4.16 pp (+8.16 pp AIME)</strong>, beats <code>DuoAttention s60</code> (63.14% at 2.06&times;, 581 MB) by <strong>+4.67 pp (+11.00 pp AIME)</strong> at <strong>4.24&times; less storage</strong>, and crushes <code>R-KV b1024</code> (45.80% at 7.35&times;, 162 MB, <code>EffMT</code> 188.9M) by <strong>+22.01 pp (+39.33 pp AIME)</strong>. Even 1.10-bit <code>s60_02</code> (<strong>65.72%</strong> at <strong>13.90&times;</strong>, 86 MB) beats <code>BreadthKV-2b b1024</code> (+2.07 pp), <code>DuoAttention s60</code> (+2.58 pp), and <code>R-KV b1024</code> (+19.92 pp)!</li>
+        <li><strong>Endogenous CoT bloat under training-free compression proven on 16K:</strong> Weighted mean generation length jumps from <strong>7,023</strong> tokens (<code>Lockgate s30_02</code>, 12.6% trunc) to 8,182 (<code>TurboQuant-3</code>), 8,486 (<code>BreadthKV-2b</code>, 50.7% AIME trunc), 9,547 (<code>DuoAttention s60</code>, 63.5% AIME trunc), and <strong>11,204</strong> (<code>R-KV b1024</code>, <strong>89.8% AIME trunc</strong>).</li>
         <li><strong>8K full domination over all 5 published paradigms (16/16 complete):</strong> <code>Lockgate s30_02</code> (<strong>60.90%</strong> at <strong>8.11&times;</strong>, 93 MB) beats <code>Dense BF16</code> (60.57%) and all 16 official baseline runs; even <code>s60_024</code> (1.20b, <strong>11.83&times;</strong>, 63 MB, <code>EffMT</code> 24.8M) beats every external baseline in both accuracy (<strong>58.20%</strong>) and storage/memory-time.</li>
       </ul>
       <ul class="lang-zh">
-        <li><strong>16K 官方主表前沿正式实锤（Wave 1 已完结 11/12）：</strong><code>Lockgate s30_02</code>（<strong>8.73&times;</strong>，137 MB，<code>EffMT</code> 86.3M，<strong>67.81%</strong>）以 <strong>1.82&times; 更小峰值存储</strong>反超 3.13-bit <code>TurboQuant-3</code>（4.80&times;，249 MB，67.46%，AIME <strong>+2.66 pp</strong>），同存储领先 <code>BreadthKV-2b b1024</code>（8.99&times;，133 MB，63.65%）<strong>+4.16 pp（AIME +8.16 pp）</strong>，并以 <strong>4.24&times; 更小存储</strong>领先官方 <code>DuoAttention s60</code>（2.06&times;，581 MB，63.14%）<strong>+4.67 pp（AIME +11.00 pp）</strong>；连 1.10-bit <code>s60_02</code>（<strong>13.90&times;</strong>，86 MB，<strong>65.72%</strong>）都以超 2 pp 优势同时胜过 <code>BreadthKV b1024</code> 与 <code>DuoAttention s60</code>。</li>
-        <li><strong>16K 上实证“免训练压缩反噬思考长度”核心动机：</strong>平均生成长度从 <code>s30_02</code> 的 <strong>7,023 tokens</strong>（截断 12.6%）膨胀至 <code>TurboQuant-3</code> 8,182、<code>BreadthKV-2b</code> 8,486（AIME 截断 50.7%）、<code>DuoAttention s60</code> 9,547（AIME 截断 63.5%），以及 <code>R-KV b1024</code> 的 MATH 6,722 / GPQA 10,749。</li>
+        <li><strong>16K 官方主表前沿正式实锤（Wave 1 全部 12/12 完结）：</strong><code>Lockgate s30_02</code>（<strong>8.73&times;</strong>，137 MB，<code>EffMT</code> 86.3M，<strong>67.81%</strong>）以 <strong>1.82&times; 更小峰值存储</strong>反超 3.13-bit <code>TurboQuant-3</code>（4.80&times;，249 MB，67.46%，AIME <strong>+2.66 pp</strong>），同存储领先 <code>BreadthKV-2b b1024</code>（8.99&times;，133 MB，63.65%）<strong>+4.16 pp（AIME +8.16 pp）</strong>，以 <strong>4.24&times; 更小存储</strong>领先官方 <code>DuoAttention s60</code>（2.06&times;，581 MB，63.14%）<strong>+4.67 pp（AIME +11.00 pp）</strong>，并碾压 <code>R-KV b1024</code>（7.35&times;，162 MB，45.80%）<strong>+22.01 pp（AIME +39.33 pp）</strong>；连 1.10-bit <code>s60_02</code>（<strong>13.90&times;</strong>，86 MB，<strong>65.72%</strong>）都以超 2 pp 至 20 pp 优势胜过三者。</li>
+        <li><strong>16K 上实证“免训练压缩反噬思考长度”核心动机：</strong>加权平均生成长度从 <code>s30_02</code> 的 <strong>7,023 tokens</strong>（截断 12.6%）膨胀至 <code>TurboQuant-3</code> 8,182、<code>BreadthKV-2b</code> 8,486（AIME 截断 50.7%）、<code>DuoAttention s60</code> 9,547（AIME 截断 63.5%），以及 <code>R-KV b1024</code> 的 <strong>11,204 tokens（AIME 截断 89.8%）</strong>。</li>
         <li><strong>8K 全面支配五大已发表官方基线（16/16 全部完结）：</strong><code>Lockgate s30_02</code>（<strong>8.11&times;</strong>，<strong>60.90%</strong>）反超 <code>Dense BF16</code>（60.57%），连极致的 <code>s60_024</code>（<strong>11.83&times;</strong>，63 MB，<code>EffMT</code> 24.8M，<strong>58.20%</strong>）都在精度和存储/内存时间上同时碾压全部 16 档外部基线。</li>
       </ul>
     </div>
     <div class="card warn">
       <h3><span class="lang-en">Open Gaps (Must Hold Discipline)</span><span class="lang-zh">仍需补齐的关键缺口（保持克制）</span></h3>
       <ul class="lang-en">
-        <li><strong>Wave 1 final subtask &amp; Wave 2 multi-point baselines:</strong> <code>R-KV b1024</code> AIME is finishing (~3h); adding <code>BreadthKV-2b b512</code> (~15&times;) and <code>TurboQuant-2</code> (2.13b) on 16K will complete multi-point external 16K Pareto curves.</li>
+        <li><strong>Wave 2 multi-point baselines:</strong> Adding <code>BreadthKV-2b b512</code> (~15&times;) and <code>TurboQuant-2</code> (2.13b) on 16K will turn single-point external baselines into full multi-point 16K Pareto curves.</li>
         <li><strong>Residual &minus;1.31 pp fixed-16K gap &amp; <code>Dense-RLVR</code> control:</strong> <code>KIVI-2</code> matches BF16 at 5.37&times; (69.29%), while <code>s30_02</code> (67.81%) trails BF16 (69.13%) by &minus;1.31 pp with 16K GPQA flat at 55.6%&ndash;56.7% across 0%&ndash;60% pruning&mdash;we must finish the 60-step <code>Dense-RLVR</code> BF16 control to cleanly isolate LoRA data-mix shift from KV-QAT.</li>
         <li><strong>Systems &amp; generalization:</strong> end-to-end Triton throughput/concurrency curves on 8K/16K/32K, plus a second reasoning backbone and <code>RULER</code> long-context check.</li>
       </ul>
       <ul class="lang-zh">
-        <li><strong>Wave 1 收尾与 Wave 2 多点基线补全：</strong><code>R-KV b1024</code> AIME 收尾中（约 3h）；补齐 <code>BreadthKV-2b b512</code>（~15&times;）与 <code>TurboQuant-2</code>（2.13b）16K 即可画出外部基线的多点 16K Pareto 曲线。</li>
+        <li><strong>Wave 2 多点基线补全：</strong>在 16K 补齐 <code>BreadthKV-2b b512</code>（~15&times;）与 <code>TurboQuant-2</code>（2.13b），把单点外部基线连成完整的 16K Pareto 曲线。</li>
         <li><strong>固定 16K 残留 &minus;1.31 pp 与 <code>Dense-RLVR</code> 消融：</strong><code>KIVI-2</code> 在 5.37&times; 处持平 BF16（69.29%），而 <code>s30_02</code>（67.81%）距 BF16 差 &minus;1.31 pp 且 0%&rarr;60% 剪枝 16K GPQA 全平在 55.6%&ndash;56.7%，仍必补 60 步 <code>Dense-RLVR</code> BF16 控制组以彻底剥离训练分布偏移。</li>
         <li><strong>系统与泛化：</strong>补齐 8K/16K/32K 端到端 Triton 并发吞吐曲线、第二推理模型家族以及 <code>RULER</code> 长上下文泛化。</li>
       </ul>
@@ -439,10 +439,10 @@
       dx: 10, dy: 14
     },
     {
-      id: "rkv1024_16k", label: "R-KV (b1024, NeurIPS'25, AIME running)", shortLabel: "R-KV b1024", group: "rkv", shape: "circle", color: "#dc2626",
-      archB: 4.10, effMT: null,
-      acc: { macro: null, math: 78.20, gpqa: 45.71, aime: null },
-      pk:  { macro: null, math: 18.40, gpqa: 18.56, aime: null },
+      id: "rkv1024_16k", label: "R-KV (b1024, NeurIPS'25)", shortLabel: "R-KV b1024", group: "rkv", shape: "circle", color: "#dc2626",
+      archB: 3.21, effMT: 188.9, len: 11204, trunc: 50.3,
+      acc: { macro: 45.80, math: 78.20, gpqa: 45.71, aime: 13.50 },
+      pk:  { macro: 18.48, math: 18.40, gpqa: 18.56, aime: 18.43 },
       dx: 10, dy: -9
     },
     // Lockgate (Ours)
@@ -1090,7 +1090,7 @@
       ['#d97706', 'triangle', 'TurboQuant-3 (3.13b)'],
       ['#2563eb', 'diamond', 'BreadthKV-2b (b1024)'],
       ['#8b5cf6', 'square', 'DuoAttention Official (s60)'],
-      ['#dc2626', 'circle', 'R-KV (b1024, MATH/GPQA)'],
+      ['#dc2626', 'circle', 'R-KV (b1024)'],
       ['#c44717', 'triangle', zh ? 'KIVI-2 @ 8K（同存储参照）' : 'KIVI-2 @ 8K (Iso-Storage ref)']
     ].map(function (x) {
       var style = x[1] === 'hollow'
